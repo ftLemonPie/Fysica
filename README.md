@@ -265,6 +265,8 @@ bijwerken (`5de/inleiding_stand_51.tex` voor 1 uur, `5de/inleiding_stand_52.tex`
 - [ ] H4 vermogen, Joule-effect en veiligheid (1 uur, geschreven 14/11/26: `schakelingen_vermogen.tex`, `schakelingenoef_vermogen.tex`) nakijken
 - [ ] Magnetisch veld (2 uur H4, 1 uur H5) nalezen: theorie, figuren, oefeningen; beslissen of 1 uur `magnetismeoef_gevorderd` volledig houdt
 - [ ] extra quiskes in H2, extra oefeningen H1
+- [x] H1: 1 uur en 2 uur vergeleken voor opladen en aantrekken van neutrale voorwerpen (20/11/26): influentie bij een geleider toegevoegd (eigen TikZ-figuur) in beide `aantrekken_ongeladen_deeltjes`-bestanden, vraag over drie geleiders verhuisd van `oef_vragen` naar `opladen_inductie` (enkel 2 uur), inductie als Extra aangeduid, eigenschap over contact tussen identieke geleiders toegevoegd, opgave herhaling 1 uur aangevuld
+- [ ] H1 (20/11/26): aanpassingen nalezen en de nieuwe TikZ-figuur in pdf en html bekijken
 
 
 

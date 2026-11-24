@@ -1,5 +1,5 @@
 \documentclass{ximera}
-%verbeterd 14/11/26
+%verbeterd 20/11/26
 \title{Aantrekking van ongeladen materie}
 \author{Daan Lipkens}
 
@@ -11,10 +11,49 @@
 
 
 %------------------------------ AANTREKKING ONGELADEN MATERIE
-\section{Aantrekking van ongeladen materie}
-    
-Een proces dat analoog is aan inductie in geleiders doet zich eveneens voor in isolatoren.
-Dit fenomeen wordt \textbf{polarisatie} genoemd. In een neutrale molecule valt het zwaartepunt van de positieve ladingen normaal gezien samen met dat van de negatieve ladingen.
+\section{Aantrekking van ongeladen materie}\label{sec:aantrekking-ongeladen}
+Een neutraal voorwerp bevat evenveel positieve als negatieve ladingen. Toch kan een geladen voorwerp het aantrekken. Hoe dat gebeurt, hangt af van het materiaal: bij een geleider spreken we van \textbf{influentie}, bij een isolator van \textbf{polarisatie}.
+
+\subsection{Neutrale geleider: influentie}
+Breng je een negatief geladen staaf in de buurt van een neutrale metalen bol, dan duwt de staaf de vrije elektronen in de bol weg. Die elektronen verzamelen zich aan de kant van de bol die het verst van de staaf ligt. Aan de kant dicht bij de staaf ontstaat zo een tekort aan elektronen: die kant wordt positief (zie figuur~\ref{fig:influentie_geleider}). De bol als geheel blijft neutraal, want er komen geen ladingen bij en er gaan er geen weg.
+
+De positieve kant van de bol ligt dichter bij de staaf dan de negatieve kant. Omdat de coulombkracht omgekeerd evenredig is met het kwadraat van de afstand, is de aantrekkende kracht op de positieve kant groter dan de afstotende kracht op de negatieve kant. Het resultaat is een netto aantrekkende kracht: de bol wordt naar de staaf toe getrokken.
+
+Met een positief geladen staaf gebeurt hetzelfde, maar dan worden de vrije elektronen naar de staaf toe getrokken. De kant dicht bij de staaf wordt negatief en de bol wordt opnieuw aangetrokken.
+
+%---------------------------
+% Figuur: influentie in een neutrale geleider (eigen TikZ)
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+                % negatief geladen staaf
+                \fill[gray!35, draw=black!60] (-4.2,-0.45) rectangle (-1.5,0.45);
+                \neglading{s1}{-3.75,0}
+                \neglading{s2}{-2.85,0}
+                \neglading{s3}{-1.95,0}
+                \node[below] at (-2.85,-0.5) {geladen staaf};
+                % neutrale metalen bol
+                \shade[ball color=gray!40] (1.6,0) circle (1.5);
+                \poslading{p1}{0.6,0.8}
+                \poslading{p2}{0.4,0}
+                \poslading{p3}{0.6,-0.8}
+                \neglading{n1}{2.6,0.8}
+                \neglading{n2}{2.8,0}
+                \neglading{n3}{2.6,-0.8}
+                \node[below] at (1.6,-1.55) {neutrale metalen bol};
+                % krachten
+                \draw[kracht] (p2.west) -- ++(-1.2,0) node[midway, above=1pt] {$\vec{\mathbf{F}}_{\text{aantr}}$};
+                \draw[kracht] (n2.east) -- ++(0.6,0) node[midway, above=3pt] {$\vec{\mathbf{F}}_{\text{afst}}$};
+            \end{tikzpicture}
+    \end{center}
+    \caption{Influentie in een neutrale metalen bol. De negatief geladen staaf duwt de vrije elektronen naar de verre kant van de bol. De nabije kant krijgt een tekort aan elektronen en wordt positief. Omdat die positieve kant dichter bij de staaf ligt, is de aantrekkende kracht groter dan de afstotende kracht (de vectoren zijn niet op schaal).}
+    \label{fig:influentie_geleider}
+\end{figure}
+%---------------------------
+
+\subsection{Neutrale isolator: polarisatie}
+Ook in een isolator verschuiven de ladingen een beetje, al kunnen de elektronen er niet vrij bewegen. Dit fenomeen wordt \textbf{polarisatie} genoemd. In een neutrale molecule valt het zwaartepunt van de positieve ladingen normaal gezien samen met dat van de negatieve ladingen.
 Wanneer een isolator zich echter in de nabijheid van een geladen voorwerp bevindt, kunnen deze zwaartepunten licht verschuiven.
 Hierdoor ontstaat binnen elke molecule een kleine ladingsscheiding, met als gevolg dat aan de ene zijde van de molecule een nettopositieve en aan de andere zijde een nettonegatieve lading optreedt.
 Deze microscopische herschikkingen leiden macroscopisch tot de vorming van een ladingslaag aan het oppervlak van de isolator, zoals weergegeven in figuur \ref{fig:scheiden van lading}a.
@@ -43,6 +82,10 @@ Door de wrijving met het haar wordt de kam geladen.\footnote{Daarbij worden elek
 De tegengestelde ladingen bevinden zich nu dichter bij de kam, terwijl de gelijksoortige ladingen juist verder weggeduwd worden.
 Omdat de elektrostatische kracht volgens vergelijking~\verwijs[van de coulombkracht]{eq:coulombkracht}{elektrische_krachtwerking_coulombkracht} omgekeerd evenredig is met het kwadraat van de afstand ($F \sim \frac{1}{r^{2}}$), is de aantrekkingskracht sterker dan de afstotingskracht.
 Het resultaat is een netto aantrekkende kracht, waardoor de stukjes papier naar de kam toe bewegen.
+
+\begin{proposition}[foldable=true,title={Aantrekking van een neutraal voorwerp}]\nl
+    Een geladen voorwerp trekt een neutraal voorwerp aan. Bij een \textbf{geleider} komt dat door \textbf{influentie}: de vrije elektronen verplaatsen zich door het hele voorwerp. Bij een \textbf{isolator} komt dat door \textbf{polarisatie}: elk materiedeeltje wordt een kleine dipool. In beide gevallen ligt de tegengestelde lading het dichtst bij het geladen voorwerp, waardoor de aantrekking het haalt.
+\end{proposition}
 
 \section{Toepassingen}
 

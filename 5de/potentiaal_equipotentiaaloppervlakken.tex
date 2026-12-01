@@ -55,8 +55,60 @@ De veldlijnen staan steeds \textbf{loodrecht} op de equipotentiaaloppervlakken. 
 Alle punten aan het oppervlak van een geleider in elektrostatisch evenwicht hebben dezelfde potentiaal. Binnenin de geleider is het elektrisch veld nul. Het oppervlak van een geleider is dus een equipotentiaaloppervlak.
 \end{proposition}
 
-\begin{remark}[expandable=true,title={Toepassingen van equipotentiaaloppervlakken}]\nl
-Een bliksemafleider (figuur~\ref{fig:bliksemafleider}) is een metalen punt op een gebouw. Rond die punt is het veld sterk, waardoor ladingen er gemakkelijker wegvloeien. In een vandegraaffgenerator wordt lading naar een holle metalen bol gebracht. Het veld binnen de bol is nul, dus kan de bol tot een zeer hoge potentiaal worden opgeladen (zie ook de kooi van Faraday).
+\begin{example}[foldable=true,title={Toepassing: de bliksemafleider}]\nl
+Een bliksemafleider is een metalen staaf met een scherpe spits, bovenaan op een gebouw (figuur~\ref{fig:bliksemafleider}). Een dikke draad verbindt de staaf met de aarde. Waarom slaat de bliksem bij voorkeur in op die spits? Het antwoord vind je met equipotentiaaloppervlakken (figuur~\ref{fig:bliksemafleider_equipotentiaal}).
+
+\begin{enumerate}
+    \item Tijdens een onweer is de onderkant van de wolk sterk negatief geladen. Tussen de wolk en de aarde ontstaat een elektrisch veld. Ver van de bliksemafleider zijn de equipotentiaaloppervlakken bijna vlakke, horizontale lagen, zoals tussen twee geladen platen.
+    \item De staaf is een geleider die met de aarde verbonden is. Het oppervlak van een geleider is een equipotentiaaloppervlak: de hele staaf heeft dus dezelfde potentiaal als de aarde.
+    \item De equipotentiaaloppervlakken vlak boven de grond moeten daarom om de staaf heen buigen. Boven de spits worden ze samengedrukt: ze liggen er veel dichter bij elkaar dan elders.
+    \item Tussen twee opeenvolgende equipotentiaaloppervlakken in de figuur is het potentiaalverschil telkens even groot. Zoals bij $V = E \cdot d$ betekent hetzelfde potentiaalverschil over een kleinere afstand een groter veld. Het veld is dus het sterkst vlak boven de spits. Ook de veldlijnen, die loodrecht op de equipotentiaaloppervlakken staan, komen daar dicht bij elkaar.
+    \item In dat sterke veld wordt de lucht rond de spits geleidend. De bliksem volgt die weg en slaat in op de spits. De lading vloeit dan via de draad naar de aarde, zonder door het gebouw te gaan.
+\end{enumerate}
+
+% FIGUUR: equipotentiaaloppervlakken rond een geaarde spits (berekend: geaard vlak met dunne staaf in een homogeen veld)
+\begin{center}
+    \captionsetup{width=0.85\textwidth}
+        \begin{tikzpicture}[scale=1.1, transform shape]
+            \begin{scope}
+                \clip (-4,0) rectangle (4,4);
+                \draw[dashed, purple!70!black, thick] plot[smooth] coordinates {(-3.93,0.43) (-3.42,0.44) (-2.96,0.45) (-2.54,0.47) (-2.15,0.50) (-1.78,0.53) (-1.44,0.59) (-1.12,0.67) (-0.84,0.79) (-0.63,0.95) (-0.49,1.09) (-0.39,1.21) (-0.32,1.31) (-0.23,1.44) (-0.15,1.55) (-0.06,1.63) (0.07,1.62) (0.17,1.52) (0.27,1.38) (0.39,1.21) (0.49,1.09) (0.63,0.95) (0.84,0.79) (1.12,0.67) (1.44,0.59) (1.78,0.53) (2.15,0.50) (2.54,0.47) (2.96,0.45) (3.42,0.44) (3.93,0.43)};
+                \draw[dashed, purple!70!black, thick] plot[smooth] coordinates {(-3.94,0.86) (-3.44,0.88) (-2.98,0.90) (-2.57,0.93) (-2.20,0.97) (-1.86,1.02) (-1.56,1.08) (-1.30,1.16) (-1.08,1.25) (-0.89,1.33) (-0.75,1.41) (-0.64,1.49) (-0.47,1.59) (-0.36,1.67) (-0.24,1.73) (-0.12,1.77) (-0.00,1.79) (0.12,1.77) (0.24,1.73) (0.36,1.67) (0.47,1.59) (0.64,1.49) (0.75,1.41) (0.89,1.33) (1.08,1.25) (1.30,1.16) (1.56,1.08) (1.86,1.02) (2.20,0.97) (2.57,0.93) (2.98,0.90) (3.44,0.88) (3.94,0.86)};
+                \draw[dashed, purple!70!black, thick] plot[smooth] coordinates {(-3.95,1.29) (-3.46,1.31) (-3.01,1.34) (-2.61,1.37) (-2.26,1.42) (-1.94,1.47) (-1.67,1.52) (-1.43,1.58) (-1.22,1.64) (-1.05,1.70) (-0.91,1.75) (-0.79,1.80) (-0.60,1.87) (-0.47,1.91) (-0.32,1.96) (-0.20,1.98) (-0.08,2.00) (0.05,2.00) (0.18,1.99) (0.32,1.96) (0.47,1.91) (0.60,1.87) (0.79,1.80) (0.91,1.75) (1.05,1.70) (1.22,1.64) (1.43,1.58) (1.67,1.52) (1.94,1.47) (2.26,1.42) (2.61,1.37) (3.01,1.34) (3.46,1.31) (3.95,1.29)};
+                \draw[dashed, purple!70!black, thick] plot[smooth] coordinates {(-3.97,1.71) (-3.48,1.73) (-3.05,1.76) (-2.66,1.80) (-2.32,1.84) (-2.01,1.88) (-1.75,1.93) (-1.52,1.98) (-1.33,2.02) (-1.16,2.06) (-1.01,2.09) (-0.89,2.12) (-0.69,2.17) (-0.54,2.20) (-0.42,2.23) (-0.30,2.24) (-0.17,2.26) (-0.05,2.26) (0.07,2.26) (0.21,2.25) (0.33,2.24) (0.48,2.22) (0.61,2.19) (0.78,2.15) (1.01,2.09) (1.16,2.06) (1.33,2.02) (1.52,1.98) (1.75,1.93) (2.01,1.88) (2.32,1.84) (2.66,1.80) (3.05,1.76) (3.48,1.73) (3.97,1.71)};
+                \draw[dashed, purple!70!black, thick] plot[smooth] coordinates {(-3.99,2.12) (-3.51,2.15) (-3.08,2.18) (-2.70,2.22) (-2.37,2.25) (-2.07,2.29) (-1.82,2.32) (-1.59,2.36) (-1.40,2.39) (-1.23,2.42) (-1.09,2.44) (-0.96,2.47) (-0.75,2.50) (-0.59,2.52) (-0.46,2.54) (-0.33,2.55) (-0.20,2.56) (-0.08,2.56) (0.05,2.56) (0.18,2.56) (0.33,2.55) (0.46,2.54) (0.59,2.52) (0.75,2.50) (0.96,2.47) (1.09,2.44) (1.23,2.42) (1.40,2.39) (1.59,2.36) (1.82,2.32) (2.07,2.29) (2.37,2.25) (2.70,2.22) (3.08,2.18) (3.51,2.15) (3.99,2.12)};
+                \draw[dashed, purple!70!black, thick] plot[smooth] coordinates {(-3.53,2.56) (-3.11,2.59) (-2.74,2.62) (-2.41,2.65) (-2.12,2.68) (-1.87,2.71) (-1.65,2.74) (-1.45,2.76) (-1.29,2.78) (-1.14,2.80) (-1.01,2.82) (-0.89,2.83) (-0.70,2.85) (-0.55,2.86) (-0.39,2.87) (-0.24,2.88) (-0.11,2.88) (0.02,2.88) (0.14,2.88) (0.28,2.88) (0.44,2.87) (0.62,2.86) (0.79,2.84) (1.01,2.82) (1.14,2.80) (1.29,2.78) (1.45,2.76) (1.65,2.74) (1.87,2.71) (2.12,2.68) (2.41,2.65) (2.74,2.62) (3.11,2.59) (3.53,2.56)};
+                \draw[dashed, purple!70!black, thick] plot[smooth] coordinates {(-3.56,2.97) (-3.14,3.00) (-2.77,3.02) (-2.45,3.05) (-2.16,3.07) (-1.91,3.10) (-1.69,3.12) (-1.50,3.14) (-1.32,3.15) (-1.17,3.16) (-1.04,3.18) (-0.82,3.19) (-0.65,3.20) (-0.51,3.21) (-0.36,3.22) (-0.23,3.22) (-0.11,3.22) (0.02,3.22) (0.14,3.22) (0.29,3.22) (0.46,3.21) (0.65,3.20) (0.82,3.19) (1.04,3.18) (1.17,3.16) (1.32,3.15) (1.50,3.14) (1.69,3.12) (1.91,3.10) (2.16,3.07) (2.45,3.05) (2.77,3.02) (3.14,3.00) (3.56,2.97)};
+                \draw[dashed, purple!70!black, thick] plot[smooth] coordinates {(-3.58,3.37) (-3.16,3.40) (-2.80,3.42) (-2.48,3.44) (-2.19,3.46) (-1.94,3.48) (-1.72,3.50) (-1.53,3.51) (-1.35,3.52) (-1.20,3.53) (-1.07,3.54) (-0.95,3.55) (-0.75,3.56) (-0.59,3.57) (-0.42,3.57) (-0.26,3.58) (-0.13,3.58) (-0.01,3.58) (0.12,3.58) (0.26,3.58) (0.42,3.57) (0.59,3.57) (0.75,3.56) (0.95,3.55) (1.07,3.54) (1.20,3.53) (1.35,3.52) (1.53,3.51) (1.72,3.50) (1.94,3.48) (2.19,3.46) (2.48,3.44) (2.80,3.42) (3.16,3.40) (3.58,3.37)};
+                \draw[dashed, purple!70!black, thick] plot[smooth] coordinates {(-3.60,3.77) (-3.19,3.79) (-2.82,3.81) (-2.50,3.83) (-2.22,3.85) (-1.97,3.86) (-1.75,3.88) (-1.55,3.89) (-1.38,3.90) (-1.22,3.91) (-1.09,3.91) (-0.97,3.92) (-0.77,3.93) (-0.61,3.93) (-0.48,3.93) (-0.34,3.94) (-0.21,3.94) (-0.08,3.94) (0.05,3.94) (0.17,3.94) (0.30,3.94) (0.43,3.94) (0.61,3.93) (0.77,3.93) (0.97,3.92) (1.09,3.91) (1.22,3.91) (1.38,3.90) (1.55,3.89) (1.75,3.88) (1.97,3.86) (2.22,3.85) (2.50,3.83) (2.82,3.81) (3.19,3.79) (3.60,3.77)};
+                \draw[Eveldlijn,fill=none] plot coordinates {(-0.00,1.57) (-0.10,1.67) (-0.15,1.83) (-0.18,1.96) (-0.20,2.11) (-0.22,2.28) (-0.23,2.46) (-0.24,2.65) (-0.25,2.85) (-0.26,3.05) (-0.26,3.26) (-0.27,3.47) (-0.27,3.68) (-0.27,3.90)};
+                \draw[Eveldlijn,fill=none] plot coordinates {(0.00,1.57) (0.10,1.67) (0.15,1.83) (0.18,1.96) (0.20,2.11) (0.22,2.28) (0.23,2.46) (0.24,2.65) (0.25,2.85) (0.26,3.05) (0.26,3.26) (0.27,3.47) (0.27,3.68) (0.27,3.90)};
+                \draw[Eveldlijn,fill=none] plot coordinates {(-0.00,1.32) (-0.20,1.37) (-0.34,1.48) (-0.45,1.61) (-0.53,1.76) (-0.60,1.93) (-0.65,2.12) (-0.69,2.31) (-0.72,2.50) (-0.75,2.71) (-0.77,2.91) (-0.78,3.12) (-0.80,3.34) (-0.81,3.56) (-0.82,3.78) (-0.83,4.00)};
+                \draw[Eveldlijn,fill=none] plot coordinates {(0.00,1.32) (0.20,1.37) (0.34,1.48) (0.45,1.61) (0.53,1.76) (0.60,1.93) (0.65,2.12) (0.69,2.31) (0.72,2.50) (0.75,2.71) (0.77,2.91) (0.78,3.12) (0.80,3.34) (0.81,3.56) (0.82,3.78) (0.83,4.00)};
+                \draw[Eveldlijn,fill=none] plot coordinates {(-0.00,0.68) (-0.20,0.71) (-0.32,0.77) (-0.49,0.89) (-0.63,1.02) (-0.72,1.13) (-0.79,1.24) (-0.86,1.35) (-0.91,1.46) (-0.96,1.57) (-1.04,1.78) (-1.10,2.00) (-1.15,2.21) (-1.20,2.43) (-1.23,2.64) (-1.26,2.86) (-1.28,3.08) (-1.30,3.30) (-1.32,3.53) (-1.33,3.75) (-1.34,3.98)};
+                \draw[Eveldlijn,fill=none] plot coordinates {(0.00,0.68) (0.20,0.71) (0.32,0.77) (0.49,0.89) (0.63,1.02) (0.72,1.13) (0.79,1.24) (0.86,1.35) (0.91,1.46) (0.96,1.57) (1.04,1.78) (1.10,2.00) (1.15,2.21) (1.20,2.43) (1.23,2.64) (1.26,2.86) (1.28,3.08) (1.30,3.30) (1.32,3.53) (1.33,3.75) (1.34,3.98)};
+                \draw[Eveldlijn,fill=none] plot coordinates {(-1.65,0.00) (-1.65,0.13) (-1.68,0.41) (-1.70,0.60) (-1.72,0.75) (-1.75,0.89) (-1.78,1.03) (-1.80,1.17) (-1.83,1.31) (-1.86,1.44) (-1.88,1.56) (-1.90,1.69) (-1.93,1.81) (-1.95,1.94) (-1.97,2.06) (-1.99,2.18) (-2.00,2.30) (-2.02,2.42) (-2.05,2.65) (-2.06,2.77) (-2.07,2.89) (-2.09,3.12) (-2.11,3.35) (-2.12,3.47) (-2.14,3.70) (-2.15,3.93)};
+                \draw[Eveldlijn,fill=none] plot coordinates {(1.65,0.00) (1.65,0.13) (1.68,0.41) (1.70,0.60) (1.72,0.75) (1.75,0.89) (1.78,1.03) (1.80,1.17) (1.83,1.31) (1.86,1.44) (1.88,1.56) (1.90,1.69) (1.93,1.81) (1.95,1.94) (1.97,2.06) (1.99,2.18) (2.00,2.30) (2.02,2.42) (2.05,2.65) (2.06,2.77) (2.07,2.89) (2.09,3.12) (2.11,3.35) (2.12,3.47) (2.14,3.70) (2.15,3.93)};
+                \draw[Eveldlijn,fill=none] plot coordinates {(-2.89,0.00) (-2.89,0.19) (-2.89,0.34) (-2.90,0.50) (-2.90,0.64) (-2.91,0.77) (-2.92,0.91) (-2.93,1.04) (-2.94,1.17) (-2.95,1.30) (-2.96,1.43) (-2.97,1.56) (-2.98,1.69) (-2.99,1.81) (-3.00,1.94) (-3.01,2.06) (-3.02,2.19) (-3.03,2.31) (-3.04,2.43) (-3.05,2.56) (-3.06,2.68) (-3.07,2.80) (-3.07,2.92) (-3.08,3.04) (-3.09,3.16) (-3.10,3.28) (-3.11,3.40) (-3.11,3.52) (-3.12,3.64) (-3.13,3.76) (-3.13,3.88) (-3.14,4.00)};
+                \draw[Eveldlijn,fill=none] plot coordinates {(2.89,0.00) (2.89,0.19) (2.89,0.34) (2.90,0.50) (2.90,0.64) (2.91,0.77) (2.92,0.91) (2.93,1.04) (2.94,1.17) (2.95,1.30) (2.96,1.43) (2.97,1.56) (2.98,1.69) (2.99,1.81) (3.00,1.94) (3.01,2.06) (3.02,2.19) (3.03,2.31) (3.04,2.43) (3.05,2.56) (3.06,2.68) (3.07,2.80) (3.07,2.92) (3.08,3.04) (3.09,3.16) (3.10,3.28) (3.11,3.40) (3.11,3.52) (3.12,3.64) (3.13,3.76) (3.13,3.88) (3.14,4.00)};
+                \draw[Eveldlijn,fill=none] plot coordinates {(0.00,1.60) (0.00,1.83) (0.00,2.08) (0.00,2.39) (0.00,2.74) (0.00,3.11) (0.00,3.50) (0.00,3.90)};
+            \end{scope}
+            % onweerswolk
+            \fill[gray!25] (-4,4) rectangle (4,4.6);
+            \foreach \x in {-3.5,-2.5,...,3.5} {\node at (\x,4.3) {$-$};}
+            \node[right, gray!40!black] at (4,4.3) {onweerswolk};
+            % aarde
+            \fill[brown!25] (-4,-0.45) rectangle (4,0);
+            \draw[thick] (-4,0) -- (4,0);
+            \node[right, brown!50!black] at (4,-0.2) {aarde};
+            % bliksemafleider
+            \draw[line width=2pt, gray!50!black] (0,0) -- (0,1.6);
+            \node[gray!30!black, font=\small] at (0,-0.22) {bliksemafleider};
+            \draw[gray!40!black, -{Latex[length=2mm]}] (2.0,1.0) node[right, fill=white, inner sep=1pt, font=\small]{spits} -- (0.08,1.55);
+        \end{tikzpicture}
+    \captionof{figure}{Schets (niet op schaal) van de equipotentiaaloppervlakken (paarse stippellijnen) en de veldlijnen (oranje) tussen een onweerswolk en de aarde, met een geaarde bliksemafleider. Boven de spits liggen de equipotentiaaloppervlakken dicht bij elkaar: daar is het veld het sterkst.}
+    \label{fig:bliksemafleider_equipotentiaal}
+\end{center}
 
 % AFBEELDING: bliksemafleider op een dak
 % bron: https://commons.wikimedia.org/wiki/File:Lightning_rod,_Woodland_Plantation_House,_LaPlace,_Louisiana.jpg
@@ -64,10 +116,14 @@ Een bliksemafleider (figuur~\ref{fig:bliksemafleider}) is een metalen punt op ee
     \captionsetup{width=0.85\textwidth}
     \includegraphics[width=0.45\textwidth]{pic5/elektriciteit/potentiaal/bliksemafleider.jpg}
     \fotobron{Infrogmation of New Orleans}{CC BY-SA 4.0}{https://commons.wikimedia.org/wiki/File:Lightning_rod,_Woodland_Plantation_House,_LaPlace,_Louisiana.jpg}
-    \captionof{figure}{Een bliksemafleider: een metalen staaf met een punt op het hoogste deel van het dak, via een draad verbonden met de aarde.}
+    \captionof{figure}{Een bliksemafleider: een metalen staaf met een spits op het hoogste deel van het dak, via een draad verbonden met de aarde.}
     \label{fig:bliksemafleider}
 \end{center}
-\end{remark}
+\end{example}
+
+\begin{example}[foldable=true,title={Toepassing: de vandegraaffgenerator}]\nl
+In een vandegraaffgenerator wordt lading naar een holle metalen bol gebracht. Het veld binnen de bol is nul, dus kan de bol tot een zeer hoge potentiaal worden opgeladen (zie ook de kooi van Faraday).
+\end{example}
 
 \begin{question}
     Welke uitspraken over equipotentiaaloppervlakken in een homogeen elektrisch veld zijn juist?

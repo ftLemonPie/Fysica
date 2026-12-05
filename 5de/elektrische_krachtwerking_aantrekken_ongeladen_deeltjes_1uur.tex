@@ -42,12 +42,14 @@ Met een positief geladen staaf gebeurt hetzelfde, maar dan worden de vrije elekt
                 \neglading{n2}{2.8,0}
                 \neglading{n3}{2.6,-0.8}
                 \node[below] at (1.6,-1.55) {neutrale metalen bol};
+                % verplaatsing van de vrije elektronen
+                \draw[thick, gray!60!black, -{Latex[length=2.5mm]}] (0.6,1.85) -- (2.6,1.85) node[midway, above, font=\small] {vrije elektronen};
                 % krachten
                 \draw[kracht] (p2.west) -- ++(-1.2,0) node[midway, above=1pt] {$\vec{\mathbf{F}}_{\text{aantr}}$};
                 \draw[kracht] (n2.east) -- ++(0.6,0) node[midway, above=3pt] {$\vec{\mathbf{F}}_{\text{afst}}$};
             \end{tikzpicture}
     \end{center}
-    \caption{Influentie in een neutrale metalen bol. De negatief geladen staaf duwt de vrije elektronen naar de verre kant van de bol. De nabije kant krijgt een tekort aan elektronen en wordt positief. Omdat die positieve kant dichter bij de staaf ligt, is de aantrekkende kracht groter dan de afstotende kracht (de vectoren zijn niet op schaal).}
+    \caption{Influentie in een neutrale metalen bol. De negatief geladen staaf duwt de vrije elektronen naar de verre kant van de bol. De nabije kant krijgt een tekort aan elektronen en wordt positief. De positieve roosterionen blijven op hun plaats. Omdat die positieve kant dichter bij de staaf ligt, is de aantrekkende kracht groter dan de afstotende kracht (de vectoren zijn niet op schaal).}
     \label{fig:influentie_geleider}
 \end{figure}
 %---------------------------

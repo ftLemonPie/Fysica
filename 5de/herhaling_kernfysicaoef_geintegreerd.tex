@@ -1,0 +1,327 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Herhaling: vraagstukken over meerdere hoofdstukken}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Vraagstukken die leerstof over de atoomkern, radioactiviteit en ioniserende straling combineren.
+\end{abstract}
+\maketitle
+
+%———————————————————————————————————————
+% GEÏNTEGREERDE HERHALINGSOEFENINGEN KERNFYSICA H7-H9
+% Elke oefening combineert minstens twee hoofdstukken (zie commentaar).
+% Van makkelijk naar moeilijk.
+%———————————————————————————————————————
+\section{Vraagstukken over meerdere hoofdstukken}
+
+In elk vraagstuk hieronder heb je leerstof uit meer dan één hoofdstuk nodig. De deelvragen bouwen op elkaar verder: gebruik je resultaat van een vorige deelvraag in de volgende.
+
+%———————————————————————————————————————
+% GEÏNTEGREERD 1 (H8 + H9): radon in de kelder: alfaverval, aantal kernen, besmetting
+\begin{exercise}
+    Radon-222 is een radioactief edelgas dat uit de bodem komt. Het is in België de grootste natuurlijke bron van stralingsdosis.
+
+    \begin{question}
+        Radon-222 is een alfastraler. Welke dochterkern ontstaat?
+
+        \[ A = \answer[onlineshowanswerbutton]{218} \qquad Z = \answer[onlineshowanswerbutton]{84} \]
+
+        De dochterkern is \wordChoice{\choice{radium-226}\choice{radon-218}\choice[correct]{polonium-218}\choice{lood-214}}.
+
+        \begin{solution}\nl
+            \[ \ce{^{222}_{86}Rn} \rightarrow \ce{^{218}_{84}Po} + \ce{^{4}_{2}He} \]
+            Volgens de tabel met nucliden is polonium-218 zelf ook een alfastraler, met een halveringstijd van ongeveer drie minuten.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        In een kelder van $50\,\mathrm{m^3}$ meet men $200\,\mathrm{Bq}$ radon per kubieke meter lucht. Hoeveel radonkernen zitten er in de kelderlucht?
+
+        \[ N = \answer[tolerance=0.1,onlineshowanswerbutton]{4.8} \cdot 10^{9} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:} $V = 50\,\mathrm{m^3}$, $200\,\mathrm{Bq/m^3}$, $T_{1/2} = 3{,}8235\,\mathrm{d}$ (tabel)
+
+            \underline{Gevraagd:} $N$
+
+            \underline{Oplossing:}
+            \begin{align*}
+                A &= 200\,\frac{\mathrm{Bq}}{\mathrm{m^3}} \cdot 50\,\mathrm{m^3} = 1{,}0 \cdot 10^{4}\,\mathrm{Bq}\\
+                T_{1/2} &= 3{,}8235 \cdot 86\,400\,\mathrm{s} = 3{,}3035 \cdot 10^{5}\,\mathrm{s}\\
+                N &= \frac{A \cdot T_{1/2}}{\ln 2} = \frac{1{,}0 \cdot 10^{4}\,\mathrm{s}^{-1} \cdot 3{,}3035 \cdot 10^{5}\,\mathrm{s}}{0{,}693} = \boxed{4{,}8 \cdot 10^{9}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Alfastraling wordt al door een blad papier tegengehouden. Waarom is radon toch zo schadelijk?
+
+        \begin{multipleChoice}
+            \choice{Omdat radon ook veel gammastraling uitzendt die door de muren gaat.}
+            \choice[correct]{Omdat je radon en zijn dochters inademt: de alfadeeltjes geven hun energie af in het longweefsel.}
+            \choice{Omdat radon een zeer lange halveringstijd heeft.}
+        \end{multipleChoice}
+
+        \begin{solution}\nl
+            Radon is een gas dat je inademt. Zijn dochters (zoals polonium-218) blijven aan stofdeeltjes in de longen hangen. De alfastraling komt dan van binnenuit: dat is besmetting. Alfadeeltjes ioniseren het sterkst. Goed verluchten verlaagt de radonconcentratie in huis.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEÏNTEGREERD 2 (H7 + H8): PET-scan met fluor-18: beta-plusverval, annihilatie, activiteit
+\begin{exercise}
+    Voor een PET-scan krijgt een patiënt een suiker ingespoten waarin fluor-18 zit. Fluor-18 is een $\beta^+$-straler. Het positron komt meteen een elektron tegen en annihileert. De twee fotonen die daarbij ontstaan, worden rond de patiënt gedetecteerd. Neem aan dat elke fluor-18-kern via $\beta^+$ vervalt. De ingespoten activiteit is $300\,\mathrm{MBq}$.
+
+    \begin{question}
+        Vul de vervalvergelijking aan:
+        \[ \ce{^{18}_{9}F} \rightarrow {}^{A}_{Z}\mathrm{Y} + \ce{^{0}_{+1}e} + \nu_e \]
+
+        \[ A = \answer[onlineshowanswerbutton]{18} \qquad Z = \answer[onlineshowanswerbutton]{8} \]
+
+        De dochterkern is \wordChoice{\choice[correct]{zuurstof-18}\choice{neon-18}\choice{fluor-17}\choice{stikstof-14}}.
+
+        \begin{solution}\nl
+            Bovenaan: $18 = A + 0$, dus $A = 18$. Onderaan: $9 = Z + 1$, dus $Z = 8$: zuurstof. Bij $\beta^+$-verval wordt een proton een neutron. De dochterkern $\ce{^{18}_{8}O}$ is stabiel.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Bij elke annihilatie ontstaan twee fotonen van elk $0{,}511\,\mathrm{MeV}$ (de rustenergie van een elektron). Bereken hoeveel energie de fotonen samen per seconde wegdragen, net na de inspuiting.
+
+        \[ \frac{E}{t} = \answer[tolerance=0.1,onlineshowanswerbutton]{4.9} \cdot 10^{-5}\,\mathrm{J/s} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:} $A = 300 \cdot 10^{6}\,\mathrm{Bq}$, $E_\gamma = 0{,}511\,\mathrm{MeV}$, $1\,\mathrm{MeV} = 1{,}60 \cdot 10^{-13}\,\mathrm{J}$
+
+            \underline{Gevraagd:} energie per seconde
+
+            \underline{Oplossing:} per seconde vervallen $3{,}00 \cdot 10^{8}$ kernen en elk verval levert twee fotonen.
+            \[ \frac{E}{t} = 3{,}00 \cdot 10^{8}\,\frac{1}{\mathrm{s}} \cdot 2 \cdot 0{,}511 \cdot 1{,}60 \cdot 10^{-13}\,\mathrm{J} = \boxed{4{,}9 \cdot 10^{-5}\,\mathrm{J/s}} \]
+            Dat is weinig energie, maar het zijn wel $6{,}0 \cdot 10^{8}$ fotonen per seconde: genoeg voor een scherp beeld.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        De scan begint $4{,}0$ uur na de bereiding van de spuit. Bereken de activiteit op dat moment als de spuit bij de bereiding $300\,\mathrm{MBq}$ had. Zoek de halveringstijd op in de tabel met nucliden.
+
+        \[ A = \answer[tolerance=0.2,onlineshowanswerbutton]{6.6} \cdot 10^{7}\,\mathrm{Bq} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:} $A_0 = 3{,}00 \cdot 10^{8}\,\mathrm{Bq}$, $t = 4{,}0\,\mathrm{h} = 240\,\mathrm{min}$, $T_{1/2} = 109{,}77\,\mathrm{min}$ (tabel)
+
+            \underline{Gevraagd:} $A$
+
+            \underline{Oplossing:}
+            \[ A = A_0 \cdot \left(\frac{1}{2}\right)^{t/T_{1/2}} = 3{,}00 \cdot 10^{8}\,\mathrm{Bq} \cdot \left(\frac{1}{2}\right)^{240/109{,}77} = \boxed{6{,}6 \cdot 10^{7}\,\mathrm{Bq}} \]
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Waarom wordt fluor-18 meestal in of vlak bij het ziekenhuis gemaakt?
+
+        \begin{multipleChoice}
+            \choice{Omdat fluor-18 bij transport gevaarlijke alfastraling uitzendt.}
+            \choice[correct]{Omdat de halveringstijd kort is: na een lange rit is het meeste fluor-18 al vervallen.}
+            \choice{Omdat de dochterkern radioactief is.}
+        \end{multipleChoice}
+
+        \begin{solution}\nl
+            Met een halveringstijd van minder dan twee uur verlies je bij elke twee uur transport de helft van de activiteit. Die korte halveringstijd is wel een voordeel voor de patiënt: na een dag is er bijna niets meer over.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEÏNTEGREERD 3 (H8 + H9): kobalt-60: gammastraling, vervalwet, dosis, bestraling
+\begin{exercise}
+    In ziekenhuizen en bij het steriliseren van medisch materiaal gebruikt men kobalt-60-bronnen. Kobalt-60 vervalt via $\beta^-$ naar een aangeslagen nikkel-60-kern, die meteen twee gammafotonen uitzendt van $1{,}17\,\mathrm{MeV}$ en $1{,}33\,\mathrm{MeV}$.
+
+    \begin{question}
+        Welke straling van deze bron gebruikt men om een tumor diep in het lichaam of een verpakte spuit te bestralen?
+
+        \wordChoice{\choice{de bètastraling}\choice[correct]{de gammastraling}}
+
+        \begin{solution}\nl
+            De bètastraling wordt al in de omhulling van de bron tegengehouden. Alleen gammastraling dringt diep genoeg door.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Welk deel van de activiteit is na $10{,}0$ jaar nog over? Zoek de halveringstijd op in de tabel met nucliden.
+
+        \[ \frac{A}{A_0} = \answer[tolerance=0.007,onlineshowanswerbutton]{0.268} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:} $t = 10{,}0$ jaar, $T_{1/2} = 5{,}2713$ jaar (tabel)
+
+            \underline{Gevraagd:} $\frac{A}{A_0}$
+
+            \underline{Oplossing:}
+            \[ \frac{A}{A_0} = \left(\frac{1}{2}\right)^{t/T_{1/2}} = \left(\frac{1}{2}\right)^{10{,}0/5{,}2713} = \boxed{0{,}268} \]
+            Daarom moet een kobaltbron om de paar jaar vervangen worden: anders duurt elke bestraling te lang.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Een tumor van $0{,}20\,\mathrm{kg}$ moet een geabsorbeerde dosis van $2{,}0\,\mathrm{Gy}$ krijgen. Hoeveel vervallen zijn daarvoor nodig als de tumor bij elk van die vervallen de energie van beide fotonen volledig opneemt?
+
+        \[ n = \answer[tolerance=0.03,onlineshowanswerbutton]{1.0} \cdot 10^{12} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:} $m = 0{,}20\,\mathrm{kg}$, $D = 2{,}0\,\mathrm{Gy}$, energie per verval $1{,}17\,\mathrm{MeV} + 1{,}33\,\mathrm{MeV} = 2{,}50\,\mathrm{MeV}$
+
+            \underline{Gevraagd:} $n$
+
+            \underline{Oplossing:}
+            \begin{align*}
+                E &= D \cdot m = 2{,}0\,\frac{\mathrm{J}}{\mathrm{kg}} \cdot 0{,}20\,\mathrm{kg} = 0{,}40\,\mathrm{J}\\
+                n &= \frac{E}{E_{\text{verval}}} = \frac{0{,}40\,\mathrm{J}}{2{,}50 \cdot 1{,}60 \cdot 10^{-13}\,\mathrm{J}} = \boxed{1{,}0 \cdot 10^{12}}
+            \end{align*}
+            In werkelijkheid treft maar een klein deel van de fotonen de tumor. Daarom gebruikt men bronnen met een zeer grote activiteit.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Spuiten worden in hun verpakking met gammastraling van kobalt-60 gesteriliseerd. Zijn de spuiten daarna radioactief?
+
+        \wordChoice{\choice{ja}\choice[correct]{nee}}
+
+        \begin{solution}\nl
+            De spuiten worden bestraald, niet besmet: er komt geen kobalt-60 op of in de spuiten. De gammastraling doodt de bacteriën en is daarna weg. Daarom kan men ook voedsel op die manier bestralen.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEÏNTEGREERD 4 (H7 + H8 + H9): cesium-137: splijting, beta-minverval, vervalwet, besmetting
+\begin{exercise}
+    Bij het splijten van uranium-235 ontstaat onder andere cesium-137. Na het ongeval in Tsjernobyl kwam veel cesium-137 in de omgeving terecht.
+
+    \begin{question}
+        Vul de splijtingsreactie aan:
+        \[ \ce{^{235}_{92}U} + \ce{^{1}_{0}n} \rightarrow \ce{^{137}_{55}Cs} + {}^{A}_{Z}\mathrm{X} + 2\,\ce{^{1}_{0}n} \]
+
+        \[ A = \answer[onlineshowanswerbutton]{97} \qquad Z = \answer[onlineshowanswerbutton]{37} \]
+
+        Het tweede brokstuk is een isotoop van \wordChoice{\choice{krypton (Kr)}\choice[correct]{rubidium (Rb)}\choice{strontium (Sr)}\choice{barium (Ba)}}.
+
+        \begin{solution}\nl
+            Bovenaan: $235 + 1 = 137 + A + 2 \cdot 1$, dus $A = 97$. Onderaan: $92 + 0 = 55 + Z + 2 \cdot 0$, dus $Z = 37$: rubidium-97. Zo'n brokstuk heeft veel te veel neutronen en vervalt snel verder via $\beta^-$.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Cesium-137 is een $\beta^-$-straler. Welke dochterkern ontstaat?
+
+        \[ A = \answer[onlineshowanswerbutton]{137} \qquad Z = \answer[onlineshowanswerbutton]{56} \]
+
+        De dochterkern is \wordChoice{\choice{xenon-137}\choice{cesium-136}\choice[correct]{barium-137}\choice{lanthaan-138}}.
+
+        \begin{solution}\nl
+            \[ \ce{^{137}_{55}Cs} \rightarrow \ce{^{137}_{56}Ba} + \ce{^{0}_{-1}e} + \bar{\nu}_e \]
+            Bij $\beta^-$-verval blijft $A$ gelijk en stijgt $Z$ met $1$. Volgens de tabel met nucliden is barium-137 stabiel.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Na hoeveel jaar is er nog $0{,}10\,\%$ van het cesium-137 uit Tsjernobyl over? Zoek de halveringstijd op in de tabel met nucliden.
+
+        \[ t = \answer[tolerance=8,onlineshowanswerbutton]{301}\,\text{jaar} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:} $\frac{N}{N_0} = 0{,}0010$, $T_{1/2} = 30{,}1671$ jaar (tabel)
+
+            \underline{Gevraagd:} $t$
+
+            \underline{Oplossing:} uit de vervalwet $\frac{N}{N_0} = \left(\frac{1}{2}\right)^{t/T_{1/2}}$ volgt
+            \[ t = T_{1/2} \cdot \frac{\log 0{,}0010}{\log 0{,}5} = 30{,}1671\,\text{jaar} \cdot 9{,}97 = \boxed{301\,\text{jaar}} \]
+            Dat is ongeveer tien halveringstijden: $\left(\frac{1}{2}\right)^{10} = \frac{1}{1024} \approx 0{,}10\,\%$.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Cesium gedraagt zich in het lichaam zoals kalium en komt via gras en melk in de voeding. Waarom vormt cesium-137 in de grond rond Tsjernobyl daardoor nog lang een probleem? Gebruik de begrippen besmetting en halveringstijd.
+
+        \begin{solution}\nl
+            Wie besmette melk of besmet voedsel eet, krijgt cesium-137 in het lichaam: dat is besmetting. De bètastraling wordt dan van binnenuit volledig in het weefsel opgenomen. Omdat de halveringstijd ongeveer $30$ jaar is, blijft het cesium tientallen jaren in de grond en de voedselketen.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEÏNTEGREERD 5 (H7 + H8 + H9, 2 uur): plutonium-239 in de longen: alfaverval, Q-waarde, dosis
+\begin{exercise}
+    Plutonium-239 ontstaat in kernreactoren. Het is een alfastraler. Als je plutoniumstof inademt, blijft het lang in de longen zitten.
+
+    \begin{question}
+        Vul de vervalvergelijking aan:
+        \[ \ce{^{239}_{94}Pu} \rightarrow {}^{A}_{Z}\mathrm{Y} + \ce{^{4}_{2}He} \]
+
+        \[ A = \answer[onlineshowanswerbutton]{235} \qquad Z = \answer[onlineshowanswerbutton]{92} \]
+
+        De dochterkern is \wordChoice{\choice{thorium-235}\choice[correct]{uranium-235}\choice{neptunium-239}\choice{plutonium-235}}.
+
+        \begin{solution}\nl
+            Bovenaan: $239 = A + 4$, dus $A = 235$. Onderaan: $94 = Z + 2$, dus $Z = 92$: uranium-235.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Bereken de energie $Q$ die bij één verval vrijkomt. Zoek de atoommassa's op in de tabel met nucliden.
+
+        \[ Q = \answer[tolerance=0.1,onlineshowanswerbutton]{5.245}\,\mathrm{MeV} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:} $m_{\text{Pu}} = 239{,}052162\,\mathrm{u}$, $m_{\text{U}} = 235{,}043928\,\mathrm{u}$, $m_{\text{He}} = 4{,}002603\,\mathrm{u}$ (tabel)
+
+            \underline{Gevraagd:} $Q$
+
+            \underline{Oplossing:}
+            \begin{align*}
+                Q &= (m_{\text{voor}} - m_{\text{na}}) \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}}\\
+                &= (239{,}052162\,\mathrm{u} - 235{,}043928\,\mathrm{u} - 4{,}002603\,\mathrm{u}) \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}}\\
+                &= 0{,}005631\,\mathrm{u} \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}} = \boxed{5{,}245\,\mathrm{MeV}}
+            \end{align*}
+            $Q > 0$: het verval is exo-energetisch, zoals elk spontaan verval.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        In de longen ($1{,}0\,\mathrm{kg}$) zit plutonium-239 met een activiteit van $50\,\mathrm{Bq}$. Neem aan dat de activiteit een jaar lang gelijk blijft en dat de longen bij elk verval de energie $Q$ volledig opnemen. Bereken het dosisequivalent in de longen na één jaar.
+
+        \[ H = \answer[tolerance=0.07,onlineshowanswerbutton]{2.6} \cdot 10^{-2}\,\mathrm{Sv} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:} $A = 50\,\mathrm{Bq}$, $t = 1$ jaar, $Q = 5{,}245\,\mathrm{MeV}$, $m = 1{,}0\,\mathrm{kg}$, $w_R = 20$
+
+            \underline{Gevraagd:} $H$
+
+            \underline{Oplossing:} eerst het aantal vervallen in een jaar, dan de energie, de geabsorbeerde dosis en het dosisequivalent.
+            \begin{align*}
+                n &= A \cdot t = 50\,\frac{1}{\mathrm{s}} \cdot 365{,}25 \cdot 86\,400\,\mathrm{s} = 1{,}58 \cdot 10^{9}\\
+                E &= n \cdot Q = 1{,}58 \cdot 10^{9} \cdot 5{,}245 \cdot 1{,}60 \cdot 10^{-13}\,\mathrm{J} = 1{,}32 \cdot 10^{-3}\,\mathrm{J}\\
+                D &= \frac{E}{m} = \frac{1{,}32 \cdot 10^{-3}\,\mathrm{J}}{1{,}0\,\mathrm{kg}} = 1{,}32 \cdot 10^{-3}\,\mathrm{Gy}\\
+                H &= w_R \cdot D = 20 \cdot 1{,}32 \cdot 10^{-3}\,\mathrm{Gy} = \boxed{2{,}6 \cdot 10^{-2}\,\mathrm{Sv}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Waarom mag je hier aannemen dat de activiteit een jaar lang gelijk blijft? En waarom is plutonium-239 buiten het lichaam veel minder gevaarlijk dan erin?
+
+        \begin{solution}\nl
+            De halveringstijd is $2{,}411 \cdot 10^{4}$ jaar. In één jaar vervalt maar een heel klein deel van de kernen, dus de activiteit verandert bijna niet. Buiten het lichaam houden de dode hoornlaag van de huid of een blad papier de alfadeeltjes al tegen. In de longen geven ze al hun energie af aan levend weefsel. Daar telt ook de weegfactor $20$.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+
+\end{document}

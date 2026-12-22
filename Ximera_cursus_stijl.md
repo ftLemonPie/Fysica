@@ -94,6 +94,7 @@ Gedeelde preamble met o.a.:
   - Bij een `tikzpicture[scale=X]` met X ≠ 1: voeg `transform shape` toe aan de opties, anders schalen de ladingsnodes niet mee met de rest van de figuur.
   - Magnetisme: `stroom` (stijl voor de stroomzin langs een draad), `\stroomuit{naam}{coord}` / `\stroomin{naam}{coord}` (draad loodrecht op het blad, stroom uit/in het blad, als node), `\staafmagneet[lengte]{naam}{midden}{hoek}` (N rood, Z grijs; maakt de punten `naam`, `naam-N`, `naam-Z`) en `\kompasnaald[lengte]{midden}{hoek}` (rode punt = N). `Mveldlijn` heeft geen `fill`, zodat ook kromme veldlijnen (`plot[smooth]`) niet worden opgevuld.
   - Veldlijnen met de gecentreerde pijl (`Eveldlijn`, `Mveldlijn`) geven bij sommige `scale`-waarden een *Dimension too large*-fout: teken zulke figuren liever op ware grootte (zonder `scale`). Dezelfde fout kan komen van een veldlijn met een formule en `plot[smooth, domain=...]`: laat daar `smooth` weg en neem `samples=100` (22/12/26, `lorentzkracht_lading.tex`). Exacte veldlijnpatronen (staafmagneet, spoel, ...) worden in Python berekend en als `plot[smooth] coordinates {...}` in de figuur gezet.
+- **Tabellen**: `tabular` met `\toprule`, `\midrule` en `\bottomrule` (geen verticale lijnen). In html komt de opmaak uit `global.css` en niet uit LaTeX: de eerste rij wordt altijd de hoofding, een rij uit één `\multicolumn` een tussentitel. Een tabel met figuren in de eerste rij (figuren naast elkaar) krijgt geen lijnen. Kleuren of lijnen aanpassen doe je enkel in `global.css`, niet per tabel.
 - `\samenbox{titel}{tekst}`, `\nl`, `\mylink`
 - `tkz-euclide` voor driehoeken/hoeken (`\tkzDefPoint`, `\tkzDrawPolygon`, `\tkzFillAngle`, ...)
 
@@ -369,6 +370,7 @@ Kort: titel, abstract, `\maketitle`, één inleidende zin over wat volgt. Geen `
   als verdieping voor sterkere leerlingen, duidelijk gelabeld als extra.
 - Ook de potentiaal van een puntlading ($V = kQ/r$) is **"Extra"** (verdieping),
   duidelijk zo gelabeld.
+- Magnetisme (LPD 5/6 F): de oorzaak van magnetisme in materie (baanbeweging en spin van elektronen) en het gedrag van ferromagnetische stoffen, uitgelegd met elementaire magneetjes, zijn **gewone leerstof** (afspraak 22/12/26). Weissgebieden, curietemperatuur en para- en diamagnetisme zijn **Extra**. De term "magnetische influentie" staat één keer (in de definitie); elders spreken we van magnetisering.
 - Altijd eerst het leerplan checken vóór er inhoud wordt toegevoegd.
 - Bronmateriaal (scans Interactie, Serway, leerplan) staat in een aparte map
   **naast** de repo (`~/Ximera/Bronnen/`, per hoofdstuk), **nooit in de repo**

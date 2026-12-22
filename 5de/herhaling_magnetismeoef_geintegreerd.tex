@@ -1,0 +1,427 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Herhaling: vraagstukken over meerdere hoofdstukken}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Vraagstukken die het magnetisch veld, de lorentzkracht en elektromagnetische inductie combineren.
+\end{abstract}
+\maketitle
+
+%———————————————————————————————————————
+% GEÏNTEGREERDE HERHALINGSOEFENINGEN H4-H6 (2 uur)
+% Elke oefening combineert minstens twee hoofdstukken (zie commentaar).
+% Van makkelijk naar moeilijk.
+%———————————————————————————————————————
+\section{Vraagstukken over meerdere hoofdstukken}
+
+In elk vraagstuk hieronder heb je leerstof uit meer dan één hoofdstuk nodig. De deelvragen bouwen op elkaar verder: gebruik je resultaat van een vorige deelvraag in de volgende.
+
+%———————————————————————————————————————
+% GEÏNTEGREERD 1 (H4 + H5 + H6): hoogspanningskabel: lorentzkracht in het aardveld, veld van de kabel, inductie bij wisselstroom
+\begin{exercise}
+    Een horizontale hoogspanningskabel voert een stroom van $500\,\mathrm{A}$. Het aardmagnetisch veld ter plaatse heeft een component van $2{,}0 \cdot 10^{-5}\,\mathrm{T}$ loodrecht op de kabel. Je bekijkt een stuk kabel van $100\,\mathrm{m}$ tussen twee masten.
+
+    \begin{question}
+        Bereken de lorentzkracht die het aardmagnetisch veld op dat stuk kabel uitoefent.
+
+        \[ F_L = \answer[tolerance=0.025,onlineshowanswerbutton]{1.0} \, \mathrm{N} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & I = 500\,\mathrm{A} & & B = 2{,}0 \cdot 10^{-5}\,\mathrm{T} & & \ell = 100\,\mathrm{m} & & \alpha = 90^\circ
+            \end{align*}
+
+            \underline{Gevraagd:} $F_L$
+
+            \underline{Oplossing:}
+            \begin{align*}
+                F_L &= B \cdot I \cdot \ell = 2{,}0 \cdot 10^{-5}\,\mathrm{T} \cdot 500\,\mathrm{A} \cdot 100\,\mathrm{m} = \boxed{1{,}0\,\mathrm{N}}
+            \end{align*}
+            Dat is heel weinig vergeleken met het gewicht van de kabel.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Bereken het magnetisch veld van de kabel zelf op de grond, $10\,\mathrm{m}$ onder de kabel.
+
+        \[ B = \answer[tolerance=0.025,onlineshowanswerbutton]{1.0} \cdot 10^{-5}\,\mathrm{T} \]
+
+        Dat veld is \wordChoice{\choice[correct]{kleiner dan}\choice{even groot als}\choice{groter dan}} het aardmagnetisch veld.
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & I = 500\,\mathrm{A} & & r = 10\,\mathrm{m}
+            \end{align*}
+
+            \underline{Gevraagd:} $B$
+
+            \underline{Oplossing:}
+            \begin{align*}
+                B &= \frac{\mu_0 \cdot I}{2\pi \cdot r} = \frac{4\pi \cdot 10^{-7}\,\mathrm{T\cdot m/A} \cdot 500\,\mathrm{A}}{2\pi \cdot 10\,\mathrm{m}} = \boxed{1{,}0 \cdot 10^{-5}\,\mathrm{T}}
+            \end{align*}
+            Dat is de helft van de gegeven component van het aardmagnetisch veld.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Door de kabel loopt een \textbf{wisselstroom} van $50\,\mathrm{Hz}$. Onder de kabel leg je een grote spoel, aangesloten op een gevoelige spanningsmeter. Wat meet je?
+
+        \begin{multipleChoice}
+            \choice{niets, want de spoel raakt de kabel niet}
+            \choice[correct]{een kleine wisselspanning, want het veld van de kabel verandert voortdurend}
+            \choice{een constante spanning, want de stroom in de kabel is groot}
+        \end{multipleChoice}
+
+        \begin{solution}\nl
+            De wisselstroom wisselt voortdurend van zin en grootte. Het magnetisch veld van de kabel verandert mee en dus ook het veld door de spoel. Daardoor ontstaat er in de spoel een inductiespanning, die ook een wisselspanning is.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEÏNTEGREERD 2 (H4 + H5): veld in een spoel, lorentzkracht op een draadje in de spoel
+\begin{exercise}
+    Een lange spoel zonder kern is $20\,\mathrm{cm}$ lang, heeft $500$ windingen en voert een stroom van $2{,}0\,\mathrm{A}$. Binnenin de spoel spant men een recht draadje loodrecht op de as van de spoel. Het stuk draadje binnen de spoel is $3{,}0\,\mathrm{cm}$ lang en voert een stroom van $5{,}0\,\mathrm{A}$.
+
+    \begin{question}
+        Bereken het magnetisch veld binnenin de spoel.
+
+        \[ B = \answer[tolerance=0.16,onlineshowanswerbutton]{6.3} \cdot 10^{-3}\,\mathrm{T} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & N = 500 & & \ell = 0{,}20\,\mathrm{m} & & I = 2{,}0\,\mathrm{A}
+            \end{align*}
+
+            \underline{Gevraagd:} $B$
+
+            \underline{Oplossing:}
+            \begin{align*}
+                B &= \frac{\mu_0 \cdot N \cdot I}{\ell} = \frac{4\pi \cdot 10^{-7}\,\mathrm{T\cdot m/A} \cdot 500 \cdot 2{,}0\,\mathrm{A}}{0{,}20\,\mathrm{m}} = \boxed{6{,}3 \cdot 10^{-3}\,\mathrm{T}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Bereken de lorentzkracht op het draadje.
+
+        \[ F_L = \answer[tolerance=0.024,onlineshowanswerbutton]{0.94} \cdot 10^{-3}\,\mathrm{N} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & B = 6{,}3 \cdot 10^{-3}\,\mathrm{T} & & I_d = 5{,}0\,\mathrm{A} & & \ell_d = 3{,}0 \cdot 10^{-2}\,\mathrm{m} & & \alpha = 90^\circ
+            \end{align*}
+
+            \underline{Gevraagd:} $F_L$
+
+            \underline{Oplossing:} Het veld in de spoel ligt langs de as, het draadje staat er loodrecht op.
+            \begin{align*}
+                F_L &= B \cdot I_d \cdot \ell_d = 6{,}3 \cdot 10^{-3}\,\mathrm{T} \cdot 5{,}0\,\mathrm{A} \cdot 3{,}0 \cdot 10^{-2}\,\mathrm{m} = \boxed{9{,}4 \cdot 10^{-4}\,\mathrm{N}}
+            \end{align*}
+            (gerekend met de niet-afgeronde waarde van $B$)
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Je verdubbelt de stroom door de \textbf{spoel}. De stroom door het draadje blijft gelijk. De kracht op het draadje wordt \wordChoice{\choice{even groot}\choice[correct]{twee keer zo groot}\choice{vier keer zo groot}\choice{de helft}}.
+
+        \begin{solution}\nl
+            Het veld in de spoel is recht evenredig met de stroom door de spoel: het verdubbelt. De lorentzkracht is recht evenredig met $B$, dus ook de kracht verdubbelt.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEÏNTEGREERD 3 (H4 + H5): elektromagneet aan een spanningsbron (wet van Ohm), lorentzkracht in de luchtspleet
+\begin{exercise}
+    Een elektromagneet bestaat uit een spoel van $10\,\mathrm{cm}$ lang met $200$ windingen rond een ijzeren kern met relatieve permeabiliteit $\mu_r = 150$. De spoel heeft een weerstand van $8{,}0\,\mathrm{\Omega}$ en is aangesloten op een spanningsbron van $12\,\mathrm{V}$. Neem aan dat het veld in de kern ook in een smalle opening van de kern (de luchtspleet) heerst.
+
+    \begin{question}
+        Bereken de stroomsterkte in de spoel.
+
+        \[ I = \answer[tolerance=0.04,onlineshowanswerbutton]{1.5} \, \mathrm{A} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & U = 12\,\mathrm{V} & & R = 8{,}0\,\mathrm{\Omega}
+            \end{align*}
+
+            \underline{Gevraagd:} $I$
+
+            \underline{Oplossing:} Met de wet van Ohm:
+            \begin{align*}
+                I &= \frac{U}{R} = \frac{12\,\mathrm{V}}{8{,}0\,\mathrm{\Omega}} = \boxed{1{,}5\,\mathrm{A}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Bereken het magnetisch veld in de kern.
+
+        \[ B = \answer[tolerance=0.014,onlineshowanswerbutton]{0.57} \, \mathrm{T} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & \mu_r = 150 & & N = 200 & & \ell = 0{,}10\,\mathrm{m} & & I = 1{,}5\,\mathrm{A}
+            \end{align*}
+
+            \underline{Gevraagd:} $B$
+
+            \underline{Oplossing:}
+            \begin{align*}
+                B &= \frac{\mu_r \cdot \mu_0 \cdot N \cdot I}{\ell} = \frac{150 \cdot 4\pi \cdot 10^{-7}\,\mathrm{T\cdot m/A} \cdot 200 \cdot 1{,}5\,\mathrm{A}}{0{,}10\,\mathrm{m}} = \boxed{0{,}57\,\mathrm{T}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        In de luchtspleet hangt een draadje van $4{,}0\,\mathrm{cm}$ loodrecht op het veld. Er loopt een stroom van $2{,}0\,\mathrm{A}$ door. Bereken de lorentzkracht op het draadje.
+
+        \[ F_L = \answer[tolerance=0.0011,onlineshowanswerbutton]{0.045} \, \mathrm{N} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & B = 0{,}57\,\mathrm{T} & & I_d = 2{,}0\,\mathrm{A} & & \ell_d = 4{,}0 \cdot 10^{-2}\,\mathrm{m}
+            \end{align*}
+
+            \underline{Gevraagd:} $F_L$
+
+            \underline{Oplossing:}
+            \begin{align*}
+                F_L &= B \cdot I_d \cdot \ell_d = 0{,}57\,\mathrm{T} \cdot 2{,}0\,\mathrm{A} \cdot 4{,}0 \cdot 10^{-2}\,\mathrm{m} = \boxed{4{,}5 \cdot 10^{-2}\,\mathrm{N}}
+            \end{align*}
+            (gerekend met de niet-afgeronde waarde van $B$)
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEÏNTEGREERD 4 (H5 + H6): luidspreker en microfoon
+\begin{exercise}
+    Het spoeltje van een luidspreker heeft $50$ windingen met een straal van $1{,}0\,\mathrm{cm}$. Het zit in de opening van een magneet, waar het veld $0{,}80\,\mathrm{T}$ is en overal loodrecht op de draad staat.
+
+    \begin{question}
+        Bereken de lorentzkracht op het spoeltje als er een stroom van $0{,}40\,\mathrm{A}$ door loopt.
+
+        \[ F_L = \answer[tolerance=0.025,onlineshowanswerbutton]{1.0} \, \mathrm{N} \]
+
+        \begin{hint}
+            Op elk stukje draad werkt een kracht in dezelfde zin, langs de as van de luidspreker. Hoe lang is de draad van het spoeltje in totaal?
+        \end{hint}
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & N = 50 & & r = 1{,}0 \cdot 10^{-2}\,\mathrm{m} & & B = 0{,}80\,\mathrm{T} & & I = 0{,}40\,\mathrm{A}
+            \end{align*}
+
+            \underline{Gevraagd:} $F_L$
+
+            \underline{Oplossing:} De totale lengte van de draad is $N$ keer de omtrek van één winding.
+            \begin{align*}
+                \ell &= N \cdot 2\pi \cdot r = 50 \cdot 2\pi \cdot 1{,}0 \cdot 10^{-2}\,\mathrm{m} = 3{,}1\,\mathrm{m}\\
+                F_L &= B \cdot I \cdot \ell = 0{,}80\,\mathrm{T} \cdot 0{,}40\,\mathrm{A} \cdot 3{,}1\,\mathrm{m} = \boxed{1{,}0\,\mathrm{N}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Je koppelt de luidspreker los van de versterker en sluit hem aan op een gevoelige spanningsmeter. Je roept luid voor het membraan. Wat meet je?
+
+        \begin{multipleChoice}
+            \choice{niets, want een luidspreker kan enkel geluid maken}
+            \choice[correct]{een kleine wisselspanning, want het spoeltje trilt in het veld van de magneet}
+            \choice{een constante spanning, want de magneet is permanent}
+        \end{multipleChoice}
+
+        \begin{solution}\nl
+            Het geluid doet het membraan en het spoeltje trillen. Het spoeltje beweegt ten opzichte van de magneet, dus het veld door het spoeltje verandert: er ontstaat een inductiespanning. De luidspreker werkt dan als een microfoon.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEÏNTEGREERD 5 (H4 + H6, 2 uur): elektromagneet met secundaire spoel: veld, flux, Faraday en Lenz
+\begin{exercise}
+    Een spoel van $15\,\mathrm{cm}$ lang met $300$ windingen zit rond een ijzeren kern met $\mu_r = 200$. Er loopt een stroom van $0{,}50\,\mathrm{A}$ door. Rond dezelfde kern zit een tweede spoel met $40$ windingen. De kern heeft een doorsnede van $2{,}0\,\mathrm{cm^2}$. Je schakelt de stroom in de eerste spoel uit. Na $0{,}010\,\mathrm{s}$ is hij nul.
+
+    \begin{question}
+        Bereken het magnetisch veld in de kern vóór het uitschakelen.
+
+        \[ B = \answer[tolerance=0.0063,onlineshowanswerbutton]{0.25} \, \mathrm{T} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & \mu_r = 200 & & N_1 = 300 & & \ell = 0{,}15\,\mathrm{m} & & I = 0{,}50\,\mathrm{A}
+            \end{align*}
+
+            \underline{Gevraagd:} $B$
+
+            \underline{Oplossing:}
+            \begin{align*}
+                B &= \frac{\mu_r \cdot \mu_0 \cdot N_1 \cdot I}{\ell} = \frac{200 \cdot 4\pi \cdot 10^{-7}\,\mathrm{T\cdot m/A} \cdot 300 \cdot 0{,}50\,\mathrm{A}}{0{,}15\,\mathrm{m}} = \boxed{0{,}25\,\mathrm{T}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Bereken de flux door één winding van de tweede spoel vóór het uitschakelen.
+
+        \[ \Phi = \answer[tolerance=0.13,onlineshowanswerbutton]{5.0} \cdot 10^{-5}\,\mathrm{Wb} \]
+
+        \begin{solution}\nl
+            De kern leidt het veld door de tweede spoel, loodrecht op de windingen ($\alpha = 0^\circ$):
+            \begin{align*}
+                \Phi &= B \cdot A = 0{,}25\,\mathrm{T} \cdot 2{,}0 \cdot 10^{-4}\,\mathrm{m^2} = \boxed{5{,}0 \cdot 10^{-5}\,\mathrm{Wb}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Bereken de gemiddelde inductiespanning in de tweede spoel.
+
+        \[ |U_i| = \answer[tolerance=0.005,onlineshowanswerbutton]{0.20} \, \mathrm{V} \]
+
+        \begin{solution}\nl
+            \begin{align*}
+                |U_i| &= N_2 \cdot \frac{|\Delta\Phi|}{\Delta t} = 40 \cdot \frac{5{,}0 \cdot 10^{-5}\,\mathrm{Wb}}{0{,}010\,\mathrm{s}} = \boxed{0{,}20\,\mathrm{V}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        De tweede spoel is een gesloten kring. Tijdens het uitschakelen loopt de inductiestroom in de tweede spoel \wordChoice{\choice[correct]{in dezelfde zin als}\choice{tegengesteld aan}} de stroom die in de eerste spoel liep.
+
+        \begin{solution}\nl
+            De flux \textbf{daalt}. $\vec{B}_i$ moet de daling tegenwerken en heeft dus dezelfde zin als het veld van de eerste spoel. Daarvoor moet de stroom in de tweede spoel in dezelfde zin rondlopen als in de eerste.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEÏNTEGREERD 6 (H5 + H6, 2 uur): staaf op rails: inductiespanning, stroom, remmende lorentzkracht, energiebehoud
+\begin{exercise}
+    Een metalen staaf van $50\,\mathrm{cm}$ wordt met een constante snelheid van $3{,}0\,\mathrm{m/s}$ naar rechts over twee rails getrokken, zoals in figuur~\verwijs[De bewegende staaf]{fig:rails}{inductie_faraday}. Het veld is $0{,}40\,\mathrm{T}$ en wijst in het blad. De weerstand van de kring is $2{,}0\,\mathrm{\Omega}$.
+
+    \begin{question}
+        Bereken de inductiespanning en de inductiestroom.
+
+        \[ |U_i| = \answer[tolerance=0.015,onlineshowanswerbutton]{0.60} \, \mathrm{V} \qquad I_i = \answer[tolerance=0.0075,onlineshowanswerbutton]{0.30} \, \mathrm{A} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & \ell = 0{,}50\,\mathrm{m} & & v = 3{,}0\,\mathrm{m/s} & & B = 0{,}40\,\mathrm{T} & & R = 2{,}0\,\mathrm{\Omega}
+            \end{align*}
+
+            \underline{Gevraagd:} $|U_i|$ en $I_i$
+
+            \underline{Oplossing:}
+            \begin{align*}
+                |U_i| &= B \cdot \ell \cdot v = 0{,}40\,\mathrm{T} \cdot 0{,}50\,\mathrm{m} \cdot 3{,}0\,\mathrm{m/s} = \boxed{0{,}60\,\mathrm{V}}\\
+                I_i &= \frac{|U_i|}{R} = \frac{0{,}60\,\mathrm{V}}{2{,}0\,\mathrm{\Omega}} = \boxed{0{,}30\,\mathrm{A}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Door de staaf loopt nu een stroom in een magnetisch veld. Bereken de lorentzkracht op de staaf.
+
+        \[ F_L = \answer[tolerance=0.0015,onlineshowanswerbutton]{0.060} \, \mathrm{N} \]
+
+        Die kracht wijst \wordChoice{\choice{naar rechts, mee met de beweging}\choice[correct]{naar links, tegen de beweging in}\choice{naar boven}}.
+
+        \begin{solution}\nl
+            \begin{align*}
+                F_L &= B \cdot I_i \cdot \ell = 0{,}40\,\mathrm{T} \cdot 0{,}30\,\mathrm{A} \cdot 0{,}50\,\mathrm{m} = \boxed{6{,}0 \cdot 10^{-2}\,\mathrm{N}}
+            \end{align*}
+            Met Lenz: de flux in het blad stijgt, dus $I_i$ loopt in de staaf naar boven. Pistoolregel: wijsvinger naar boven, middenvinger in het blad, de duim wijst naar links. De kracht remt de staaf af, zoals de wet van Lenz voorspelt.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Om de snelheid constant te houden, moet jij de staaf trekken met een kracht even groot als $F_L$. Bereken het vermogen dat je daarvoor levert en het elektrisch vermogen in de kring.
+
+        \[ P_{\text{trekken}} = F \cdot v = \answer[tolerance=0.0045,onlineshowanswerbutton]{0.18} \, \mathrm{W} \qquad P_{\text{elektrisch}} = U \cdot I = \answer[tolerance=0.0045,onlineshowanswerbutton]{0.18} \, \mathrm{W} \]
+
+        \begin{solution}\nl
+            \begin{align*}
+                P_{\text{trekken}} &= F \cdot v = 6{,}0 \cdot 10^{-2}\,\mathrm{N} \cdot 3{,}0\,\mathrm{m/s} = \boxed{0{,}18\,\mathrm{W}}\\
+                P_{\text{elektrisch}} &= |U_i| \cdot I_i = 0{,}60\,\mathrm{V} \cdot 0{,}30\,\mathrm{A} = \boxed{0{,}18\,\mathrm{W}}
+            \end{align*}
+            Beide zijn even groot: de arbeid die jij levert, wordt volledig omgezet in elektrische energie (en daarna in warmte in de weerstand). Zo zie je dat de wet van Lenz volgt uit de wet van behoud van energie.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEÏNTEGREERD 7 (H3 + H5, 2 uur): proton versneld door een spanning, daarna lorentzkracht in een magnetisch veld
+\begin{exercise}
+    Een proton vertrekt vanuit rust en wordt versneld door een spanning van $500\,\mathrm{V}$. Daarna komt het loodrecht op de veldlijnen een homogeen magnetisch veld van $0{,}10\,\mathrm{T}$ binnen. De massa van een proton is $1{,}67 \cdot 10^{-27}\,\mathrm{kg}$.
+
+    \begin{question}
+        Bereken de snelheid van het proton na het versnellen.
+
+        \[ v = \answer[tolerance=0.08,onlineshowanswerbutton]{3.1} \cdot 10^{5}\,\mathrm{m/s} \]
+
+        \begin{hint}
+            De elektrische arbeid $Q \cdot U$ wordt omgezet in kinetische energie $\frac{m \cdot v^2}{2}$.
+        \end{hint}
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & Q = e = 1{,}60 \cdot 10^{-19}\,\mathrm{C} & & U = 500\,\mathrm{V} & & m = 1{,}67 \cdot 10^{-27}\,\mathrm{kg} & & v_{\text{begin}} = 0\,\mathrm{m/s}
+            \end{align*}
+
+            \underline{Gevraagd:} $v$
+
+            \underline{Oplossing:} Zie~\verwijs[Spanning en kinetische energie]{eq:spanning_kinetisch}{potentiaal_spanningspijl_kinetische_energie}:
+            \begin{align*}
+                e \cdot U = \frac{m \cdot v^2}{2} \quad\Rightarrow\quad v &= \sqrt{\frac{2 \cdot e \cdot U}{m}} = \sqrt{\frac{2 \cdot 1{,}60 \cdot 10^{-19}\,\mathrm{C} \cdot 500\,\mathrm{V}}{1{,}67 \cdot 10^{-27}\,\mathrm{kg}}} = \boxed{3{,}1 \cdot 10^{5}\,\mathrm{m/s}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Bereken de lorentzkracht op het proton in het magnetisch veld.
+
+        \[ F_L = \answer[tolerance=0.12,onlineshowanswerbutton]{5.0} \cdot 10^{-15}\,\mathrm{N} \]
+
+        \begin{solution}\nl
+            \begin{align*}
+                F_L &= |q| \cdot v \cdot B = 1{,}60 \cdot 10^{-19}\,\mathrm{C} \cdot 3{,}1 \cdot 10^{5}\,\mathrm{m/s} \cdot 0{,}10\,\mathrm{T} = \boxed{5{,}0 \cdot 10^{-15}\,\mathrm{N}}
+            \end{align*}
+            (gerekend met de niet-afgeronde waarde van $v$)
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Hoe groot is de snelheid van het proton na een halve cirkel in het magnetisch veld?
+
+        \wordChoice{\choice{groter dan $3{,}1 \cdot 10^{5}\,\mathrm{m/s}$}\choice[correct]{even groot, $3{,}1 \cdot 10^{5}\,\mathrm{m/s}$}\choice{kleiner dan $3{,}1 \cdot 10^{5}\,\mathrm{m/s}$}}
+
+        \begin{solution}\nl
+            In het elektrisch veld verricht de elektrische kracht arbeid: de snelheid neemt toe. In het magnetisch veld staat de lorentzkracht loodrecht op de snelheid en verricht ze geen arbeid: enkel de richting verandert. Het proton is na de halve cirkel even snel, maar beweegt in de omgekeerde richting.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+\end{document}

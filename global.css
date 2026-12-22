@@ -266,3 +266,65 @@ e.g. use "P1", "Problem 1", "Prob 1", "Exciting Problem 1", etc.
 .toc li.chapter::before { content: counter(xmdeel) "." counter(xmhfd) "  "; }
 .toc li.section::before { content: counter(xmdeel) "." counter(xmhfd) "." counter(xmsec) "  "; }
 .toc li.part::before, .toc li.chapter::before, .toc li.section::before { padding-right: 0.35em; }
+
+/* ------------------------------------------------------------------
+ * Tabellen (tabular) uit LaTeX: lijnen, hoofding en rijscheiding.
+ * tex4ht geeft \toprule, \midrule en \bottomrule niet door aan de html,
+ * daarom staat de opmaak hier, voor alle tabellen samen:
+ *  - eerste rij = hoofding, ook de tweede rij als er pas daarna een \hline komt
+ *  - een rij die uit één \multicolumn bestaat = tussentitel
+ *  - geen opmaak voor tabellen met een figuur in de eerste rij (figuren naast
+ *    elkaar) en voor tabellen met maar één rij
+ * ------------------------------------------------------------------ */
+div.tabular:has(> table.tabular tr + tr):not(:has(> table.tabular tr:first-child img)) {
+	overflow-x: auto;       /* brede tabel schuift op een smal scherm */
+	margin: 0.75rem 0;
+}
+
+table.tabular:has(tr + tr):not(:has(tr:first-child img)) {
+	width: auto;
+	margin: 0 auto;
+	border-collapse: collapse;
+	border-top: 2px solid #444;
+	border-bottom: 2px solid #444;
+}
+
+table.tabular:has(tr + tr):not(:has(tr:first-child img)) td {
+	padding: 0.4rem 0.9rem;
+	vertical-align: middle;
+	border: 0;
+	border-top: 1px solid #ddd;
+}
+
+table.tabular:has(tr + tr):not(:has(tr:first-child img)) td p {
+	margin: 0;
+}
+
+/* hoofding en tussentitels */
+table.tabular:has(tr + tr):not(:has(tr:first-child img)) tr:first-child > td,
+table.tabular:has(tr + tr):not(:has(tr:first-child img)) tr.hline:first-child + tr > td,
+table.tabular:has(tr + tr):not(:has(tr:first-child img)) tr:first-child:not(.hline) + tr:has(+ tr.hline) > td,
+table.tabular:has(tr + tr):not(:has(tr:first-child img)) td[colspan]:only-child {
+	font-weight: bold;
+	background-color: #eef2f5;
+	border-top: 0;
+	border-bottom: 1px solid #444;
+}
+
+/* hoofding van twee rijen: geen lijn tussen beide */
+table.tabular:not(:has(tr:first-child img)) tr:first-child:not(.hline):has(+ tr:not(.hline) + tr.hline) > td {
+	border-bottom: 0;
+}
+
+/* lijnen van \hline en witruimte van \\[..] vallen weg, de rijen hebben al een lijn */
+table.tabular:has(tr + tr):not(:has(tr:first-child img)) tr.hline,
+table.tabular:has(tr + tr):not(:has(tr:first-child img)) tr.vspace {
+	display: none;
+}
+
+/* laatste rij met enkel een \label: geen lijn en geen hoogte (niet verbergen, \ref springt ernaar) */
+table.tabular:has(tr + tr):not(:has(tr:first-child img)) tr:last-child > td:only-child:not([colspan]) {
+	padding: 0;
+	border: 0;
+	line-height: 0;
+}

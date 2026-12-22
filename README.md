@@ -263,6 +263,7 @@ Cursusbestand `6de/Cursus_6BCTE.tex`, blauwdruk `blauwdrukken/blauwdruk_kernfysi
 | H1 kernsplijting en kernfusie (`atoomkern*_6BCTE`) | geschreven, pdf getest, niet nagekeken |
 | H2 radioactiviteit (`radioactiviteit*_6BCTE`) | geschreven, pdf getest, niet nagekeken |
 | H3 straling en veiligheid (`dosis*_6BCTE`) | geschreven, pdf getest, niet nagekeken |
+| Herhaling kernfysica (`herhaling_kernfysicaoef_*_6BCTE`) | geschreven (10 gemengde, 5 geïntegreerde oefeningen), pdf getest, niet nagekeken |
 | Golven | gezien in het 1ste semester, nog te schrijven (Daan) |
 | Appendix standaardvorm, exponentiële functies en logaritmen, tabel met nucliden | gedeeld met de 5de (`../5de/`) |
 
@@ -270,6 +271,7 @@ Cursusbestand `6de/Cursus_6BCTE.tex`, blauwdruk `blauwdrukken/blauwdruk_kernfysi
 
 - [ ] 6 BCTE kernfysica (22/12/26): H1 tot en met H3 nalezen, html builden, open punten in §4 van de blauwdruk beslissen
 - [ ] Appendix exponentiële functies en logaritmen (`5de/appendix_exponentieel_*`, 22/12/26, 4 bestanden, 2 TikZ-figuren), gedeeld door alle cursussen van de 5de en de 6de: nalezen en html builden
+- [ ] 6 BCTE: herhaling kernfysica (`6de/herhaling_kernfysicaoef_*_6BCTE`, 22/12/26, 1 TikZ-figuur) nalezen en html builden
 - [ ] 6 BCTE: golven schrijven (plaats voorzien in `Cursus_6BCTE.tex`)
 
 - [x] style md aanpassen
@@ -280,6 +282,7 @@ Cursusbestand `6de/Cursus_6BCTE.tex`, blauwdruk `blauwdrukken/blauwdruk_kernfysi
 - [x] H4 gemengde schakelingen (1 uur) nakijken (verbeteringen 16/11/26)
 - [ ] H4 gemengde schakelingen (1 uur): verbeteringen nalezen; komma- en puntkommaregels nakijken in H1, H2 en magnetisme
 - [ ] H4 vermogen, Joule-effect en veiligheid (1 uur, geschreven 14/11/26: `schakelingen_vermogen.tex`, `schakelingenoef_vermogen.tex`) nakijken
+- [ ] Rechterhandregels (1 en 2 uur, 22/12/26): handtekeningen in TikZ toegevoegd in `magnetisme_rechte_geleider`, `magnetisme_spoel` en `lorentzkracht_geleider` (vervangt daar de assentekening); nalezen in pdf en html
 - [ ] Magnetisch veld (2 uur H4, 1 uur H5) nalezen: theorie, figuren, oefeningen; beslissen of 1 uur `magnetismeoef_gevorderd` volledig houdt
 - [ ] extra quiskes in H2, extra oefeningen H1
 - [x] Blauwdrukken lorentzkracht (2 uur H5, 1 uur H6) en elektromagnetische inductie (2 uur H6, 1 uur H7) opgesteld (21/12/26): `blauwdrukken/blauwdruk_lorentzkracht.md`, `blauwdrukken/blauwdruk_inductie.md`
@@ -291,6 +294,7 @@ Cursusbestand `6de/Cursus_6BCTE.tex`, blauwdruk `blauwdrukken/blauwdruk_kernfysi
 - [ ] Lorentzkracht en inductie (1 en 2 uur) nalezen en builden; nog toe te voegen: video proef magneet en spoel, eventueel foto's
 - [ ] `lorentzkracht_geleider` (gedeeld): `\verwijs` naar `magnetisme_elektromagneet_toepassingen` wijst in 1 uur naar het 2-uursbestand (label bestaat ook in `_1uur`)
 - [ ] Magnetisch veld (2 uur): nieuw bestand `magnetisme_spoel_windingen.tex` (21/12/26, aantal windingen uit draadlengte, benadering + uitgerolde cilinder, 3 TikZ-figuren) nalezen; beslissen of de nauwkeurige afleiding Extra moet worden
+- [ ] Magnetisch veld (1 en 2 uur): nieuw bestand `magnetisme_materie.tex` (22/12/26, na `magnetisme_elektromagneet`) nalezen: oorzaak (baanbeweging en spin) en ferromagnetisme als leerstof, Weissgebieden (verhuisd uit `permanente_magneten`) en para-/diamagnetisme (verhuisd uit de toepassingen) als Extra, 2 TikZ-figuren, blok in de samenvatting
 - [x] Magnetisme (1 en 2 uur, 22/12/26): "magnetische influentie" overal vervangen door magnetisering (door een extern veld); de term staat nog één keer, tussen haakjes in de definitie in `magnetisme_permanente_magneten.tex`
 - [ ] Magnetisch veld: ontbrekende conceptvragen per sectie en extra oefeningen uit de vergelijking met Interactie (21/12/26) toevoegen
 - [x] H1: 1 uur en 2 uur vergeleken voor opladen en aantrekken van neutrale voorwerpen (20/11/26): influentie bij een geleider toegevoegd (eigen TikZ-figuur) in beide `aantrekken_ongeladen_deeltjes`-bestanden, vraag over drie geleiders verhuisd van `oef_vragen` naar `opladen_inductie` (enkel 2 uur), inductie als Extra aangeduid, eigenschap over contact tussen identieke geleiders toegevoegd, opgave herhaling 1 uur aangevuld
@@ -316,6 +320,8 @@ Cursusbestand `6de/Cursus_6BCTE.tex`, blauwdruk `blauwdrukken/blauwdruk_kernfysi
     - [ ] zelfde met \youtube in pdf
 - [x] Html-build: *TeX capacity exceeded [input stack size]* met `\CT@row@color` bij elke TikZ-node met `align=...` (22/12/26, 5de en 6BCTE). Fout in tex4ht met TeX Live 2026, opgevangen in `.ximera_local/ximera.4ht` (zoek "Lokale correctie"). Terugzetten als je `.ximera_local` ooit vervangt.
 - [x] Html: `\ref`/`\eqref` naar een figuur, tabel of formule op dezelfde pagina gaf `??` (22/12/26). Ximera bouwde html maar één ronde. Opgevangen in `.ximera_local/luaxake/luaxake-transform-html.lua` (zoek "Lokale correctie"): een tweede ronde als er verwijzingen ontbreken. Terugzetten als je `.ximera_local` ooit vervangt.
+- [x] Html: tabellen hadden geen lijnen of hoofding (22/12/26). Opmaak voor alle tabellen staat nu achteraan in `global.css`; geen html-herbouw nodig, wel opnieuw publiceren
+- [x] Html: figuren met `\tikz` in de tekst en schema's met `circuitikz` werden rechts afgesneden (22/12/26). Opgevangen in `.ximera_local/pgfsys-dvisvgm4ht.def` (zoek "Lokale correctie"); de 13 betrokken bestanden worden bij de volgende html-build opnieuw gemaakt. Terugzetten als je `.ximera_local` ooit vervangt.
 - [ ] \choiceTrue enzo werkt niet: https://tex.stackexchange.com/questions/76416/how-to-type-multiple-choice-questions-with-more-than-one-correct-choice
 - [ ] \SI{}{} werkt in pdf, maar in HTML heeft het x als vermenigvuldiging
 
@@ -329,6 +335,10 @@ Cursusbestand `6de/Cursus_6BCTE.tex`, blauwdruk `blauwdrukken/blauwdruk_kernfysi
 - [ ] Herhalignsoefeningen per H en per deel
     - [x] H1-H3 elektriciteit, 2 uur (herhaling_elektriciteitoef_*, geschreven 19/11/26, niet nagekeken)
     - [x] H1-H4 elektriciteit, 1 uur (herhaling_elektriciteitoef_*_1uur, geschreven 19/11/26, niet nagekeken)
+    - [x] H4-H6 magnetisme, lorentzkracht, inductie, 2 uur (herhaling_magnetismeoef_*: 16 gemengde, 7 geïntegreerde oefeningen, geschreven 22/12/26, niet nagekeken)
+    - [x] H5-H7 magnetisme, lorentzkracht, inductie, 1 uur (herhaling_magnetismeoef_*_1uur: 13 gemengde, 5 geïntegreerde, lorentzkracht enkel loodrecht, inductie kwalitatief, niet nagekeken)
+    - [x] H7-H9 kernfysica, 2 uur (herhaling_kernfysicaoef_*: 17 gemengde, 5 geïntegreerde oefeningen, geschreven 22/12/26, mock-test zonder fouten, niet nagekeken)
+    - [x] H8-H10 kernfysica, 1 uur (herhaling_kernfysicaoef_*_1uur: 12 gemengde, 4 geïntegreerde, zonder deeltjesfysica, bindingsenergie berekenen, vervalwet en dosisgrootheden; uitgecommentarieerd zoals de rest van kernfysica 1 uur, niet nagekeken)
 - [x] oefeningen toelatingsproeven (22/12/26): 117 letterlijke vragen (2015-2026) in 9 bestanden `<onderwerp>oef_toelatingsexamen.tex`
     - [ ] nalezen en builden, figuren in pdf en html bekijken
     - [ ] 1 uur: beslissen of `potentiaaloef_`, `lorentzkrachtoef_` en `inductieoef_toelatingsexamen` (nu uitgecommentarieerd) erin komen

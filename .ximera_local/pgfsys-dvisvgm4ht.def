@@ -41,7 +41,7 @@
  % they are ignored in tikzpicture environment
  \def\:tempa#1{%
      \texfourht@tikz@begin%
-     \csname o:pgfsys@typesetpicturebox:\endcsname{#1}
+     \csname o:pgfsys@typesetpicturebox:\endcsname{#1}%
      \texfourht@tikz@end%
  }
  \HLet\pgfsys@typesetpicturebox\:tempa
@@ -58,7 +58,9 @@
  \ConfigureEnv{pgfpicture}{\begingroup\texfourht@tikz@begin}{\texfourht@tikz@end\endgroup}{}{}%
 }
 
-\def\texfourht@tikz@begin{
+% Lokale correctie 22/12/26 (Daan): twee regeleinden zonder % gaven een spatie in de figuur,
+% waardoor \tikz-figuren in de tekst 3,3pt opschoven en rechts afgesneden werden.
+\def\texfourht@tikz@begin{%
   \protect\csname nested:math\endcsname% support display math
   \Picture+[\csname a:Picture-alt\endcsname]{}%
 }

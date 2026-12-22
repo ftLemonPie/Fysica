@@ -52,6 +52,8 @@ Alles staat in `6de/` met suffix `_6BCTE`, ook de labels. De originelen in `5de/
 
 Contexten: fosfor-32 in een biotechnologisch labo, afval bewaren, steriliseren, niveaumeting in een tank, diktemeting, dosimeter.
 
+**Herhaling (eigen `\part` na H3).** `herhaling_kernfysicaoef_inleiding`, `_gemengd` (10, leerstof door elkaar) en `_geintegreerd` (5 situaties: tritium, jodium-131 in melk, technetium-99m van reactor tot patiënt, niveaumeting met cesium-137, noodstop en afval). Zelfde opbouw als `herhaling_elektriciteitoef_*` in de 5de, zonder berekeningen met massadefect.
+
 ## 4. Open punten voor Daan
 1. **Beslist (Daan, 22/12/26):** halveringstijd en activiteit blijven leerstof, ook al staan ze niet letterlijk in het BCTE-leerplan. Afval, tracers en normen kunnen er niet zonder.
 2. **Beslist (Daan, 22/12/26):** ook de eenvoudige formule dosis = dosistempo · tijd blijft leerstof.

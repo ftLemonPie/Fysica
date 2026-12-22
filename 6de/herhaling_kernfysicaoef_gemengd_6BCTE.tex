@@ -1,0 +1,289 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (6 BCTE)
+\title{Herhaling: gemengde vragen en vraagstukken}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Vragen en vraagstukken over kernsplijting en kernfusie, radioactiviteit en straling en veiligheid, door elkaar.
+\end{abstract}
+\maketitle
+
+%———————————————————————————————————————
+% GEMENGDE HERHALINGSOEFENINGEN H1-H3 (6 BCTE)
+% De leerstof staat bewust door elkaar. Het onderwerp staat enkel in de commentaar.
+% Grote lijn: van makkelijk naar moeilijk.
+%———————————————————————————————————————
+\section{Gemengde oefeningen}
+
+De oefeningen hieronder staan in willekeurige volgorde. Bepaal bij elke oefening eerst zelf welke leerstof je nodig hebt.
+
+%———————————————————————————————————————
+% GEMENGD 1 (H1): isotopen
+\begin{exercise}
+    In keukenzout zit een beetje gewoon jodium: $\ce{^{127}_{53}I}$. In een ziekenhuis gebruikt men ook jodium-131. Vergelijk een atoom jodium-131 met een atoom jodium-127.
+
+    \begin{itemize}
+        \item aantal protonen: \wordChoice{\choice[correct]{gelijk}\choice{groter bij jodium-131}\choice{kleiner bij jodium-131}}
+        \item aantal neutronen: \wordChoice{\choice{gelijk}\choice[correct]{groter bij jodium-131}\choice{kleiner bij jodium-131}}
+        \item aantal elektronen: \wordChoice{\choice[correct]{gelijk}\choice{groter bij jodium-131}\choice{kleiner bij jodium-131}}
+    \end{itemize}
+
+    Een kern van jodium-131 heeft $\answer[onlineshowanswerbutton]{78}$ neutronen.
+
+    \begin{solution}\nl
+        Beide zijn jodium, dus $Z = 53$ voor allebei: evenveel protonen en in een neutraal atoom ook evenveel elektronen. Het zijn isotopen. Jodium-131 heeft $N = A - Z = 131 - 53 = 78$ neutronen, jodium-127 heeft er $127 - 53 = 74$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 2 (H3): becquerel, gray, sievert
+\begin{exercise}
+    In een labo hangt een blad met notities. Welke notities kunnen niet kloppen, omdat de eenheid fout is? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice{Flesje A heeft een activiteit van $2\,\mathrm{MBq}$.}
+        \choice[correct]{Flesje B straalt met een sterkte van $5\,\mathrm{mSv}$.}
+        \choice{Bij de kast toont de meter $0{,}5\,\mathrm{\mu Sv/h}$.}
+        \choice[correct]{De dosis van de laborant was deze maand $300\,\mathrm{Bq}$.}
+        \choice{De spuiten zijn gesteriliseerd met $25\,\mathrm{kGy}$.}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        De sterkte van een bron is de activiteit, in becquerel. De dosis van een persoon staat in sievert. Bij flesje B en bij de laborant zijn die twee omgewisseld. Een meter toont een dosistempo ($\mathrm{\mu Sv/h}$) en bij het steriliseren gaat het om de opgenomen energie per kilogram ($\mathrm{kGy}$).
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 3 (H1): voor- en nadelen van kernenergie
+\begin{exercise}
+    Een leerling schrijft: ``Een kerncentrale stoot bij het opwekken van elektriciteit bijna geen CO\textsubscript{2} uit, dus kernenergie is helemaal niet schadelijk voor het milieu.'' Wat is de beste reactie?
+
+    \begin{multipleChoice}
+        \choice{De hele zin klopt.}
+        \choice{Het eerste deel is fout, want bij splijting wordt uranium verbrand.}
+        \choice[correct]{Het eerste deel klopt, maar het besluit niet: er is schade door uraniumwinning en er blijft radioactief afval over.}
+        \choice{Het eerste deel klopt, maar het besluit niet: uit de koeltoren komen radioactieve dampen.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Splijting is geen verbranding, dus daarbij ontstaat geen CO\textsubscript{2}. Er zijn wel andere nadelen voor het milieu: het ontginnen van uranium en het afval dat zeer lang gevaarlijk blijft. Uit de koeltoren komt gewone waterdamp.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 4 (H2): soort straling bepalen met absorptie
+\begin{exercise}
+    Je krijgt een onbekende gesloten bron. Je plaatst telkens een ander materiaal tussen de bron en de detector. Tabel~\ref{tab:herhaling_absorptie_6BCTE} toont de resultaten. De straling uit de omgeving is al afgetrokken.
+
+    %---------------------------
+    \begin{center}
+        \captionof{table}{Het aantal tellen per minuut bij verschillende materialen.}
+        \label{tab:herhaling_absorptie_6BCTE}
+        \begin{tabular}{l c}
+            \toprule
+            materiaal & tellen per minuut \\
+            \midrule
+            geen & $640$ \\
+            een blad papier & $640$ \\
+            $5\,\mathrm{mm}$ aluminium & $210$ \\
+            $10\,\mathrm{cm}$ lood & bijna $0$ \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    %---------------------------
+
+    Welke straling zendt de bron uit?
+
+    \begin{multipleChoice}
+        \choice{alleen alfastraling}
+        \choice{alfastraling en gammastraling}
+        \choice{alleen bètastraling}
+        \choice[correct]{bètastraling en gammastraling}
+    \end{multipleChoice}
+
+    \begin{hint}
+        Welke straling wordt door papier tegengehouden? Welke door aluminium?
+    \end{hint}
+
+    \begin{solution}\nl
+        Papier verandert niets, dus er is geen alfastraling. Aluminium houdt een groot deel tegen: dat is bètastraling. Wat door het aluminium geraakt en pas door dik lood sterk verzwakt wordt, is gammastraling.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 5 (H2): meerdere halveringen, tijd in minuten en uren
+\begin{exercise}
+    Voor een scan maakt men fluor-18 aan. De halveringstijd is ongeveer $110$ minuten. Om $8.00$ uur is de activiteit $400\,\mathrm{MBq}$. Hoe groot is de activiteit om $13.30$ uur?
+
+    \[ \answer[tolerance=1.25,onlineshowanswerbutton]{50}\,\mathrm{MBq} \]
+
+    \begin{hint}
+        Hoeveel minuten zijn er verstreken?
+    \end{hint}
+
+    \begin{solution}\nl
+        \underline{Gegevens:} activiteit bij het begin $= 400\,\mathrm{MBq}$, $T_{1/2} = 110\,\mathrm{min}$, tijd $= 5{,}5\,\mathrm{h} = 330\,\mathrm{min}$
+
+        \underline{Gevraagd:} activiteit om $13.30$ uur
+
+        \underline{Oplossing:} $\frac{330\,\mathrm{min}}{110\,\mathrm{min}} = 3$ halveringstijden:
+        \[ 400\,\mathrm{MBq} \rightarrow 200\,\mathrm{MBq} \rightarrow 100\,\mathrm{MBq} \rightarrow 50\,\mathrm{MBq} = \boxed{5{,}0 \cdot 10^{7}\,\mathrm{Bq}} \]
+        Daarom moet fluor-18 dicht bij het ziekenhuis gemaakt worden.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 6 (H3): besmetting of bestraling, patient met jodium-131
+\begin{exercise}
+    Een patiënt slikt een capsule met jodium-131 als behandeling voor de schildklier. Daarna blijft de patiënt enkele dagen in een aparte kamer. Vul aan.
+
+    De patiënt is \wordChoice{\choice{alleen uitwendig bestraald}\choice{uitwendig besmet}\choice[correct]{inwendig besmet}}. Een bezoeker die even naast het bed staat, wordt \wordChoice{\choice[correct]{bestraald}\choice{besmet}}. Het toilet van de patiënt wordt apart opgevangen, omdat er gevaar is voor \wordChoice{\choice{bestraling op afstand}\choice[correct]{besmetting}}.
+
+    \begin{solution}\nl
+        De radioactieve stof zit in het lichaam: inwendige besmetting. Hier is dat met opzet, om de zieke cellen te bestralen. De gammastraling geraakt uit het lichaam en bestraalt de bezoeker. Dat stopt als de bezoeker weggaat. Een deel van het jodium verlaat het lichaam via de urine. Wie daarmee in contact komt, kan besmet worden.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 7 (H2): vervalreeks van radon
+\begin{exercise}
+    In een kelder zit het gas radon-222. Een kern $\ce{^{222}_{86}Rn}$ zendt eerst alfastraling uit, de dochterkern zendt ook alfastraling uit en de kern die dan ontstaat zendt bètastraling uit. Welke kern is er na deze drie stappen?
+
+    \[ A = \answer[onlineshowanswerbutton]{214} \qquad Z = \answer[onlineshowanswerbutton]{83} \]
+
+    \begin{hint}
+        Schrijf de drie kernen na elkaar op. Wat gebeurt er met $A$ en $Z$ bij elke stap?
+    \end{hint}
+
+    \begin{solution}\nl
+        Bij alfastraling daalt $A$ met $4$ en $Z$ met $2$. Bij bètastraling blijft $A$ gelijk en stijgt $Z$ met $1$:
+        \[ \ce{^{222}_{86}Rn} \rightarrow \ce{^{218}_{84}Po} \rightarrow \ce{^{214}_{82}Pb} \rightarrow \ce{^{214}_{83}Bi} \]
+        De dochterkernen zijn vaste stoffen. Adem je radon in, dan kunnen ze in je longen achterblijven en daar verder stralen.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 8 (H3): twee werkwijzen vergelijken
+\begin{exercise}
+    Een laborant moet een bron verplaatsen en kan dat op twee manieren doen:
+    \begin{itemize}
+        \item \textbf{Werkwijze P}: met een korte tang. Het dosistempo is $40\,\mathrm{\mu Sv/h}$ en het werk duurt $15$ minuten.
+        \item \textbf{Werkwijze Q}: met een lange tang. Het dosistempo is $10\,\mathrm{\mu Sv/h}$, maar het werk duurt $30$ minuten.
+    \end{itemize}
+
+    \begin{question}
+        Bereken de dosis bij elke werkwijze.
+
+        \[ \text{P: } \answer[tolerance=0.25,onlineshowanswerbutton]{10}\,\mathrm{\mu Sv} \qquad \text{Q: } \answer[tolerance=0.125,onlineshowanswerbutton]{5.0}\,\mathrm{\mu Sv} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:} P: $40\,\mathrm{\mu Sv/h}$ en $15\,\mathrm{min} = 0{,}25\,\mathrm{h}$, Q: $10\,\mathrm{\mu Sv/h}$ en $30\,\mathrm{min} = 0{,}50\,\mathrm{h}$
+
+            \underline{Gevraagd:} dosis bij P en bij Q
+
+            \underline{Oplossing:}
+            \begin{align*}
+                \text{dosis P} &= 40\,\mathrm{\mu Sv/h} \cdot 0{,}25\,\mathrm{h} = 10\,\mathrm{\mu Sv} = \boxed{1{,}0 \cdot 10^{-5}\,\mathrm{Sv}} \\
+                \text{dosis Q} &= 10\,\mathrm{\mu Sv/h} \cdot 0{,}50\,\mathrm{h} = 5{,}0\,\mathrm{\mu Sv} = \boxed{5{,}0 \cdot 10^{-6}\,\mathrm{Sv}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Welk besluit is juist?
+
+        \begin{multipleChoice}
+            \choice{P is de beste keuze, want kort werken geeft altijd de kleinste dosis.}
+            \choice[correct]{Q is de beste keuze, want de grotere afstand weegt hier meer door dan de langere tijd.}
+            \choice{P en Q zijn even goed, want beide dosissen liggen onder de limiet.}
+        \end{multipleChoice}
+
+        \begin{solution}\nl
+            De tijd is twee keer zo lang, maar het dosistempo is vier keer zo klein. De dosis is dus de helft. Ook onder de limiet houd je de dosis zo laag als redelijkerwijs mogelijk.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 9 (H1): regelen, kettingreactie
+\begin{exercise}
+    's Nachts is er minder elektriciteit nodig. Een operator verlaagt daarom het vermogen van een kerncentrale en houdt het daarna constant. Vul aan.
+
+    Om het vermogen te doen dalen, gaan de regelstaven \wordChoice{\choice[correct]{dieper in de reactor}\choice{een stuk uit de reactor}}. Tijdens het dalen veroorzaakt elke splijting gemiddeld \wordChoice{\choice[correct]{minder dan één}\choice{precies één}\choice{meer dan één}} nieuwe splijting. Als het vermogen daarna constant blijft, is dat gemiddeld \wordChoice{\choice{minder dan één}\choice[correct]{precies één}\choice{meer dan één}}.
+
+    \begin{solution}\nl
+        Dieper in de reactor slorpen de regelstaven meer neutronen op. Er zijn dan telkens minder splijtingen dan de stap ervoor en het vermogen daalt. Voor een constant vermogen moet elke splijting opnieuw gemiddeld precies één splijting veroorzaken, ook als het vermogen lager is dan voordien.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 10 (H2): twee bronnen op een grafiek
+\begin{exercise}
+    Figuur~\ref{fig:herhaling_twee_bronnen_6BCTE} toont de activiteit van twee bronnen P en Q in functie van de tijd.
+
+    %---------------------------
+    \begin{center}
+        \begin{tikzpicture}[x=0.62cm, y=0.0062cm]
+            \draw[black!15] (0,0) grid[xstep=1, ystep=100] (12,800);
+            \draw[thick, blue!70!black, domain=0:12, samples=100] plot (\x,{800*0.5^(\x/2)});
+            \draw[thick, dashed, red!80!black, domain=0:12, samples=100] plot (\x,{200*0.5^(\x/6)});
+            \node[blue!70!black, font=\footnotesize, anchor=west] at (1.2,600) {bron P};
+            \node[red!80!black, font=\footnotesize, anchor=south] at (10.5,75) {bron Q};
+            \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (13,0) node[right]{$t$ (dagen)};
+            \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (0,890) node[above]{activiteit (kBq)};
+            \foreach \x in {0,2,...,12} {\node[below, font=\footnotesize] at (\x,0) {$\x$};}
+            \foreach \y in {100,200,...,800} {\node[left, font=\footnotesize] at (0,\y) {$\y$};}
+        \end{tikzpicture}
+        \captionof{figure}{De activiteit van bron P (volle lijn) en bron Q (streepjeslijn).}
+        \label{fig:herhaling_twee_bronnen_6BCTE}
+    \end{center}
+    %---------------------------
+
+    \begin{question}
+        Lees de halveringstijd van beide bronnen af.
+        \[ \text{P: } \answer[tolerance=0.1,onlineshowanswerbutton]{2.0}\,\text{dagen} \qquad \text{Q: } \answer[tolerance=0.3,onlineshowanswerbutton]{6.0}\,\text{dagen} \]
+        \begin{solution}\nl
+            Bron P daalt van $800\,\mathrm{kBq}$ naar $400\,\mathrm{kBq}$ in $2{,}0$ dagen. Bron Q daalt van $200\,\mathrm{kBq}$ naar $100\,\mathrm{kBq}$ in $6{,}0$ dagen.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Na hoeveel dagen hebben de bronnen dezelfde activiteit?
+        \[ \answer[tolerance=0.3,onlineshowanswerbutton]{6.0}\,\text{dagen} \]
+        \begin{solution}\nl
+            De krommen snijden elkaar na $6{,}0$ dagen. Beide bronnen hebben dan een activiteit van $100\,\mathrm{kBq}$. Bron P is dan drie keer gehalveerd ($800 \rightarrow 400 \rightarrow 200 \rightarrow 100$) en bron Q één keer.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Welke bron is na $12$ dagen het sterkst en hoeveel keer sterker is ze dan de andere?
+
+        \begin{multipleChoice}
+            \choice{Bron P, want ze had bij het begin de grootste activiteit.}
+            \choice{Bron Q, ze is dan $2$ keer sterker.}
+            \choice[correct]{Bron Q, ze is dan $4$ keer sterker.}
+            \choice{Ze zijn dan nog altijd even sterk.}
+        \end{multipleChoice}
+
+        \begin{hint}
+            Tel verder vanaf dag $6$. Hoeveel keer halveert elke bron nog?
+        \end{hint}
+
+        \begin{solution}\nl
+            Tussen dag $6$ en dag $12$ halveert bron P nog drie keer: $100 \rightarrow 50 \rightarrow 25 \rightarrow 12{,}5\,\mathrm{kBq}$. Bron Q halveert één keer: $100 \rightarrow 50\,\mathrm{kBq}$. Bron Q is dan $\frac{50}{12{,}5} = 4$ keer sterker.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+\end{document}

@@ -1,0 +1,362 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Herhaling: gemengde vragen en vraagstukken}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Vragen en vraagstukken over het magnetisch veld, de lorentzkracht en elektromagnetische inductie, door elkaar.
+\end{abstract}
+\maketitle
+
+%———————————————————————————————————————
+% GEMENGDE HERHALINGSOEFENINGEN H4-H6 (2 uur)
+% De leerstof staat bewust door elkaar. Het onderwerp staat enkel in de commentaar.
+% Grote lijn: van makkelijk naar moeilijk.
+%———————————————————————————————————————
+\section{Gemengde oefeningen}
+
+De oefeningen hieronder gaan over het magnetisch veld, de lorentzkracht en elektromagnetische inductie, in willekeurige volgorde. Bepaal bij elke oefening eerst zelf welke leerstof je nodig hebt.
+
+%———————————————————————————————————————
+% GEMENGD 1 (H4): veldlijnen binnen en buiten een staafmagneet
+\begin{question}
+    Buiten een staafmagneet lopen de veldlijnen van de \wordChoice{\choice[correct]{noordpool naar de zuidpool}\choice{zuidpool naar de noordpool}}. Binnen de magneet lopen ze van de \wordChoice{\choice{noordpool naar de zuidpool}\choice[correct]{zuidpool naar de noordpool}}. Veldlijnen zijn dus \wordChoice{\choice[correct]{gesloten lussen}\choice{lijnen met een begin en een einde}}.
+
+    \begin{solution}\nl
+        Buiten de magneet vertrekken de veldlijnen aan de noordpool en komen ze aan bij de zuidpool. Binnen de magneet lopen ze verder van de zuidpool naar de noordpool. Zo vormen ze gesloten lussen: een magnetische veldlijn heeft geen begin en geen einde.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 2 (H5): zin van de lorentzkracht op een elektron
+\begin{question}
+    Een elektron beweegt naar rechts in een homogeen magnetisch veld dat in het blad wijst.
+
+    \begin{center}
+        \begin{tikzpicture}
+            \veldraster{in}{0}{0}{3.0}{1.8}
+            \fill[blue!70!black] (0.9,0.9) circle (0.13);
+            \node[white, font=\tiny] at (0.9,0.9) {$-$};
+            \draw[snelheid] (1.1,0.9) -- ++(1.0,0) node[above right=1pt, fill=white, inner sep=1pt]{$\vec{v}$};
+            \node[teal!100!black, right] at (3.2,0.9) {$\vec{B}$};
+        \end{tikzpicture}
+    \end{center}
+
+    In welke zin wijst de lorentzkracht op het elektron?
+
+    \begin{multipleChoice}
+        \choice{naar boven}
+        \choice[correct]{naar onder}
+        \choice{naar links}
+        \choice{uit het blad}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Pistoolregel voor een positieve lading: wijsvinger naar rechts, middenvinger in het blad. De duim wijst naar boven. Een elektron is negatief, dus de kracht heeft de omgekeerde zin: \textbf{naar onder}.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 3 (H6): magneet sneller in de spoel
+\begin{question}
+    Je duwt dezelfde magneet twee keer even ver in een spoel: de eerste keer in $0{,}5\,\mathrm{s}$, de tweede keer in $0{,}1\,\mathrm{s}$. Welke uitspraak klopt?
+
+    \begin{multipleChoice}
+        \choice{De inductiespanning is beide keren even groot, want de magneet gaat even ver.}
+        \choice[correct]{De inductiespanning is de tweede keer groter, want het veld in de spoel verandert sneller.}
+        \choice{De inductiespanning is de eerste keer groter, want de magneet zit langer in de spoel.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De verandering van het veld (de flux) in de spoel is beide keren even groot, maar de tweede keer gebeurt ze in een kortere tijd. Hoe sneller de flux verandert, hoe groter de inductiespanning.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 4 (H4): ferromagnetische en niet-magnetische stoffen
+\begin{question}
+    Een magneet trekt een ijzeren spijker sterk aan, maar een koperen spijker niet merkbaar. Welke verklaring klopt?
+
+    \begin{multipleChoice}
+        \choice{Koper bevat geen bewegende elektronen.}
+        \choice[correct]{IJzer is ferromagnetisch: in het veld van de magneet wordt het sterk gemagnetiseerd, koper niet.}
+        \choice{IJzer is altijd een permanente magneet, koper nooit.}
+        \choice{Koper schermt het magnetisch veld volledig af.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        In elk atoom bewegen elektronen, dus elk atoom is een klein magneetje. In een ferromagnetische stof zoals ijzer richten die magneetjes zich in een extern veld sterk mee: de spijker wordt gemagnetiseerd ($\mu_r$ veel groter dan $1$) en aangetrokken. In koper gebeurt dat niet merkbaar. Een ijzeren spijker is meestal geen permanente magneet: zonder extern veld trekt hij geen andere spijkers aan.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 5 (H4): veld van een rechte geleider
+\begin{exercise}
+    Door een lange rechte kabel loopt een stroom van $15\,\mathrm{A}$. Bereken de grootte van het magnetisch veld op $2{,}5\,\mathrm{cm}$ van de kabel.
+
+    \[ B = \answer[tolerance=0.03,onlineshowanswerbutton]{1.2} \cdot 10^{-4}\,\mathrm{T} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & I = 15\,\mathrm{A} & & r = 2{,}5\,\mathrm{cm} = 2{,}5 \cdot 10^{-2}\,\mathrm{m}
+        \end{align*}
+
+        \underline{Gevraagd:} $B$
+
+        \underline{Oplossing:}
+        \begin{align*}
+            B &= \frac{\mu_0 \cdot I}{2\pi \cdot r} = \frac{4\pi \cdot 10^{-7}\,\mathrm{T\cdot m/A} \cdot 15\,\mathrm{A}}{2\pi \cdot 2{,}5 \cdot 10^{-2}\,\mathrm{m}} = \boxed{1{,}2 \cdot 10^{-4}\,\mathrm{T}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 6 (H5): lorentzkracht op een geleider
+\begin{exercise}
+    Een draad van $30\,\mathrm{cm}$ staat loodrecht op een homogeen magnetisch veld van $50\,\mathrm{mT}$. Er loopt een stroom van $4{,}0\,\mathrm{A}$ door. Bereken de lorentzkracht op de draad.
+
+    \[ F_L = \answer[tolerance=0.0015,onlineshowanswerbutton]{0.060} \, \mathrm{N} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & \ell = 0{,}30\,\mathrm{m} & & B = 5{,}0 \cdot 10^{-2}\,\mathrm{T} & & I = 4{,}0\,\mathrm{A} & & \alpha = 90^\circ
+        \end{align*}
+
+        \underline{Gevraagd:} $F_L$
+
+        \underline{Oplossing:}
+        \begin{align*}
+            F_L &= B \cdot I \cdot \ell = 5{,}0 \cdot 10^{-2}\,\mathrm{T} \cdot 4{,}0\,\mathrm{A} \cdot 0{,}30\,\mathrm{m} = \boxed{6{,}0 \cdot 10^{-2}\,\mathrm{N}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 7 (H6): gemiddelde inductiespanning bij een dalend veld
+\begin{exercise}
+    Een spoel met $150$ windingen en een doorsnede van $4{,}0\,\mathrm{cm^2}$ staat met haar as evenwijdig met een magnetisch veld. Het veld daalt in $0{,}030\,\mathrm{s}$ van $0{,}20\,\mathrm{T}$ naar $0{,}050\,\mathrm{T}$. Bereken de gemiddelde inductiespanning.
+
+    \[ |U_i| = \answer[tolerance=0.0075,onlineshowanswerbutton]{0.30} \, \mathrm{V} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & N = 150 & & A = 4{,}0 \cdot 10^{-4}\,\mathrm{m^2} & & B_1 = 0{,}20\,\mathrm{T} & & B_2 = 0{,}050\,\mathrm{T} & & \Delta t = 0{,}030\,\mathrm{s}
+        \end{align*}
+
+        \underline{Gevraagd:} $|U_i|$
+
+        \underline{Oplossing:} Enkel $B$ verandert en $\alpha = 0^\circ$.
+        \begin{align*}
+            |\Delta\Phi| &= |B_2 - B_1| \cdot A = 0{,}15\,\mathrm{T} \cdot 4{,}0 \cdot 10^{-4}\,\mathrm{m^2} = 6{,}0 \cdot 10^{-5}\,\mathrm{Wb}\\
+            |U_i| &= N \cdot \frac{|\Delta\Phi|}{\Delta t} = 150 \cdot \frac{6{,}0 \cdot 10^{-5}\,\mathrm{Wb}}{0{,}030\,\mathrm{s}} = \boxed{0{,}30\,\mathrm{V}}
+        \end{align*}
+        Let op: je hebt de verandering van het veld nodig, niet het veld zelf.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 8 (H4): veld in een spoel
+\begin{exercise}
+    Een spoel zonder kern is $25\,\mathrm{cm}$ lang en heeft $600$ windingen. Er loopt een stroom van $0{,}80\,\mathrm{A}$ door. Bereken het magnetisch veld binnenin de spoel.
+
+    \[ B = \answer[tolerance=0.06,onlineshowanswerbutton]{2.4} \cdot 10^{-3}\,\mathrm{T} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & N = 600 & & \ell = 0{,}25\,\mathrm{m} & & I = 0{,}80\,\mathrm{A}
+        \end{align*}
+
+        \underline{Gevraagd:} $B$
+
+        \underline{Oplossing:}
+        \begin{align*}
+            B &= \frac{\mu_0 \cdot N \cdot I}{\ell} = \frac{4\pi \cdot 10^{-7}\,\mathrm{T\cdot m/A} \cdot 600 \cdot 0{,}80\,\mathrm{A}}{0{,}25\,\mathrm{m}} = \boxed{2{,}4 \cdot 10^{-3}\,\mathrm{T}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 9 (H5): lorentzkracht verricht geen arbeid
+\begin{question}
+    Een proton komt loodrecht op de veldlijnen een homogeen magnetisch veld binnen. Er werkt enkel de lorentzkracht. Wat gebeurt er met het proton? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{De richting van de snelheid verandert.}
+        \choice{De grootte van de snelheid neemt toe.}
+        \choice[correct]{De kinetische energie blijft gelijk.}
+        \choice{Het proton blijft rechtdoor bewegen.}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        De lorentzkracht staat altijd loodrecht op de snelheid. Ze verricht geen arbeid: de grootte van de snelheid en de kinetische energie blijven gelijk. Ze buigt het proton wel af, dus de richting van de snelheid verandert.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 10 (H6): wet van Lenz bij een stijgend veld
+\begin{question}
+    Een metalen ring ligt in het vlak van het blad, in een magnetisch veld dat \textbf{in het blad} wijst. Het veld wordt sterker. In welke zin loopt de inductiestroom, zoals je de ring op het blad ziet?
+
+    \begin{multipleChoice}
+        \choice{in wijzerzin}
+        \choice[correct]{in tegenwijzerzin}
+        \choice{er loopt geen stroom}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        \begin{enumerate}
+            \item $\vec{B}$ wijst in het blad en wordt sterker: de flux \textbf{stijgt}.
+            \item $\vec{B}_i$ werkt de stijging tegen: \textbf{uit het blad}.
+            \item Duim uit het blad: de vingers krullen in \textbf{tegenwijzerzin}.
+        \end{enumerate}
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 11 (H4): veld tussen twee draden
+\begin{question}
+    Twee lange evenwijdige draden voeren een even grote stroom \textbf{in dezelfde zin}. Hoe groot is het magnetisch veld juist in het midden tussen de draden?
+
+    \begin{multipleChoice}
+        \choice[correct]{nul}
+        \choice{twee keer zo groot als het veld van één draad}
+        \choice{even groot als het veld van één draad}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        In het midden zijn de twee velden even groot. Met de rechterhandregel vind je dat ze tegengesteld zijn: de ene draad geeft daar een veld in de ene zin, de andere in de omgekeerde zin. Ze heffen elkaar op.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 12 (H5): lorentzkracht op een proton
+\begin{exercise}
+    Een proton beweegt met een snelheid van $3{,}0 \cdot 10^{5}\,\mathrm{m/s}$ loodrecht op een homogeen magnetisch veld van $0{,}20\,\mathrm{T}$. Bereken de lorentzkracht op het proton.
+
+    \[ F_L = \answer[tolerance=0.24,onlineshowanswerbutton]{9.6} \cdot 10^{-15}\,\mathrm{N} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & q = e = 1{,}60 \cdot 10^{-19}\,\mathrm{C} & & v = 3{,}0 \cdot 10^{5}\,\mathrm{m/s} & & B = 0{,}20\,\mathrm{T} & & \alpha = 90^\circ
+        \end{align*}
+
+        \underline{Gevraagd:} $F_L$
+
+        \underline{Oplossing:}
+        \begin{align*}
+            F_L &= |q| \cdot v \cdot B = 1{,}60 \cdot 10^{-19}\,\mathrm{C} \cdot 3{,}0 \cdot 10^{5}\,\mathrm{m/s} \cdot 0{,}20\,\mathrm{T} = \boxed{9{,}6 \cdot 10^{-15}\,\mathrm{N}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 13 (H6): bewegingsspanning over de vleugels van een vliegtuig
+\begin{exercise}
+    Een vliegtuig met een spanwijdte van $30\,\mathrm{m}$ vliegt horizontaal aan $250\,\mathrm{m/s}$. De verticale component van het aardmagnetisch veld is daar $4{,}0 \cdot 10^{-5}\,\mathrm{T}$. Bereken de inductiespanning tussen de uiteinden van de vleugels.
+
+    \[ |U_i| = \answer[tolerance=0.0075,onlineshowanswerbutton]{0.30} \, \mathrm{V} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & \ell = 30\,\mathrm{m} & & v = 250\,\mathrm{m/s} & & B = 4{,}0 \cdot 10^{-5}\,\mathrm{T}
+        \end{align*}
+
+        \underline{Gevraagd:} $|U_i|$
+
+        \underline{Oplossing:} De vleugels vormen een geleider die loodrecht op de verticale veldcomponent beweegt.
+        \begin{align*}
+            |U_i| &= B \cdot \ell \cdot v = 4{,}0 \cdot 10^{-5}\,\mathrm{T} \cdot 30\,\mathrm{m} \cdot 250\,\mathrm{m/s} = \boxed{0{,}30\,\mathrm{V}}
+        \end{align*}
+        Er loopt geen stroom: de kring is niet gesloten.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 14 (H4): aantal windingen uit de draadlengte en veld in de spoel
+\begin{exercise}
+    Je wikkelt $25\,\mathrm{m}$ dun koperdraad in één laag rond een kartonnen buis met een diameter van $4{,}0\,\mathrm{cm}$. De spoel die zo ontstaat, is $10\,\mathrm{cm}$ lang.
+
+    Schat het aantal windingen: $N \approx \answer[tolerance=5,onlineshowanswerbutton]{200}$
+
+    Bereken het veld in de spoel bij een stroom van $1{,}0\,\mathrm{A}$: $B = \answer[tolerance=0.06,onlineshowanswerbutton]{2.5} \cdot 10^{-3}\,\mathrm{T}$
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & L_{\text{draad}} = 25\,\mathrm{m} & & d = 4{,}0 \cdot 10^{-2}\,\mathrm{m} & & \ell = 0{,}10\,\mathrm{m} & & I = 1{,}0\,\mathrm{A}
+        \end{align*}
+
+        \underline{Gevraagd:} $N$ en $B$
+
+        \underline{Oplossing:} Eén winding heeft een lengte van ongeveer de omtrek van de buis, zie~\verwijs[Aantal windingen uit de draadlengte]{eq:N_benadering}{magnetisme_spoel_windingen}.
+        \begin{align*}
+            N &\approx \frac{L_{\text{draad}}}{\pi \cdot d} = \frac{25\,\mathrm{m}}{\pi \cdot 4{,}0 \cdot 10^{-2}\,\mathrm{m}} = \boxed{2{,}0 \cdot 10^{2}}\\
+            B &= \frac{\mu_0 \cdot N \cdot I}{\ell} = \frac{4\pi \cdot 10^{-7}\,\mathrm{T\cdot m/A} \cdot 199 \cdot 1{,}0\,\mathrm{A}}{0{,}10\,\mathrm{m}} = \boxed{2{,}5 \cdot 10^{-3}\,\mathrm{T}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 15 (H5): kracht tussen evenwijdige geleiders
+\begin{exercise}
+    Twee evenwijdige kabels van $1{,}5\,\mathrm{m}$ liggen op $4{,}0\,\mathrm{cm}$ van elkaar. Door elke kabel loopt een stroom van $20\,\mathrm{A}$, in tegengestelde zin.
+
+    \[ F_L = \answer[tolerance=0.08,onlineshowanswerbutton]{3.0} \cdot 10^{-3}\,\mathrm{N} \]
+
+    De kabels \wordChoice{\choice{trekken elkaar aan}\choice[correct]{stoten elkaar af}}.
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & \ell = 1{,}5\,\mathrm{m} & & d = 4{,}0 \cdot 10^{-2}\,\mathrm{m} & & I_1 = I_2 = 20\,\mathrm{A}
+        \end{align*}
+
+        \underline{Gevraagd:} $F_L$ en of ze aantrekken of afstoten
+
+        \underline{Oplossing:}
+        \begin{align*}
+            F_L &= \frac{\mu_0 \cdot I_1 \cdot I_2 \cdot \ell}{2\pi \cdot d} = \frac{4\pi \cdot 10^{-7}\,\mathrm{T\cdot m/A} \cdot 20\,\mathrm{A} \cdot 20\,\mathrm{A} \cdot 1{,}5\,\mathrm{m}}{2\pi \cdot 4{,}0 \cdot 10^{-2}\,\mathrm{m}} = \boxed{3{,}0 \cdot 10^{-3}\,\mathrm{N}}
+        \end{align*}
+        Stromen in tegengestelde zin stoten elkaar af.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 16 (H6): draaiende winding, periode en spanning
+\begin{exercise}
+    Een generator levert een wisselspanning met een frequentie van $50\,\mathrm{Hz}$.
+
+    Bereken de periode: $T = \answer[tolerance=0.0005,onlineshowanswerbutton]{0.020}\,\mathrm{s}$
+
+    Op het moment dat het vlak van de spoel loodrecht op het veld staat, is de flux \wordChoice{\choice[correct]{maximaal}\choice{nul}} en de inductiespanning \wordChoice{\choice{maximaal}\choice[correct]{nul}}.
+
+    \begin{solution}\nl
+        \[ T = \frac{1}{f} = \frac{1}{50\,\mathrm{Hz}} = \boxed{2{,}0 \cdot 10^{-2}\,\mathrm{s}} \]
+        Staat het vlak loodrecht op het veld, dan gaan er het meest veldlijnen door de spoel: de flux is maximaal. Op dat moment verandert de flux bijna niet, dus de inductiespanning is nul.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+\end{document}

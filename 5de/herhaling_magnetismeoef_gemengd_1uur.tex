@@ -1,0 +1,277 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+%1 uur: H5-H7, lorentzkracht enkel loodrecht, inductie kwalitatief
+\title{Herhaling: gemengde vragen en vraagstukken}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Vragen en vraagstukken over het magnetisch veld, de lorentzkracht en elektromagnetische inductie, door elkaar.
+\end{abstract}
+\maketitle
+
+%———————————————————————————————————————
+% GEMENGDE HERHALINGSOEFENINGEN H5-H7 (1 uur)
+% De leerstof staat bewust door elkaar. Het onderwerp staat enkel in de commentaar.
+% Grote lijn: van makkelijk naar moeilijk.
+%———————————————————————————————————————
+\section{Gemengde oefeningen}
+
+De oefeningen hieronder gaan over het magnetisch veld, de lorentzkracht en elektromagnetische inductie, in willekeurige volgorde. Bepaal bij elke oefening eerst zelf welke leerstof je nodig hebt.
+
+%———————————————————————————————————————
+% GEMENGD 1 (H5): veldlijnen binnen en buiten een staafmagneet
+\begin{question}
+    Buiten een staafmagneet lopen de veldlijnen van de \wordChoice{\choice[correct]{noordpool naar de zuidpool}\choice{zuidpool naar de noordpool}}. Binnen de magneet lopen ze van de \wordChoice{\choice{noordpool naar de zuidpool}\choice[correct]{zuidpool naar de noordpool}}. Veldlijnen zijn dus \wordChoice{\choice[correct]{gesloten lussen}\choice{lijnen met een begin en een einde}}.
+
+    \begin{solution}\nl
+        Buiten de magneet vertrekken de veldlijnen aan de noordpool en komen ze aan bij de zuidpool. Binnen de magneet lopen ze verder van de zuidpool naar de noordpool. Zo vormen ze gesloten lussen: een magnetische veldlijn heeft geen begin en geen einde.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 2 (H6): zin van de lorentzkracht op een elektron
+\begin{question}
+    Een elektron beweegt naar rechts in een homogeen magnetisch veld dat in het blad wijst.
+
+    \begin{center}
+        \begin{tikzpicture}
+            \veldraster{in}{0}{0}{3.0}{1.8}
+            \fill[blue!70!black] (0.9,0.9) circle (0.13);
+            \node[white, font=\tiny] at (0.9,0.9) {$-$};
+            \draw[snelheid] (1.1,0.9) -- ++(1.0,0) node[above right=1pt, fill=white, inner sep=1pt]{$\vec{v}$};
+            \node[teal!100!black, right] at (3.2,0.9) {$\vec{B}$};
+        \end{tikzpicture}
+    \end{center}
+
+    In welke zin wijst de lorentzkracht op het elektron?
+
+    \begin{multipleChoice}
+        \choice{naar boven}
+        \choice[correct]{naar onder}
+        \choice{naar links}
+        \choice{uit het blad}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Pistoolregel voor een positieve lading: wijsvinger naar rechts, middenvinger in het blad. De duim wijst naar boven. Een elektron is negatief, dus de kracht heeft de omgekeerde zin: \textbf{naar onder}.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 3 (H7): magneet sneller in de spoel
+\begin{question}
+    Je duwt dezelfde magneet twee keer even ver in een spoel: de eerste keer in $0{,}5\,\mathrm{s}$, de tweede keer in $0{,}1\,\mathrm{s}$. Welke uitspraak klopt?
+
+    \begin{multipleChoice}
+        \choice{De inductiespanning is beide keren even groot, want de magneet gaat even ver.}
+        \choice[correct]{De inductiespanning is de tweede keer groter, want het veld in de spoel verandert sneller.}
+        \choice{De inductiespanning is de eerste keer groter, want de magneet zit langer in de spoel.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De verandering van het veld (de flux) in de spoel is beide keren even groot, maar de tweede keer gebeurt ze in een kortere tijd. Hoe sneller de flux verandert, hoe groter de inductiespanning.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 4 (H5): ferromagnetische en niet-magnetische stoffen
+\begin{question}
+    Een magneet trekt een ijzeren spijker sterk aan, maar een koperen spijker niet merkbaar. Welke verklaring klopt?
+
+    \begin{multipleChoice}
+        \choice{Koper bevat geen bewegende elektronen.}
+        \choice[correct]{IJzer is ferromagnetisch: in het veld van de magneet wordt het sterk gemagnetiseerd, koper niet.}
+        \choice{IJzer is altijd een permanente magneet, koper nooit.}
+        \choice{Koper schermt het magnetisch veld volledig af.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        In elk atoom bewegen elektronen, dus elk atoom is een klein magneetje. In een ferromagnetische stof zoals ijzer richten die magneetjes zich in een extern veld sterk mee: de spijker wordt gemagnetiseerd ($\mu_r$ veel groter dan $1$) en aangetrokken. In koper gebeurt dat niet merkbaar. Een ijzeren spijker is meestal geen permanente magneet: zonder extern veld trekt hij geen andere spijkers aan.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 5 (H5): veld van een rechte geleider
+\begin{exercise}
+    Door een lange rechte kabel loopt een stroom van $15\,\mathrm{A}$. Bereken de grootte van het magnetisch veld op $2{,}5\,\mathrm{cm}$ van de kabel.
+
+    \[ B = \answer[tolerance=0.03,onlineshowanswerbutton]{1.2} \cdot 10^{-4}\,\mathrm{T} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & I = 15\,\mathrm{A} & & r = 2{,}5\,\mathrm{cm} = 2{,}5 \cdot 10^{-2}\,\mathrm{m}
+        \end{align*}
+
+        \underline{Gevraagd:} $B$
+
+        \underline{Oplossing:}
+        \begin{align*}
+            B &= \frac{\mu_0 \cdot I}{2\pi \cdot r} = \frac{4\pi \cdot 10^{-7}\,\mathrm{T\cdot m/A} \cdot 15\,\mathrm{A}}{2\pi \cdot 2{,}5 \cdot 10^{-2}\,\mathrm{m}} = \boxed{1{,}2 \cdot 10^{-4}\,\mathrm{T}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 6 (H6): lorentzkracht op een geleider
+\begin{exercise}
+    Een draad van $30\,\mathrm{cm}$ staat loodrecht op een homogeen magnetisch veld van $50\,\mathrm{mT}$. Er loopt een stroom van $4{,}0\,\mathrm{A}$ door. Bereken de lorentzkracht op de draad.
+
+    \[ F_L = \answer[tolerance=0.0015,onlineshowanswerbutton]{0.060} \, \mathrm{N} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & \ell = 0{,}30\,\mathrm{m} & & B = 5{,}0 \cdot 10^{-2}\,\mathrm{T} & & I = 4{,}0\,\mathrm{A} & & \alpha = 90^\circ
+        \end{align*}
+
+        \underline{Gevraagd:} $F_L$
+
+        \underline{Oplossing:}
+        \begin{align*}
+            F_L &= B \cdot I \cdot \ell = 5{,}0 \cdot 10^{-2}\,\mathrm{T} \cdot 4{,}0\,\mathrm{A} \cdot 0{,}30\,\mathrm{m} = \boxed{6{,}0 \cdot 10^{-2}\,\mathrm{N}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 7 (H5): veld in een spoel
+\begin{exercise}
+    Een spoel zonder kern is $25\,\mathrm{cm}$ lang en heeft $600$ windingen. Er loopt een stroom van $0{,}80\,\mathrm{A}$ door. Bereken het magnetisch veld binnenin de spoel.
+
+    \[ B = \answer[tolerance=0.06,onlineshowanswerbutton]{2.4} \cdot 10^{-3}\,\mathrm{T} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & N = 600 & & \ell = 0{,}25\,\mathrm{m} & & I = 0{,}80\,\mathrm{A}
+        \end{align*}
+
+        \underline{Gevraagd:} $B$
+
+        \underline{Oplossing:}
+        \begin{align*}
+            B &= \frac{\mu_0 \cdot N \cdot I}{\ell} = \frac{4\pi \cdot 10^{-7}\,\mathrm{T\cdot m/A} \cdot 600 \cdot 0{,}80\,\mathrm{A}}{0{,}25\,\mathrm{m}} = \boxed{2{,}4 \cdot 10^{-3}\,\mathrm{T}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 8 (H6): lorentzkracht verricht geen arbeid
+\begin{question}
+    Een proton komt loodrecht op de veldlijnen een homogeen magnetisch veld binnen. Er werkt enkel de lorentzkracht. Wat gebeurt er met het proton? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{De richting van de snelheid verandert.}
+        \choice{De grootte van de snelheid neemt toe.}
+        \choice[correct]{De kinetische energie blijft gelijk.}
+        \choice{Het proton blijft rechtdoor bewegen.}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        De lorentzkracht staat altijd loodrecht op de snelheid. Ze verricht geen arbeid: de grootte van de snelheid en de kinetische energie blijven gelijk. Ze buigt het proton wel af, dus de richting van de snelheid verandert.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 9 (H5): veld tussen twee draden
+\begin{question}
+    Twee lange evenwijdige draden voeren een even grote stroom \textbf{in dezelfde zin}. Hoe groot is het magnetisch veld juist in het midden tussen de draden?
+
+    \begin{multipleChoice}
+        \choice[correct]{nul}
+        \choice{twee keer zo groot als het veld van één draad}
+        \choice{even groot als het veld van één draad}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        In het midden zijn de twee velden even groot. Met de rechterhandregel vind je dat ze tegengesteld zijn: de ene draad geeft daar een veld in de ene zin, de andere in de omgekeerde zin. Ze heffen elkaar op.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 10 (H6): lorentzkracht op een proton
+\begin{exercise}
+    Een proton beweegt met een snelheid van $3{,}0 \cdot 10^{5}\,\mathrm{m/s}$ loodrecht op een homogeen magnetisch veld van $0{,}20\,\mathrm{T}$. Bereken de lorentzkracht op het proton.
+
+    \[ F_L = \answer[tolerance=0.24,onlineshowanswerbutton]{9.6} \cdot 10^{-15}\,\mathrm{N} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & q = e = 1{,}60 \cdot 10^{-19}\,\mathrm{C} & & v = 3{,}0 \cdot 10^{5}\,\mathrm{m/s} & & B = 0{,}20\,\mathrm{T} & & \alpha = 90^\circ
+        \end{align*}
+
+        \underline{Gevraagd:} $F_L$
+
+        \underline{Oplossing:}
+        \begin{align*}
+            F_L &= |q| \cdot v \cdot B = 1{,}60 \cdot 10^{-19}\,\mathrm{C} \cdot 3{,}0 \cdot 10^{5}\,\mathrm{m/s} \cdot 0{,}20\,\mathrm{T} = \boxed{9{,}6 \cdot 10^{-15}\,\mathrm{N}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 11 (H7): spoel naar een stilliggende magneet
+\begin{question}
+    Je duwt de noordpool van een magneet in een spoel en de naald van de meter wijst naar rechts uit. Daarna houd je de magneet stil en trek je de \textbf{spoel} weg van de noordpool. Wat zie je?
+
+    \begin{multipleChoice}
+        \choice{De naald wijst niet uit, want de magneet beweegt niet.}
+        \choice{De naald wijst opnieuw naar rechts uit.}
+        \choice[correct]{De naald wijst naar links uit.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Enkel de beweging van magneet en spoel ten opzichte van elkaar telt. De spoel wegtrekken is hetzelfde als de magneet terugtrekken: het veld in de spoel neemt nu af in plaats van toe. De stroom heeft de omgekeerde zin.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 12 (H7): fietscomputer bij hogere snelheid
+\begin{question}
+    Je fietst sneller. Wat merkt de sensor van de fietscomputer? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{De spanningspulsen volgen sneller op elkaar.}
+        \choice[correct]{De spanningspulsen worden groter.}
+        \choice{Er komen minder pulsen per seconde.}
+        \choice{De pulsen blijven precies hetzelfde.}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        Het wiel draait sneller rond, dus het magneetje schiet vaker voorbij de sensor: meer pulsen per seconde. Het magneetje gaat ook sneller voorbij, zodat het veld in de spoel sneller verandert: de pulsen worden groter.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEMENGD 13 (H7): elektriciteitscentrale
+\begin{question}
+    Wat hebben een kerncentrale, een windturbine en een waterkrachtcentrale gemeen?
+
+    \begin{multipleChoice}
+        \choice[correct]{Ze laten een generator draaien: een spoel draait in een magnetisch veld.}
+        \choice{Ze zetten licht rechtstreeks om in elektrische energie.}
+        \choice{Ze leveren een constante gelijkspanning.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        In alle drie drijft iets (stoom, wind of water) een turbine aan die een generator laat draaien. Door elektromagnetische inductie ontstaat een wisselspanning.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+\end{document}

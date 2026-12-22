@@ -1,0 +1,221 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Magnetisme in materie}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Bewegende elektronen in de atomen als oorzaak van magnetisme in materie. Het gedrag van ferromagnetische, paramagnetische en diamagnetische stoffen in een magnetisch veld.
+\end{abstract}
+\maketitle
+\label{ond:magnetisme_materie}
+
+\section{Bewegende ladingen in de atomen}\label{sec:oorzaak-magnetisme}
+Een stroom door een spoel maakt een magnetisch veld dat lijkt op dat van een staafmagneet, zie~\verwijs[Het magnetisch veld van een stroomvoerende spoel]{ond:magnetisme_spoel}{magnetisme_spoel}. In een staafmagneet loopt geen stroom door een draad. Waar komt zijn veld dan vandaan? Het antwoord zit in de atomen: ook daar bewegen ladingen, namelijk de elektronen.
+
+Een elektron draagt op twee manieren bij aan het magnetisme van een atoom, zie figuur~\ref{fig:oorzaak_magnetisme}.
+\begin{itemize}
+    \item \textbf{Baanbeweging.} In het eenvoudige atoommodel draait een elektron rond de kern. Een lading die rondloopt, is een heel kleine stroomkring, net als een winding. Let op: het elektron is negatief, dus de (conventionele) stroom loopt tegengesteld aan de beweging van het elektron. Met de rechterhandregel voor een winding vind je de zin van het veld.
+    \item \textbf{Spin.} Elk elektron gedraagt zich bovendien alsof het rond zijn eigen as draait, zoals een tol. Die eigenschap heet de \textbf{spin} van het elektron. Door de spin is elk elektron zelf een minuscuul magneetje.
+\end{itemize}
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            % (a) elektron in een baan rond de kern
+            \begin{scope}
+                \draw[gray, line width=0.8pt] (0,0) ellipse (1.5 and 0.45);
+                \node[poslading, minimum size=4.5mm] (K) at (0,0) {\scriptsize $+$};
+                \node[neglading, minimum size=3.5mm] (e) at (0,-0.45) {\scriptsize $-$};
+                \draw[snelheid] (e.east) -- ++(0.9,0) node[right]{$\vec{v}$};
+                \draw[stroom] (-0.6,0.43) -- ++(0.7,0.02) node[above]{$I$};
+                \draw[Mvector] (0,-0.75) -- (0,-1.7) node[right]{$\vec{B}$};
+                \node at (0,-2.3) {(a) baanbeweging};
+            \end{scope}
+            % (b) spin
+            \begin{scope}[xshift=5cm]
+                \node[neglading, minimum size=9mm] (s) at (0,0) {$-$};
+                \draw[dashed, gray] (0,0.9) -- (0,0.5);
+                \draw[-{Latex[length=2.5mm]}, line width=0.8pt] (200:0.75 and 0.22) arc (200:340:0.75 and 0.22);
+                \draw[Mvector] (0,-0.75) -- (0,-1.7) node[right]{$\vec{B}$};
+                \node at (0,-2.3) {(b) spin};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{De twee bronnen van magnetisme in een atoom. (a) Een elektron dat rond de kern draait, is een kleine stroomkring. De stroom $I$ loopt tegengesteld aan de snelheid $\vec{v}$ van het negatieve elektron. (b) Het elektron gedraagt zich alsof het rond zijn eigen as draait: de spin. In beide gevallen ontstaat een klein magnetisch veld $\vec{B}$.}
+    \label{fig:oorzaak_magnetisme}
+\end{figure}
+%---------------------------
+
+\begin{remark}[expandable=true,title={Draait een elektron echt rond zijn as?}]\nl
+    Het beeld van een draaiend bolletje is een vereenvoudiging. De spin is een eigenschap van het elektron, zoals zijn lading en zijn massa, die je pas volledig kan beschrijven met de kwantummechanica. Voor het magnetisme volstaat het beeld: elk elektron is een klein magneetje.
+\end{remark}
+
+In een atoom met veel elektronen tellen al die kleine velden vectorieel op. Elektronen vormen meestal paren met een tegengestelde spin, en ook de baanbewegingen compenseren elkaar vaak. Dan heffen de velden elkaar op. Blijven er elektronen zonder partner over, dan is het hele atoom een klein magneetje: een \textbf{elementair magneetje}.
+
+\begin{proposition}[foldable=true,title={Oorzaak van magnetisme in materie}]\nl
+    Het magnetisme van stoffen ontstaat door de \textbf{bewegende elektronen} in de atomen: door hun \textbf{baanbeweging} rond de kern en door hun \textbf{spin}. Of een stof magnetisch is, hangt af van hoe de magneetjes van alle elektronen en atomen samen optellen.
+\end{proposition}
+
+Zo is de cirkel rond: \textbf{alle} magnetische velden, van een stroom in een draad tot een koelkastmagneetje, ontstaan door bewegende ladingen.
+
+\begin{question}
+    Waarom heeft een atoom waarin alle elektronen in paren met tegengestelde spin zitten, (bijna) geen eigen magnetisch veld?
+
+    \begin{multipleChoice}
+        \choice{Omdat de elektronen in zo'n atoom niet bewegen.}
+        \choice[correct]{Omdat de magneetjes van de elektronen even groot en tegengesteld zijn en elkaar opheffen.}
+        \choice{Omdat de kern het magnetisch veld van de elektronen tegenhoudt.}
+        \choice{Omdat enkel ijzeratomen elektronen met spin hebben.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Elk elektron is een klein magneetje. Bij twee elektronen met tegengestelde spin wijzen die magneetjes in tegengestelde zin. Hun velden tellen op tot (bijna) nul.
+    \end{solution}
+\end{question}
+
+\section{Ferromagnetische stoffen in een magnetisch veld}\label{sec:ferromagnetisme}
+In ijzer, kobalt en nikkel is elk atoom een elementair magneetje. Bovendien oefenen naburige atomen zo'n sterke invloed op elkaar uit dat hun magneetjes zich vanzelf in dezelfde zin richten. Dat maakt deze \textbf{ferromagnetische stoffen}, zie~\verwijs[Permanente magneten]{ond:magnetisme_permanente_magneten}{magnetisme_permanente_magneten}, bijzonder.
+
+\begin{proposition}[foldable=true,title={Ferromagnetische stof in een extern magnetisch veld}]\nl
+    Breng je een ferromagnetische stof in een \textbf{extern magnetisch veld}, het veld van een magneet of een spoel in de buurt, dan gebeurt het volgende.
+    \begin{itemize}
+        \item De elementaire magneetjes richten zich massaal in de zin van het externe veld: de stof wordt \textbf{sterk gemagnetiseerd}.
+        \item De stof wordt \textbf{sterk aangetrokken} naar de plaats waar het veld het sterkst is.
+        \item De stof versterkt het veld honderden tot duizenden keren: de relatieve permeabiliteit is veel groter dan $1$ (zie~\verwijs[Elektromagneten]{ond:magnetisme_elektromagneet}{magnetisme_elektromagneet}).
+    \end{itemize}
+\end{proposition}
+
+Wat er gebeurt als je het externe veld weer wegneemt, hangt af van het materiaal, zie ook~\verwijs[Permanente magneten]{ond:magnetisme_permanente_magneten}{magnetisme_permanente_magneten}. Een \textbf{hard magnetiseerbaar} materiaal, zoals staal, blijft gemagnetiseerd: zo maak je permanente magneten. Een \textbf{zacht magnetiseerbaar} materiaal, zoals weekijzer, verliest zijn magnetisme bijna volledig: zo maak je de kern van een elektromagneet.
+
+\begin{remark}[expandable=true,title={Extra: Weissgebieden en de curietemperatuur}]\nl
+    Waarom is niet elk stuk ijzer vanzelf een magneet? De elementaire magneetjes richten zich wel samen, maar enkel binnen kleine gebiedjes. Ze groeperen zich in kleine gebiedjes (enkele honderdsten van een millimeter groot) waarin ze allemaal dezelfde kant op wijzen: de \textbf{Weissgebieden}, zie figuur~\ref{fig:weissgebieden}.
+    \begin{itemize}
+        \item In een niet-gemagnetiseerd stuk ijzer wijzen de Weissgebieden in willekeurige richtingen: hun velden heffen elkaar op.
+        \item Breng je een magneet in de buurt, dan draaien de Weissgebieden mee met het veld of groeien de gebieden die al goed gericht zijn. Het ijzer wordt magnetisch.
+        \item Verhit je een magneet boven een bepaalde temperatuur (de curietemperatuur, voor ijzer $770\,^\circ\mathrm{C}$), dan raakt die ordening verloren en verdwijnt het magnetisme. Ook door een harde klap kan een magneet een deel van zijn magnetisme verliezen.
+    \end{itemize}
+
+    %---------------------------
+    \begin{center}
+        \begin{tikzpicture}
+            % niet gemagnetiseerd
+            \draw[line width=0.6pt] (0,0) rectangle (4,1.6);
+            \draw[gray] (1.3,0) -- (1.0,1.6) (1.15,0.8) -- (2.6,1.0) (2.6,1.0) -- (2.9,0) (2.6,1.0) -- (2.4,1.6);
+            \foreach \x/\y/\a in {0.5/0.5/30, 0.55/1.15/120, 1.9/0.45/-60, 1.8/1.3/200, 3.4/0.5/90, 3.3/1.25/-150}{
+                \draw[-{Latex[length=2mm]}, thick] (\x,\y) -- ++(\a:0.45);
+            }
+            \node[below] at (2,-0.1) {(a) niet gemagnetiseerd};
+            % gemagnetiseerd
+            \begin{scope}[xshift=5.5cm]
+                \draw[line width=0.6pt] (0,0) rectangle (4,1.6);
+                \draw[gray] (1.3,0) -- (1.0,1.6) (1.15,0.8) -- (2.6,1.0) (2.6,1.0) -- (2.9,0) (2.6,1.0) -- (2.4,1.6);
+                \foreach \x/\y in {0.35/0.5, 0.35/1.15, 1.65/0.45, 1.6/1.3, 3.1/0.5, 3.1/1.25}{
+                    \draw[-{Latex[length=2mm]}, thick] (\x,\y) -- ++(0:0.5);
+                }
+                \node[below] at (2,-0.1) {(b) gemagnetiseerd};
+            \end{scope}
+        \end{tikzpicture}
+        \captionsetup{width=0.85\textwidth}
+        \captionof{figure}{Weissgebieden in een stuk ijzer. Elk pijltje stelt de gemeenschappelijke richting van de elementaire magneetjes in één gebied voor.}
+        \label{fig:weissgebieden}
+    \end{center}
+    %---------------------------
+\end{remark}
+
+\begin{question}
+    Je verwarmt een sterke magneet tot ver boven zijn curietemperatuur en laat hem weer afkoelen zonder magneet in de buurt. Wat stel je vast?
+
+    \begin{multipleChoice}
+        \choice{De magneet is sterker geworden.}
+        \choice[correct]{De magneet heeft zijn magnetisme (grotendeels) verloren.}
+        \choice{De noordpool en de zuidpool zijn van plaats gewisseld.}
+        \choice{Er is niets veranderd.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Door de warmtebeweging verliezen de elementaire magneetjes hun gemeenschappelijke richting. Bij het afkoelen ontstaan opnieuw gebieden met een gemeenschappelijke richting, maar zonder extern veld wijzen die in willekeurige richtingen: hun velden heffen elkaar op.
+    \end{solution}
+\end{question}
+
+\section{Paramagnetische en diamagnetische stoffen}\label{sec:para-diamagnetisme}
+Een magneet lijkt niets te doen met aluminium, water of koper. Toch reageren ook die stoffen op een magnetisch veld, alleen duizenden keren zwakker dan ijzer. Op basis van hun gedrag in een extern veld onderscheiden we naast de ferromagnetische stoffen nog twee soorten stoffen. Dit gaat verder dan het leerplan.
+
+\begin{remark}[expandable=true,title={Extra: paramagnetische stoffen}]\nl
+    In een \textbf{paramagnetische} stof, zoals aluminium, magnesium, platina en zuurstofgas, is elk atoom (of molecule) een elementair magneetje, maar de magneetjes beïnvloeden elkaar nauwelijks. Door de warmtebeweging wijzen ze in alle richtingen, zie figuur~\ref{fig:para_diamagnetisme}(b).
+    \begin{itemize}
+        \item In een extern veld richt een klein deel van de magneetjes zich in de zin van het veld. De stof wordt \textbf{zwak gemagnetiseerd in de zin van het externe veld} en wordt \textbf{zwak aangetrokken}.
+        \item De relatieve permeabiliteit is net iets groter dan $1$, voor aluminium bijvoorbeeld $1{,}00002$.
+        \item Neem je het veld weg, dan verdwijnt het magnetisme meteen. Hoe hoger de temperatuur, hoe sterker de warmtebeweging en hoe zwakker het effect.
+    \end{itemize}
+    Een mooi voorbeeld: giet je vloeibare zuurstof tussen de polen van een sterke magneet, dan blijft de vloeistof tussen de polen hangen.
+\end{remark}
+
+\begin{remark}[expandable=true,title={Extra: diamagnetische stoffen}]\nl
+    In een \textbf{diamagnetische} stof, zoals water, koper, goud, grafiet en bismut, zitten alle elektronen in paren: de atomen hebben geen eigen magneetje, zie figuur~\ref{fig:para_diamagnetisme}(a).
+    \begin{itemize}
+        \item Een extern veld verandert de beweging van de elektronen een klein beetje. Daardoor ontstaat in elk atoom een heel klein magnetisch veld \textbf{tegengesteld aan het externe veld}. In het hoofdstuk over inductie zie je waarom een verandering van het magnetisch veld zo'n tegenwerking veroorzaakt.
+        \item De stof wordt daardoor \textbf{zwak afgestoten} door een magneet, naar de plaats waar het veld zwakker is.
+        \item De relatieve permeabiliteit is net iets kleiner dan $1$, voor water bijvoorbeeld $0{,}99999$.
+    \end{itemize}
+    Dit effect treedt op in \textbf{elke} stof, maar in para- en ferromagnetische stoffen is het veel kleiner dan het effect van de elementaire magneetjes en merk je het niet.
+
+    In een extreem sterk magnetisch veld (ongeveer $16\,\mathrm{T}$) is de afstoting van water groot genoeg om een kikker, die vooral uit water bestaat, te laten zweven. Met dat experiment won de natuurkundige Andre Geim in 2000 een Ig Nobelprijs, een prijs voor onderzoek dat eerst doet lachen en dan doet nadenken. Tien jaar later kreeg hij de echte Nobelprijs voor de ontdekking van grafeen. Met een plaatje grafiet boven een paar sterke neodymiummagneten kan je het zweven zelf zien.
+
+    %---------------------------
+    \begin{center}
+            \begin{tikzpicture}
+                % dia
+                \begin{scope}
+                    \draw[line width=0.6pt] (0,0) rectangle (2.4,1.6);
+                    \foreach \x in {0.4,1.2,2.0}{\foreach \y in {0.4,1.2}{\fill[gray] (\x,\y) circle (0.7mm);}}
+                    \node[below] at (1.2,-0.1) {\small zonder veld};
+                    \begin{scope}[xshift=3cm]
+                        \draw[line width=0.6pt] (0,0) rectangle (2.4,1.6);
+                        \foreach \x in {0.4,1.2,2.0}{\foreach \y in {0.4,1.2}{\fill[gray] (\x,\y) circle (0.7mm); \draw[-{Latex[length=1.6mm]}, line width=0.7pt] (\x+0.2,\y) -- ++(-0.4,0);}}
+                        \node[below] at (1.2,-0.1) {\small met veld};
+                    \end{scope}
+                    \draw[Mvector] (0.4,2.0) -- ++(4.6,0) node[right]{$\vec{B}_{\text{extern}}$};
+                    \node[left] at (-0.2,0.8) {(a) diamagnetisch};
+                \end{scope}
+                % para
+                \begin{scope}[yshift=-3cm]
+                    \draw[line width=0.6pt] (0,0) rectangle (2.4,1.6);
+                    \foreach \x/\y/\a in {0.4/0.4/30, 1.2/0.4/150, 2.0/0.4/-100, 0.4/1.2/250, 1.2/1.2/80, 2.0/1.2/-20}{\draw[-{Latex[length=1.6mm]}, line width=0.7pt] (\x,\y) ++(\a+180:0.25) -- ++(\a:0.5);}
+                    \node[below] at (1.2,-0.1) {\small zonder veld};
+                    \begin{scope}[xshift=3cm]
+                        \draw[line width=0.6pt] (0,0) rectangle (2.4,1.6);
+                        \foreach \x/\y/\a in {0.4/0.4/20, 1.2/0.4/55, 2.0/0.4/-35, 0.4/1.2/-15, 1.2/1.2/10, 2.0/1.2/40}{\draw[-{Latex[length=1.6mm]}, line width=0.7pt] (\x,\y) ++(\a+180:0.25) -- ++(\a:0.5);}
+                        \node[below] at (1.2,-0.1) {\small met veld};
+                    \end{scope}
+                    \draw[Mvector] (0.4,2.0) -- ++(4.6,0) node[right]{$\vec{B}_{\text{extern}}$};
+                    \node[left] at (-0.2,0.8) {(b) paramagnetisch};
+                \end{scope}
+            \end{tikzpicture}
+        \captionsetup{width=0.85\textwidth}
+        \captionof{figure}{(a) In een diamagnetische stof hebben de atomen geen eigen magneetje. In een extern veld ontstaat in elk atoom een klein magneetje tegengesteld aan het veld. (b) In een paramagnetische stof wijzen de elementaire magneetjes in alle richtingen. In een extern veld richten ze zich gedeeltelijk in de zin van het veld.}
+        \label{fig:para_diamagnetisme}
+    \end{center}
+    %---------------------------
+\end{remark}
+
+\begin{remark}[expandable=true,title={Extra: overzicht van de drie soorten stoffen}]\nl
+    \begin{center}
+        \begin{tabular}{l l l l}
+            \toprule
+            & diamagnetisch & paramagnetisch & ferromagnetisch \\
+            \midrule
+            eigen magneetje & nee & ja & ja, samen gericht \\
+            in een extern veld & zwak, tegen het veld & zwak, met het veld & sterk, met het veld \\
+            kracht van een magneet & zwak afgestoten & zwak aangetrokken & sterk aangetrokken \\
+            $\mu_r$ & net kleiner dan $1$ & net groter dan $1$ & veel groter dan $1$ \\
+            veld weer weg & niet magnetisch & niet magnetisch & hard: blijft magnetisch \\
+            voorbeelden & water, koper & aluminium, zuurstof & ijzer, kobalt, nikkel \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+\end{remark}
+
+\end{document}

@@ -1,0 +1,121 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (6 BCTE: bestraling en besmetting is hier leerstof volgens LPD 5 F; kwadratenwet niet opgenomen)
+\title{Veilig werken met straling}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Het verschil tussen bestraling en besmetting. Hoe je jezelf in een labo beschermt met tijd, afstand en afscherming.
+\end{abstract}
+\maketitle
+\label{ond:dosis_bescherming_6BCTE}
+
+\section{Bestraling en besmetting}\label{sec:bestraling-besmetting_6BCTE}
+Staat er een bron in het labo, dan zijn er twee verschillende gevaren, zie figuur~\ref{fig:bestraling_besmetting_6BCTE}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[persoon/.style={fill=blue!20, draw=black!60}]
+            % bestraling
+            \begin{scope}
+                \fill[black!60] (-2.6,-0.25) rectangle (-2.1,0.25);
+                \fill[red!80!black] (-2.35,0) circle (0.12);
+                \node[below, font=\footnotesize] at (-2.35,-0.3) {bron};
+                \draw[persoon] (0,1.35) circle (0.35);
+                \draw[persoon, rounded corners=6pt] (-0.45,-1.3) rectangle (0.45,0.95);
+                \foreach \y in {0.5,0,-0.5} {\draw[-{Latex[length=2.5mm]}, orange!80!black, thick] (-1.95,{0.35*\y}) -- (-0.55,\y);}
+                \node[font=\footnotesize] at (-1,-1.75) {bestraling};
+            \end{scope}
+            % besmetting
+            \begin{scope}[xshift=5.4cm]
+                \draw[persoon] (0,1.35) circle (0.35);
+                \draw[persoon, rounded corners=6pt] (-0.45,-1.3) rectangle (0.45,0.95);
+                \foreach \x/\y in {-0.42/0.6,-0.45/0.1,0.42/0.45,0.45/-0.4,-0.4/-0.7,0.02/0.5,-0.1/0.2,0.12/0.05} {\fill[red!80!black] (\x,\y) circle (0.07);}
+                \foreach \a/\x/\y in {150/-0.42/0.6,190/-0.45/0.1,30/0.42/0.45,-15/0.45/-0.4,200/-0.4/-0.7} {\draw[-{Latex[length=2mm]}, orange!80!black, thick] (\x,\y) -- ++(\a:0.6);}
+                \draw[black!60] (0.18,0.1) -- (1.3,-0.9) node[right, font=\footnotesize, text=black, align=left] {radioactieve stof\\op en in het lichaam};
+                \node[font=\footnotesize] at (0,-1.75) {besmetting};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{Links: bij bestraling zit de bron buiten het lichaam. Rechts: bij besmetting zit de radioactieve stof (rood) op of in het lichaam.}
+    \label{fig:bestraling_besmetting_6BCTE}
+\end{figure}
+%---------------------------
+
+\begin{definition}[foldable=true,title={Bestraling en besmetting}]\nl
+    \begin{itemize}
+        \item \textbf{Bestraling}: een bron buiten je lichaam straalt op je. Ga je weg of scherm je de bron af, dan stopt de bestraling. Je wordt er zelf niet radioactief van.
+        \item \textbf{Besmetting}: de radioactieve stof komt zelf op je huid of kleren (\textbf{uitwendig}) of in je lichaam (\textbf{inwendig}) door ze in te ademen, in te slikken of via een wondje. Je neemt de bron dan met je mee en de bestraling gaat door.
+    \end{itemize}
+\end{definition}
+
+Een uitwendige besmetting was je weg. Een inwendige besmetting verdwijnt alleen doordat de stof vervalt of doordat je lichaam ze uitscheidt.
+
+Ook de soort bron speelt een rol. In een \textbf{gesloten bron} zit de radioactieve stof opgesloten in een stevige capsule: er is alleen gevaar voor bestraling. Een \textbf{open bron} is bijvoorbeeld een oplossing in een flesje: je kan morsen, dus er is ook gevaar voor besmetting.
+
+\begin{question}
+    Gaat het om bestraling of besmetting?
+
+    \begin{itemize}
+        \item Een patiënt krijgt een röntgenfoto. \wordChoice{\choice[correct]{bestraling}\choice{besmetting}}
+        \item Een laborant morst een radioactieve oplossing op een handschoen met een gaatje. \wordChoice{\choice{bestraling}\choice[correct]{besmetting}}
+        \item Iemand ademt radon in. \wordChoice{\choice{bestraling}\choice[correct]{besmetting}}
+        \item Een appel ligt een minuut naast een gesloten gammabron. \wordChoice{\choice[correct]{bestraling}\choice{besmetting}}
+    \end{itemize}
+
+    \begin{solution}\nl
+        Bij een röntgenfoto en bij de appel komt er alleen straling op het voorwerp, geen radioactieve stof. Bij morsen en inademen komt de radioactieve stof zelf op of in het lichaam.
+    \end{solution}
+\end{question}
+
+\section{Tijd, afstand en afscherming}\label{sec:tijd-afstand-afscherming_6BCTE}
+\begin{proposition}[foldable=true,title={Je beschermen tegen bestraling}]\nl
+    \begin{itemize}
+        \item \textbf{Tijd}: blijf zo kort mogelijk bij de bron. Half zo lang betekent half zoveel dosis.
+        \item \textbf{Afstand}: blijf zo ver mogelijk van de bron. De straling verspreidt zich in alle richtingen, dus op een grotere afstand valt er veel minder op je lichaam.
+        \item \textbf{Afscherming}: zet het juiste materiaal tussen jezelf en de bron. Voor bètastraling is dat plexiglas, voor gammastraling dik lood of beton, zie~\verwijs[Ioniserend en doordringend vermogen]{fig:afscherming_6BCTE}{radioactiviteit_eigenschappen_6BCTE}.
+    \end{itemize}
+\end{proposition}
+
+\begin{proposition}[foldable=true,title={Je beschermen tegen besmetting}]\nl
+    \begin{itemize}
+        \item Draag handschoenen, een gesloten labojas en een veiligheidsbril.
+        \item Werk boven een lekbak met absorberend papier en in een trekkast als de stof kan verdampen.
+        \item Eet, drink en rook nooit in het labo en pipetteer nooit met de mond.
+        \item Controleer na het werk je handen, je kleren en de werktafel met een besmettingsmeter.
+        \item Gooi radioactief afval in de aparte, gemerkte afvalbak.
+    \end{itemize}
+\end{proposition}
+
+\begin{example}[foldable=true,title={Een proef voorbereiden met fosfor-32}]\nl
+    Een laborant moet een oplossing met de bètastraler fosfor-32 verdelen over tien buisjes. Zo houdt die de dosis klein:
+    \begin{itemize}
+        \item De laborant oefent de handelingen eerst met gewoon water. Zo gaat het daarna sneller (\textbf{tijd}).
+        \item De buisjes worden met een tang of een houder vastgenomen en niet met de vingers (\textbf{afstand}).
+        \item Er staat een scherm van plexiglas tussen het lichaam en de buisjes (\textbf{afscherming}).
+        \item Het is een open bron. De laborant draagt daarom handschoenen, werkt boven een lekbak en controleert achteraf of er iets gemorst is (\textbf{besmetting}).
+    \end{itemize}
+\end{example}
+
+\begin{question}
+    Je morst een druppel van een radioactieve oplossing op je labojas. Wat doe je eerst?
+
+    \begin{multipleChoice}
+        \choice{Je werkt verder en trekt op het einde van de dag een andere jas aan.}
+        \choice{Je gaat op een grotere afstand van de fles staan.}
+        \choice[correct]{Je trekt de jas voorzichtig uit, laat hem in het labo en verwittigt de verantwoordelijke.}
+        \choice{Je hangt een loden schort over de jas.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De radioactieve stof zit op je jas en gaat met je mee. Afstand houden van de fles helpt dan niet. Je moet de stof verwijderen en vermijden dat ze zich verspreidt.
+    \end{solution}
+\end{question}
+
+\begin{remark}[title={Jodiumtabletten}]\nl
+    Bij een kernongeval kan radioactief jodium-131 vrijkomen. Je schildklier slaat jodium op. Neem je op tijd een tablet met gewoon jodium in, dan is je schildklier al vol en neemt ze het radioactieve jodium niet meer op. De tablet beschermt alleen tegen die ene inwendige besmetting en niet tegen andere straling. Neem ze alleen in als de overheid dat vraagt.
+\end{remark}
+
+\end{document}

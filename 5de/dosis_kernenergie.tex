@@ -1,0 +1,76 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (invalshoek straling en de mens; werking van de centrale: atoomkern_kernenergie)
+\title{Kernenergie en straling}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Kernenergie bekeken vanuit de straling: de dosis bij normale werking, de kernongevallen in Tsjernobyl en Fukushima en de berging van radioactief afval.
+\end{abstract}
+\maketitle
+\label{ond:dosis_kernenergie}
+
+\section{Normale werking}\label{sec:kerncentrale-normaal}
+Hoe een kerncentrale werkt, zag je in een vorig hoofdstuk, zie~\verwijs[Kernenergie]{ond:atoomkern_kernenergie}{atoomkern_kernenergie}. In de reactor ontstaan bij elke splijting radioactieve splijtingsproducten, zoals jodium-131, cesium-137 en strontium-90. De splijtstof, de reactor en het koelwater zijn dus sterk radioactief. Dikke lagen staal, water en beton schermen die straling af. Bij normale werking krijgen omwonenden daardoor een extra dosis die veel kleiner is dan een procent van de natuurlijke dosis.
+
+\section{Kernongevallen}\label{sec:kernongevallen}
+Bij een zwaar ongeval kunnen splijtingsproducten in de omgeving terechtkomen. Dan is er niet alleen bestraling, maar vooral besmetting: radioactieve stoffen komen op de bodem, op gewassen en in het drinkwater. Zo komen ze in de voedselketen.
+
+\begin{example}[foldable=true,title={Tsjernobyl (1986)}]\nl
+    Bij een test in de centrale van Tsjernobyl (Oekraïne, toen Sovjet-Unie) liep het vermogen van een reactor uit de hand. Een stoomexplosie en een brand bliezen dagenlang radioactieve stoffen hoog de lucht in. De wind verspreidde ze over grote delen van Europa.
+    \begin{itemize}
+        \item Bij de brandweerlieden en werknemers ter plaatse kregen er $134$ stralingsziekte: ze liepen in korte tijd een dosis van meerdere sievert op. $28$ van hen stierven in de maanden erna.
+        \item Bij kinderen in de omgeving werden later duizenden gevallen van schildklierkanker vastgesteld, vooral door jodium-131 in melk. De meeste konden behandeld worden.
+        \item Rond de centrale werd een zone van $30\,\mathrm{km}$ geëvacueerd. Door cesium-137 (halveringstijd $30$ jaar) blijft een groot deel ervan nog tientallen jaren onbewoonbaar.
+        \item In België was de extra dosis zeer klein vergeleken met de natuurlijke dosis.
+    \end{itemize}
+\end{example}
+
+\begin{example}[foldable=true,title={Fukushima (2011)}]\nl
+    Een zware aardbeving en een tsunami troffen de centrale van Fukushima Daiichi in Japan. De reactoren schakelden automatisch uit, maar de tsunami vernielde de noodstroom. Zonder koeling smolt de splijtstof in drie reactoren, zie~\verwijs[Kernenergie]{ond:atoomkern_kernenergie}{atoomkern_kernenergie}. Er kwamen radioactieve stoffen vrij, minder dan in Tsjernobyl.
+    \begin{itemize}
+        \item Niemand stierf aan stralingsziekte.
+        \item Meer dan honderdduizend mensen werden geëvacueerd. Vooral bij ouderen veroorzaakten de evacuatie en de stress meer slachtoffers dan de straling zelf.
+        \item Volgens de VN-commissie voor de effecten van straling (UNSCEAR) wordt er bij de bevolking geen meetbare stijging van kanker door de straling verwacht.
+    \end{itemize}
+\end{example}
+
+\begin{question}
+    Waarom was jodium-131 vooral in de eerste weken na het ongeval in Tsjernobyl gevaarlijk en cesium-137 nog tientallen jaren later?
+
+    \begin{multipleChoice}
+        \choice{Jodium-131 zendt alfastraling uit, cesium-137 gammastraling.}
+        \choice[correct]{Jodium-131 heeft een halveringstijd van $8$ dagen, cesium-137 van $30$ jaar.}
+        \choice{Jodium-131 komt alleen in de lucht voor, cesium-137 alleen in water.}
+        \choice{Er kwam veel meer cesium-137 vrij dan jodium-131.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Na tien halveringstijden is er nog ongeveer een duizendste over. Voor jodium-131 is dat na ongeveer $80$ dagen, voor cesium-137 pas na $300$ jaar.
+    \end{solution}
+\end{question}
+
+\section{Radioactief afval}\label{sec:afval-straling}
+Radioactief afval is gevaarlijk zolang het straling uitzendt. Hoe lang dat duurt, hangt af van de halveringstijden van de stoffen die erin zitten.
+\begin{itemize}
+    \item \textbf{Laag- en middelradioactief kortlevend afval}, zoals beschermkledij, filters en materiaal uit ziekenhuizen, is na enkele honderden jaren niet meer gevaarlijk. In België wordt daarvoor in Dessel een bergingsinstallatie aan de oppervlakte gebouwd, met dikke betonnen wanden.
+    \item \textbf{Hoogradioactief en langlevend afval}, zoals gebruikte splijtstof, zendt zoveel straling uit dat het eerst jaren onder water moet afkoelen. Het blijft honderdduizenden jaren gevaarlijk. In België onderzoekt men al sinds de jaren 1980 in een ondergronds laboratorium in Mol of het veilig geborgen kan worden diep in een stabiele kleilaag.
+\end{itemize}
+Zowel bij opslag als bij transport worden dezelfde principes gebruikt als bij elke bron: afscherming met water, staal en beton, afstand en een korte blootstellingsduur voor de werknemers.
+
+\begin{question}
+    Waarom moet gebruikte splijtstof eerst jaren in een waterbassin blijven?
+
+    \begin{multipleChoice}
+        \choice{Water maakt de splijtstof minder radioactief.}
+        \choice[correct]{De splijtstof bevat veel kortlevende stoffen die veel straling en warmte afgeven. Het water koelt en schermt af.}
+        \choice{In water vervalt de splijtstof sneller.}
+        \choice{Het water zet de splijtstof om in stabiele kernen.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De halveringstijd hangt niet af van de omgeving. Het water voert de warmte af en houdt de straling tegen, terwijl de kortlevende splijtingsproducten vervallen.
+    \end{solution}
+\end{question}
+
+\end{document}

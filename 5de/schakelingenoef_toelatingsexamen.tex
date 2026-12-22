@@ -1,0 +1,887 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+% De opgaven en figuren zijn LETTERLIJK overgenomen uit het officiële toelatingsexamen: niet herschrijven.
+% De oplossingen zijn eigen werk. Archief: https://www.vlaanderen.be/toelatingsexamens/voorbereiden/proefexamen
+\title{Toelatingsexamen geneeskunde: gemengde schakelingen}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Letterlijke vragen over gemengde schakelingen uit het Vlaamse toelatingsexamen arts, tandarts en dierenarts.
+\end{abstract}
+\maketitle
+
+\section{Vragen uit het toelatingsexamen: gemengde schakelingen}
+\toelatingsexamenintro
+
+%———————————————————————————————————————
+% 2024 dierenarts, fysica vraag 5, officieel antwoord B
+\begin{exercise}
+    \toelatingsexamen{dierenarts 2024}{5}
+
+    Welke opstelling is correct om stroom door en de spanning over een weerstand te meten?
+
+    \begin{center}
+            \includegraphics[width=11.3cm]{pic5/toelatingsexamen/te2024dier_05.png}
+        \end{center}
+
+    \begin{multipleChoice}
+        \choice{figuur A}
+        \choice[correct]{figuur B}
+        \choice{figuur C}
+        \choice{figuur D}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Een ampèremeter staat in serie met de weerstand, zodat dezelfde stroom erdoor loopt. Een voltmeter staat parallel met de weerstand, zodat ze op dezelfde spanning staat. Enkel figuur B voldoet aan beide voorwaarden.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2020 tandarts, fysica vraag 4, officieel antwoord C
+\begin{exercise}
+    \toelatingsexamen{tandarts 2020}{4}
+
+    Een spanningsbron $U$ en twee identieke weerstanden $R_1$ en $R_2$ vormen een schakeling zoals weergegeven in de figuur. Als de schakelaar $S$ geopend is, loopt een stroom $I_1$ door de weerstand $R_1$.
+
+    \begin{center}
+            \includegraphics[width=4.3cm]{pic5/toelatingsexamen/te2020tand_04.png}
+        \end{center}
+
+    De schakelaar $S$ wordt vervolgens gesloten.
+
+    De stroom doorheen de weerstand $R_1$ zal na het sluiten van de schakelaar gelijk zijn aan:
+
+    \begin{multipleChoice}
+        \choice{0.}
+        \choice{$\dfrac{I_1}{2}$.}
+        \choice[correct]{$I_1$.}
+        \choice{$2I_1$.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        $R_1$ staat rechtstreeks op de spanningsbron, met open en met gesloten schakelaar. De spanning over $R_1$ blijft $U$, dus de stroom $I_1 = \frac{U}{R_1}$ verandert niet. Enkel de totale stroom, die de bron levert, verdubbelt.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2022 arts, fysica vraag 4, officieel antwoord A
+\begin{exercise}
+    \toelatingsexamen{arts 2022}{4}
+
+    In onderstaande schakelingen zijn alle weerstanden $R$ identiek. In beide schakelingen is ook de spanningsbron $U$ identiek.
+
+    De volt- en ampèremeters en de spanningsbronnen zijn ideaal. In schakeling 1 meet de ampèremeter A$_1$ de stroomsterkte $I_1$ en de voltmeter V$_1$ de spanning $U_1$. In schakeling 2 meet de ampèremeter A$_2$ de stroomsterkte $I_2$ en de voltmeter V$_2$ de spanning $U_2$.
+
+    \begin{center}
+            \includegraphics[width=10.7cm]{pic5/toelatingsexamen/te2022arts_04.png}
+        \end{center}
+
+    Dan geldt dat
+
+    \begin{multipleChoice}
+        \choice[correct]{$U_1=U_2$ en $I_1<I_2$.}
+        \choice{$U_1=U_2$ en $I_1>I_2$.}
+        \choice{$U_1<U_2$ en $I_1<I_2$.}
+        \choice{$U_1<U_2$ en $I_1>I_2$.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De weerstanden staan in beide schakelingen rechtstreeks op de bron, dus $U_1 = U_2 = U$. In schakeling 2 staan twee weerstanden parallel. De vervangingsweerstand is $R/2$, dus de stroom is dubbel zo groot: $I_1 < I_2$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2025 tandarts, fysica vraag 4, officieel antwoord C
+\begin{exercise}
+    \toelatingsexamen{tandarts 2025}{4}
+
+    Gegeven is een schakeling van vier identieke weerstanden $R_1$, $R_2$, $R_3$ en $R_4$ en een ideale spanningsbron.
+
+    De stroomsterkte door weerstand $R_1$ is $I_1$. De stroomsterkte door weerstand $R_2$ is $I_2$.
+
+    De stroomsterkte door weerstand $R_3$ is $I_3$. De stroomsterkte door weerstand $R_4$ is $I_4$.
+
+    \begin{center}
+            \includegraphics[width=9.7cm]{pic5/toelatingsexamen/te2025tand_04.png}
+        \end{center}
+
+    De relaties tussen de vier stroomsterkten worden gegeven door
+
+    \begin{multipleChoice}
+        \choice{$I_1=I_2>I_3>I_4$.}
+        \choice{$I_1=I_2>I_3=I_4$.}
+        \choice[correct]{$I_1=I_2<I_3=I_4$.}
+        \choice{$I_1>I_2>I_3>I_4$.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De drie takken staan parallel, dus over elke tak staat de spanning $U$. $R_1$ en $R_2$ staan in serie: $I_1 = I_2 = \frac{U}{2R}$. Door $R_3$ en $R_4$ loopt $I_3 = I_4 = \frac{U}{R}$. Dus $I_1 = I_2 < I_3 = I_4$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2024 tandarts, fysica vraag 5, officieel antwoord A
+\begin{exercise}
+    \toelatingsexamen{tandarts 2024}{5}
+
+    De weerstand van een elektrisch verwarmingselement neemt toe met de temperatuur. De spanning $U$ over en de stroom $I$ door het verwarmingselement worden opgemeten.
+
+    Welke grafiek geeft het verband tussen spanning en stroom correct weer?
+
+    \begin{center}
+            \includegraphics[width=11.4cm]{pic5/toelatingsexamen/te2024tand_05.png}
+        \end{center}
+
+    \begin{multipleChoice}
+        \choice[correct]{A.}
+        \choice{B.}
+        \choice{C.}
+        \choice{D.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Als de spanning stijgt, wordt het element warmer en neemt de weerstand $R = \frac{U}{I}$ toe. De stroom stijgt dan steeds minder sterk met de spanning. De $I(U)$-grafiek wordt dus steeds vlakker: grafiek A. Bij een constante weerstand zou je grafiek D krijgen.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2026 dierenarts, fysica vraag 4, officieel antwoord C
+\begin{exercise}
+    \toelatingsexamen{dierenarts 2026}{4}
+
+    Gegeven zijn vier schakelingen. Alle weerstanden zijn identiek. Alle ideale spanningsbronnen zijn identiek.
+
+    De schakeling waar de ideale ampèremeter de grootste stroomsterkte meet, is
+
+    \begin{center}
+            \includegraphics[width=12.3cm]{pic5/toelatingsexamen/te2026dier_04.png}
+        \end{center}
+
+    \begin{multipleChoice}
+        \choice{A.}
+        \choice{B.}
+        \choice[correct]{C.}
+        \choice{D.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De ampèremeter meet telkens de totale stroom. Die is het grootst bij de kleinste vervangingsweerstand.
+        \begin{itemize}
+            \item A: $R$
+            \item B: $R + R = 2R$ (serie)
+            \item C: $R/2$ (parallel)
+            \item D: $R/2 + R = 3R/2$ (gemengd)
+        \end{itemize}
+        De vervangingsweerstand is het kleinst in schakeling C.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2023 arts, fysica vraag 5, officieel antwoord B
+\begin{exercise}
+    \toelatingsexamen{arts 2023}{5}
+
+    Met een spanningsbron en vier identieke weerstanden worden achtereenvolgens vier verschillende schakelingen gebouwd zoals voorgesteld in onderstaande figuren.
+
+    \begin{center}
+            \includegraphics[width=6.6cm]{pic5/toelatingsexamen/te2023arts_05.png}
+        \end{center}
+
+    Het vermogen geleverd door deze spanningsbron is het grootst in schakeling
+
+    \begin{multipleChoice}
+        \choice{A.}
+        \choice[correct]{B.}
+        \choice{C.}
+        \choice{D.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Het vermogen is $P = \frac{U^2}{R_v}$. Dat is het grootst bij de kleinste vervangingsweerstand $R_v$.
+        \begin{itemize}
+            \item A: $R/3 + R = 4R/3$
+            \item B: $R/4$ (vier weerstanden parallel)
+            \item C: $R/2 + R + R = 5R/2$
+            \item D: $R/2 + R/2 = R$
+        \end{itemize}
+        De vervangingsweerstand is het kleinst in schakeling B.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2017 juli, fysica vraag 6, officieel antwoord C
+\begin{exercise}
+    \toelatingsexamen{arts en tandarts, juli 2017}{6}
+
+    Gegeven zijn drie elektrische schakelingen.
+
+    \begin{center}
+            \includegraphics[width=11.8cm]{pic5/toelatingsexamen/te2017jul_06.png}
+        \end{center}
+
+    Het vermogen geleverd door de bron in schakeling 1 wordt genoteerd als $P_1$, in schakeling 2 als $P_2$, en in schakeling 3 als $P_3$.
+
+    Voor het vermogen in deze schakelingen geldt:
+
+    \begin{multipleChoice}
+        \choice{$P_1<P_3<P_2$.}
+        \choice{$P_2<P_1<P_3$.}
+        \choice[correct]{$P_3<P_1<P_2$.}
+        \choice{$P_1<P_2<P_3$.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        We berekenen telkens de vervangingsweerstand.
+        \begin{itemize}
+            \item Schakeling 1: $R + R/2 = 1{,}5R$
+            \item Schakeling 2: $R + R/3 = 1{,}33R$
+            \item Schakeling 3: $R/2 + R + R = 2{,}5R$
+        \end{itemize}
+        De spanning is telkens dezelfde en $P = \frac{U^2}{R_v}$. Hoe groter de vervangingsweerstand, hoe kleiner het vermogen: $P_3 < P_1 < P_2$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2025 arts, fysica vraag 4, officieel antwoord B
+\begin{exercise}
+    \toelatingsexamen{arts 2025}{4}
+
+    Gegeven is een schakeling bestaande uit drie identieke weerstanden en een ideale spanningsbron. Over een van de weerstanden is een ideale voltmeter $V_1$ geschakeld, en over een tweede weerstand is een ideale voltmeter $V_2$ geschakeld, zoals aangegeven in de figuur.
+
+    \begin{center}
+            \includegraphics[width=8.5cm]{pic5/toelatingsexamen/te2025arts_04.png}
+        \end{center}
+
+    Welke voltmeter(s) zal (zullen) nul weergeven als de schakelaar $S$ open staat?
+
+    \begin{multipleChoice}
+        \choice{Alleen $V_1$ duidt nul aan.}
+        \choice[correct]{Alleen $V_2$ duidt nul aan.}
+        \choice{$V_1$ en $V_2$ duiden nul aan.}
+        \choice{Geen enkele voltmeter duidt nul aan.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Als de schakelaar open staat, loopt er geen stroom door de rechtse tak. De spanning over de weerstand bij $V_2$ is dan $U = R \cdot I = 0$, dus $V_2$ duidt nul aan. $V_1$ meet over de open schakelaar en de weerstand samen. De volledige bronspanning staat over de open schakelaar, dus $V_1$ duidt $U$ aan.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2020 tandarts, fysica vraag 5, officieel antwoord C
+\begin{exercise}
+    \toelatingsexamen{tandarts 2020}{5}
+
+    Vier identieke lampen L$_1$, L$_2$, L$_3$ en L$_4$ zijn geschakeld zoals weergegeven in onderstaande figuur. Alle lampen geven licht. Over de lampen zijn voltmeters V$_1$, V$_2$, V$_3$ en V$_4$ geschakeld.
+
+    \begin{center}
+            \includegraphics[width=10.0cm]{pic5/toelatingsexamen/te2020tand_05.png}
+        \end{center}
+
+    Op een bepaald ogenblik gaat lamp L$_3$ stuk zodat er geen stroom meer door loopt. Welke voltmeter/voltmeters geeft/geven dan als aanduiding nul aan?
+
+    \begin{multipleChoice}
+        \choice{Geen enkele voltmeter.}
+        \choice{Alleen voltmeter V$_3$.}
+        \choice[correct]{Alleen voltmeter V$_4$.}
+        \choice{Voltmeters V$_3$ en V$_4$.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        L$_3$ en L$_4$ staan in serie. Als L$_3$ stuk is, loopt er ook geen stroom door L$_4$. De spanning over L$_4$ is dan nul, dus V$_4$ duidt nul aan. De volledige spanning over die tak staat over de onderbroken lamp L$_3$, dus V$_3$ duidt niet nul aan. L$_1$ en L$_2$ blijven branden.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2015 juli, fysica vraag 11, officieel antwoord C
+\begin{exercise}
+    \toelatingsexamen{arts en tandarts, juli 2015}{11}
+
+    Drie identieke weerstanden en een spanningsbron $U$ zijn geschakeld zoals in de figuur.
+
+    \begin{center}
+            \includegraphics[width=9.3cm]{pic5/toelatingsexamen/te2015jul_11.png}
+        \end{center}
+
+    De grootte van de spanning $U_{\mathrm{AB}}$ tussen de punten A en B is dan gelijk aan:
+
+    \begin{multipleChoice}
+        \choice{$U_{\mathrm{AB}}=\frac{U}{3}$}
+        \choice{$U_{\mathrm{AB}}=\frac{2U}{3}$}
+        \choice[correct]{$U_{\mathrm{AB}}=\frac{U}{2}$}
+        \choice{$U_{\mathrm{AB}}=U$}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Tussen A en B is de kring open. Er loopt dus geen stroom door de rechtse weerstand bovenaan en over die weerstand staat geen spanning. $U_{\mathrm{AB}}$ is daarom gelijk aan de spanning over de verticale weerstand. Die staat in serie met een identieke weerstand, dus de bronspanning wordt in twee gelijke delen verdeeld: $\boxed{U_{\mathrm{AB}} = \frac{U}{2}}$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2026 arts, fysica vraag 4, officieel antwoord A
+\begin{exercise}
+    \toelatingsexamen{arts 2026}{4}
+
+    Gegeven is een schakeling van drie weerstanden $R_1$, $R_2$ en $R_3$ en een ideale spanningsbron.
+
+    \begin{center}
+            \includegraphics[width=5.5cm]{pic5/toelatingsexamen/te2026arts_04.png}
+        \end{center}
+
+    De spanning over de weerstand $R_3$ bedraagt
+
+    \begin{multipleChoice}
+        \choice[correct]{2 V.}
+        \choice{4 V.}
+        \choice{6 V.}
+        \choice{0,6 V.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        $R_1$ en $R_2$ staan parallel en $R_3$ staat daarmee in serie.
+        \[ R_{12} = \frac{6\,\Omega \cdot 3\,\Omega}{6\,\Omega + 3\,\Omega} = 2\,\Omega \qquad R_v = 2\,\Omega + 1\,\Omega = 3\,\Omega \qquad I = \frac{6\,\mathrm{V}}{3\,\Omega} = 2\,\mathrm{A} \]
+        De volledige stroom loopt door $R_3$.
+        \[ U_3 = R_3 \cdot I = 1\,\Omega \cdot 2\,\mathrm{A} = \boxed{2\,\mathrm{V}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2023 dierenarts, fysica vraag 4, officieel antwoord C
+\begin{exercise}
+    \toelatingsexamen{dierenarts 2023}{4}
+
+    Gegeven is een schakeling van vijf identieke weerstanden en een spanningsbron. Elke weerstand heeft een waarde van 200 $\Omega$ en de spanningsbron levert een spanning van 20 V.
+
+    \begin{center}
+            \includegraphics[width=8.9cm]{pic5/toelatingsexamen/te2023dier_04.png}
+        \end{center}
+
+    De stroomsterkte in punt P is gelijk aan
+
+    \begin{multipleChoice}
+        \choice{0,025 A.}
+        \choice{0,10 A.}
+        \choice[correct]{0,080 A.}
+        \choice{13 A.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De vier rechtse weerstanden zijn allemaal verbonden tussen de bovenste en de onderste draad: ze staan parallel. Hun vervangingsweerstand is $\frac{200\,\Omega}{4} = 50\,\Omega$. De eerste weerstand staat daarmee in serie, dus $R_v = 200\,\Omega + 50\,\Omega = 250\,\Omega$. In P loopt de totale stroom.
+        \[ I = \frac{U}{R_v} = \frac{20\,\mathrm{V}}{250\,\Omega} = \boxed{0{,}080\,\mathrm{A}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2026 tandarts, fysica vraag 4, officieel antwoord B
+\begin{exercise}
+    \toelatingsexamen{tandarts 2026}{4}
+
+    Gegeven is een schakeling bestaande uit drie weerstanden en een ideale spanningsbron.
+
+    \begin{center}
+            \includegraphics[width=7.7cm]{pic5/toelatingsexamen/te2026tand_04.png}
+        \end{center}
+
+    De waarde van de weerstand $R$ is gelijk aan
+
+    \begin{multipleChoice}
+        \choice{2,0 $\Omega$.}
+        \choice[correct]{8,0 $\Omega$.}
+        \choice{6,0 $\Omega$.}
+        \choice{12 $\Omega$.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De totale stroom is 2,0 A, dus de vervangingsweerstand is $R_v = \frac{20\,\mathrm{V}}{2{,}0\,\mathrm{A}} = 10\,\Omega$. De twee weerstanden van $4{,}0\,\Omega$ staan parallel: samen $2{,}0\,\Omega$. $R$ staat daarmee in serie.
+        \[ R = 10\,\Omega - 2{,}0\,\Omega = \boxed{8{,}0\,\Omega} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2025 dierenarts, fysica vraag 4, officieel antwoord A
+\begin{exercise}
+    \toelatingsexamen{dierenarts 2025}{4}
+
+    Drie weerstanden en een ideale ampèremeter zijn aangesloten aan een ideale spanningsbron van 2,0 V zoals aangegeven in de figuur. De ampèremeter geeft 500 mA aan.
+
+    \begin{center}
+            \includegraphics[width=8.2cm]{pic5/toelatingsexamen/te2025dier_04.png}
+        \end{center}
+
+    De weerstandswaarde $R$ bedraagt
+
+    \begin{multipleChoice}
+        \choice[correct]{20 $\Omega$.}
+        \choice{5,0 $\Omega$.}
+        \choice{2,8 $\Omega$.}
+        \choice{4,0 $\Omega$.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Er zijn twee parallelle takken, elk met een spanning van 2,0 V. In de tak met $2{,}0\,\Omega$ en $3{,}0\,\Omega$ in serie loopt $\frac{2{,}0\,\mathrm{V}}{5{,}0\,\Omega} = 0{,}40\,\mathrm{A}$. Door $R$ loopt de rest: $0{,}500\,\mathrm{A} - 0{,}40\,\mathrm{A} = 0{,}10\,\mathrm{A}$.
+        \[ R = \frac{2{,}0\,\mathrm{V}}{0{,}10\,\mathrm{A}} = \boxed{20\,\Omega} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2020 arts, fysica vraag 4, officieel antwoord A
+\begin{exercise}
+    \toelatingsexamen{arts 2020}{4}
+
+    Gegeven is onderstaande elektrische schakeling. De bronspanning $U$ is niet gekend. De stroom door de weerstand $R_1$ heeft een stroomsterkte $I$. De stroom door de weerstand $R_3$ heeft een stroomsterkte $3I$.
+
+    \begin{center}
+            \includegraphics[width=9.1cm]{pic5/toelatingsexamen/te2020arts_04.png}
+        \end{center}
+
+    De weerstandswaarde van weerstand $R_2$ is
+
+    \begin{multipleChoice}
+        \choice[correct]{1,0 $\Omega$.}
+        \choice{2,0 $\Omega$.}
+        \choice{3,0 $\Omega$.}
+        \choice{4,0 $\Omega$.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        In het knooppunt splitst de stroom $3I$ in $I$ door $R_1$ en $2I$ door $R_2$. $R_1$ en $R_2$ staan parallel, dus over beide staat dezelfde spanning: $R_1 \cdot I = R_2 \cdot 2I$.
+        \[ R_2 = \frac{R_1}{2} = \frac{2{,}0\,\Omega}{2} = \boxed{1{,}0\,\Omega} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2015 augustus, fysica vraag 11, officieel antwoord A
+\begin{exercise}
+    \toelatingsexamen{arts en tandarts, augustus 2015}{11}
+
+    In een schakeling wordt een stroomsterkte $I$ gemeten met de ampèremeter A als de schakelaar S open staat. We verwaarlozen de inwendige weerstand van de bron en de ampèremeter.
+
+    \begin{center}
+            \includegraphics[width=9.2cm]{pic5/toelatingsexamen/te2015aug_11.png}
+        \end{center}
+
+    Bij het sluiten van de schakelaar zal de stroomsterkte $I$:
+
+    \begin{multipleChoice}
+        \choice[correct]{verhogen met 1,0 A}
+        \choice{verhogen met 0,080 A}
+        \choice{verminderen met 1,0 A}
+        \choice{verminderen met 0,080 A}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Open schakelaar: twee weerstanden in serie, $I = \frac{60\,\mathrm{V}}{10\,\Omega + 10\,\Omega} = 3{,}0\,\mathrm{A}$.
+
+        Gesloten schakelaar: de verticale en de rechtse weerstand staan parallel, samen $5{,}0\,\Omega$. De stroom is $I = \frac{60\,\mathrm{V}}{10\,\Omega + 5{,}0\,\Omega} = 4{,}0\,\mathrm{A}$.
+
+        De stroomsterkte verhoogt met $4{,}0\,\mathrm{A} - 3{,}0\,\mathrm{A} = \boxed{1{,}0\,\mathrm{A}}$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2016 augustus, fysica vraag 7, officieel antwoord D
+\begin{exercise}
+    \toelatingsexamen{arts en tandarts, augustus 2016}{7}
+
+    Gegeven is onderstaande elektrische kring met weerstanden $R_1$ en $R_2$=2$R_1$ waarbij initieel de schakelaar $S$ open is.
+
+    \begin{center}
+            \includegraphics[width=3.0cm]{pic5/toelatingsexamen/te2016aug_07.png}
+        \end{center}
+
+    De schakelaar $S$ wordt dan gesloten.
+
+    Welke van de onderstaande beweringen betreffende het vermogen geleverd door de bron is correct?
+
+    Na het sluiten van schakelaar $S$ is het vermogen dat de bron levert
+
+    \begin{multipleChoice}
+        \choice{1,5 maal kleiner geworden.}
+        \choice{1,5 maal groter geworden.}
+        \choice{2 maal groter geworden.}
+        \choice[correct]{3 maal groter geworden.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Open schakelaar: enkel $R_2$ is aangesloten, dus $P = \frac{U^2}{R_2} = \frac{U^2}{2R_1}$.
+
+        Gesloten schakelaar: $R_1$ staat parallel met $R_2$, dus het vermogen in $R_1$ komt erbij.
+        \[ P' = \frac{U^2}{2R_1} + \frac{U^2}{R_1} = 3 \cdot \frac{U^2}{2R_1} = 3 \cdot P \]
+        Het vermogen is 3 maal groter geworden.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2018 tandarts, fysica vraag 4, officieel antwoord A
+\begin{exercise}
+    \toelatingsexamen{tandarts 2018}{4}
+
+    Gegeven is een elektrische schakeling met vijf identieke weerstanden. De spanning $U$ van de bron is constant.
+
+    \begin{center}
+            \includegraphics[width=8.9cm]{pic5/toelatingsexamen/te2018tand_04.png}
+        \end{center}
+
+    De spanning is het grootst over de weerstand:
+
+    \begin{multipleChoice}
+        \choice[correct]{$R_1$.}
+        \choice{$R_2$.}
+        \choice{$R_3$.}
+        \choice{$R_4$.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De weerstanden zijn identiek, dus de spanning is het grootst waar de stroom het grootst is ($U = R \cdot I$). $R_1$ staat in serie met de bron, dus door $R_1$ loopt de totale stroom. Die stroom splitst daarna over $R_2$ en over de tak met $R_3$. Door elke andere weerstand loopt dus een kleinere stroom.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2018 arts, fysica vraag 3, officieel antwoord D
+\begin{exercise}
+    \toelatingsexamen{arts 2018}{3}
+
+    Gegeven is een elektrische schakeling waarin een spanningsbron met $U=10$ V, zes identieke weerstanden met waarde $R=10\ \Omega$ en vier ideale ampèremeters A$_1$, A$_2$, A$_3$ en A$_4$ zijn opgenomen.
+
+    \begin{center}
+            \includegraphics[width=11.1cm]{pic5/toelatingsexamen/te2018arts_03.png}
+        \end{center}
+
+    De grootste stroomsterkte wordt gemeten in ampèremeter:
+
+    \begin{multipleChoice}
+        \choice{A$_1$.}
+        \choice{A$_2$.}
+        \choice{A$_3$.}
+        \choice[correct]{A$_4$.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De drie takken staan parallel, elk op 10 V. De tak met de kleinste weerstand heeft de grootste stroom.
+        \begin{itemize}
+            \item A$_4$: $\frac{10\,\mathrm{V}}{10\,\Omega} = 1{,}0\,\mathrm{A}$
+            \item A$_3$: $\frac{10\,\mathrm{V}}{20\,\Omega} = 0{,}50\,\mathrm{A}$
+            \item A$_2$: $\frac{10\,\mathrm{V}}{10\,\Omega + 5{,}0\,\Omega} = 0{,}67\,\mathrm{A}$
+            \item A$_1$: de helft van de stroom door A$_2$, dus $0{,}33\,\mathrm{A}$
+        \end{itemize}
+        Ampèremeter A$_4$ meet de grootste stroomsterkte.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2019 arts, fysica vraag 6, officieel antwoord D
+\begin{exercise}
+    \toelatingsexamen{arts 2019}{6}
+
+    Gegeven is een elektrische schakeling met vier identieke weerstanden. De waarde van elke weerstand bedraagt 200 $\Omega$. De spanning $U=24$ V van de bron is constant.
+
+    \begin{center}
+            \includegraphics[width=8.9cm]{pic5/toelatingsexamen/te2019arts_06.png}
+        \end{center}
+
+    $P_1$ is het vermogen ontwikkeld in de weerstand $R_1$. $P_4$ is het vermogen ontwikkeld in de weerstand $R_4$.
+
+    De verhouding $\dfrac{P_1}{P_4}$ is:
+
+    \begin{multipleChoice}
+        \choice{$\dfrac{1}{9}$.}
+        \choice{$\dfrac{1}{3}$.}
+        \choice{3.}
+        \choice[correct]{9.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        $R_2$, $R_3$ en $R_4$ zijn alle drie verbonden tussen dezelfde twee punten: ze staan parallel. De totale stroom $I$ loopt door $R_1$ en splitst dan in drie gelijke delen. Door $R_4$ loopt dus $I/3$. Met $P = R \cdot I^2$ volgt
+        \[ \frac{P_1}{P_4} = \frac{R \cdot I^2}{R \cdot (I/3)^2} = \boxed{9} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2016 juli, fysica vraag 9, officieel antwoord D
+\begin{exercise}
+    \toelatingsexamen{arts en tandarts, juli 2016}{9}
+
+    Beschouw het onderstaande elektrisch circuit.
+
+    \begin{center}
+            \includegraphics[width=5.8cm]{pic5/toelatingsexamen/te2016jul_09.png}
+        \end{center}
+
+    Wat is de waarde van de vervangingsweerstand van dit circuit tussen de punten A en B?
+
+    \begin{multipleChoice}
+        \choice{46 $\Omega$.}
+        \choice{32 $\Omega$.}
+        \choice{14 $\Omega$.}
+        \choice[correct]{7 $\Omega$.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De twee weerstanden van $12\,\Omega$ staan parallel: samen $6\,\Omega$. Ze staan in serie met $8\,\Omega$: samen $14\,\Omega$. Die tak staat parallel met de weerstand van $14\,\Omega$ tussen A en B.
+        \[ R_v = \frac{14\,\Omega}{2} = \boxed{7\,\Omega} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2021 tandarts, fysica vraag 5, officieel antwoord D
+\begin{exercise}
+    \toelatingsexamen{tandarts 2021}{5}
+
+    Gegeven is een elektrische schakeling bestaande uit drie weerstanden met weerstandswaarden $R_1$, $R_2$ en $R_3$ en een spanningsbron $U$ (zie figuur). De spanning van de spanningsbron is niet gekend. De stroomsterkte $I$ door de weerstand met weerstandswaarde $R_3$ is gelijk aan 0,40 A.
+
+    \begin{center}
+            \includegraphics[width=9.6cm]{pic5/toelatingsexamen/te2021tand_05.png}
+        \end{center}
+
+    Het vermogen dat ontwikkeld wordt in de weerstand met weerstandswaarde $R_1$ is gelijk aan:
+
+    \begin{multipleChoice}
+        \choice{0,64 W.}
+        \choice{1,6 W.}
+        \choice{1,2 W.}
+        \choice[correct]{0,36 W.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De stroom van 0,40 A splitst over $R_1$ en $R_2$, die parallel staan. Hun vervangingsweerstand is $R_{12} = \frac{4{,}0\,\Omega \cdot 12{,}0\,\Omega}{16{,}0\,\Omega} = 3{,}0\,\Omega$. Over beide staat dus de spanning $3{,}0\,\Omega \cdot 0{,}40\,\mathrm{A} = 1{,}2\,\mathrm{V}$.
+        \[ P_1 = \frac{U_1^2}{R_1} = \frac{(1{,}2\,\mathrm{V})^2}{4{,}0\,\Omega} = \boxed{0{,}36\,\mathrm{W}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2017 augustus, fysica vraag 6, officieel antwoord D
+\begin{exercise}
+    \toelatingsexamen{arts en tandarts, augustus 2017}{6}
+
+    Gegeven is een schakeling met een spanningsbron en vier weerstanden zoals aangegeven in de figuur. Een ampèremeter A staat in serie met de weerstand van 10,0 $\Omega$. In de schakeling is een schakelaar S opgenomen. Aanvankelijk is deze schakelaar open.
+
+    \begin{center}
+            \includegraphics[width=8.7cm]{pic5/toelatingsexamen/te2017aug_06.png}
+        \end{center}
+
+    Als de schakelaar gesloten wordt, neemt de stroomsterkte gemeten met de ampèremeter:
+
+    \begin{multipleChoice}
+        \choice{toe met 0,500 A.}
+        \choice{toe met 0,750 A.}
+        \choice{af met 0,500 A.}
+        \choice[correct]{af met 0,750 A.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Open schakelaar: enkel $15{,}0\,\Omega$ en $10{,}0\,\Omega$ in serie, dus $I = \frac{50{,}0\,\mathrm{V}}{25{,}0\,\Omega} = 2{,}00\,\mathrm{A}$.
+
+        Gesloten schakelaar: $10{,}0\,\Omega$, $20{,}0\,\Omega$ en $20{,}0\,\Omega$ staan parallel, samen $5{,}00\,\Omega$. De totale stroom is $\frac{50{,}0\,\mathrm{V}}{15{,}0\,\Omega + 5{,}00\,\Omega} = 2{,}50\,\mathrm{A}$. Over de parallelle weerstanden staat $5{,}00\,\Omega \cdot 2{,}50\,\mathrm{A} = 12{,}5\,\mathrm{V}$, dus de ampèremeter meet $\frac{12{,}5\,\mathrm{V}}{10{,}0\,\Omega} = 1{,}25\,\mathrm{A}$.
+
+        De stroomsterkte neemt af met $2{,}00\,\mathrm{A} - 1{,}25\,\mathrm{A} = \boxed{0{,}750\,\mathrm{A}}$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2019 tandarts, fysica vraag 6, officieel antwoord C
+\begin{exercise}
+    \toelatingsexamen{tandarts 2019}{6}
+
+    Gegeven is een elektrische schakeling met vier weerstanden. De spanning van de bron is constant.
+
+    \begin{center}
+            \includegraphics[width=7.6cm]{pic5/toelatingsexamen/te2019tand_06.png}
+        \end{center}
+
+    De grootte van de stroom $I$ (zie figuur) bedraagt:
+
+    \begin{multipleChoice}
+        \choice{6 A.}
+        \choice{3 A.}
+        \choice[correct]{2 A.}
+        \choice{1 A.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Bovenaan staan $10\,\Omega$ en $20\,\Omega$ parallel: $\frac{10 \cdot 20}{30}\,\Omega = 6{,}67\,\Omega$. Onderaan staan $40\,\Omega$ en $20\,\Omega$ parallel: $\frac{40 \cdot 20}{60}\,\Omega = 13{,}3\,\Omega$. Beide delen staan in serie, dus $R_v = 20\,\Omega$ en de totale stroom is $\frac{60\,\mathrm{V}}{20\,\Omega} = 3{,}0\,\mathrm{A}$.
+
+        De stroom $I$ is de stroom door de weerstand van $20\,\Omega$ onderaan. Daarover staat $13{,}3\,\Omega \cdot 3{,}0\,\mathrm{A} = 40\,\mathrm{V}$.
+        \[ I = \frac{40\,\mathrm{V}}{20\,\Omega} = \boxed{2\,\mathrm{A}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2024 arts, fysica vraag 5, officieel antwoord C
+\begin{exercise}
+    \toelatingsexamen{arts 2024}{5}
+
+    Een schakeling met een ideale spanningsbron en vijf identieke weerstanden $R_1$, $R_2$, $R_3$, $R_4$ en $R_5$, elk met waarde 4 $\Omega$, is voorgesteld in de figuur. De stroomsterkte door de weerstand $R_5$ is gelijk aan 1 A.
+
+    \begin{center}
+            \includegraphics[width=10.3cm]{pic5/toelatingsexamen/te2024arts_05.png}
+        \end{center}
+
+    De stroomsterkte die door de ampèremeter wordt gemeten, is
+
+    \begin{multipleChoice}
+        \choice{3,0 A.}
+        \choice{5,0 A.}
+        \choice[correct]{8,0 A.}
+        \choice{1,0 A.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        We werken van rechts naar links.
+        \begin{itemize}
+            \item Over $R_4$ en $R_5$ samen staat $(4\,\Omega + 4\,\Omega) \cdot 1\,\mathrm{A} = 8\,\mathrm{V}$. Dat is ook de spanning over $R_3$, dus $I_3 = \frac{8\,\mathrm{V}}{4\,\Omega} = 2\,\mathrm{A}$.
+            \item Door $R_2$ loopt $1\,\mathrm{A} + 2\,\mathrm{A} = 3\,\mathrm{A}$. Over $R_2$ staat dus $4\,\Omega \cdot 3\,\mathrm{A} = 12\,\mathrm{V}$.
+            \item De bronspanning is $12\,\mathrm{V} + 8\,\mathrm{V} = 20\,\mathrm{V}$. Die staat ook over $R_1$, dus $I_1 = \frac{20\,\mathrm{V}}{4\,\Omega} = 5\,\mathrm{A}$.
+        \end{itemize}
+        De ampèremeter meet de totale stroom: $3\,\mathrm{A} + 5\,\mathrm{A} = \boxed{8{,}0\,\mathrm{A}}$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2023 tandarts, fysica vraag 5, officieel antwoord B
+\begin{exercise}
+    \toelatingsexamen{tandarts 2023}{5}
+
+    Vijf weerstanden $R_1$, $R_2$, $R_3$, $R_4$ en $R_5$ zijn aangesloten op een constante spanningsbron van 6,0 V zoals aangegeven in de figuur. De waarde van weerstand $R_4$ is 5,0 $\Omega$.
+
+    De stroomsterkte $I_1$ van de stroom door de weerstand $R_1$ is 0,40 A.
+
+    De stroomsterkte $I_2$ van de stroom door de weerstand $R_2$ is 0,80 A.
+
+    De stroomsterkte $I_3$ van de stroom door de weerstand $R_3$ is 0,40 A.
+
+    De stroomsterkte $I_4$ van de stroom door de weerstand $R_4$ is 0,60 A.
+
+    \begin{center}
+            \includegraphics[width=10.7cm]{pic5/toelatingsexamen/te2023tand_05.png}
+        \end{center}
+
+    De waarde van de weerstand $R_5$ is
+
+    \begin{multipleChoice}
+        \choice{5,0 $\Omega$.}
+        \choice[correct]{3,0 $\Omega$.}
+        \choice{1,6 $\Omega$.}
+        \choice{1,0 $\Omega$.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De totale stroom is $0{,}40\,\mathrm{A} + 0{,}80\,\mathrm{A} + 0{,}40\,\mathrm{A} = 1{,}60\,\mathrm{A}$. Die splitst over $R_4$ en $R_5$, dus $I_5 = 1{,}60\,\mathrm{A} - 0{,}60\,\mathrm{A} = 1{,}00\,\mathrm{A}$. $R_4$ en $R_5$ staan parallel, dus over beide staat $5{,}0\,\Omega \cdot 0{,}60\,\mathrm{A} = 3{,}0\,\mathrm{V}$.
+        \[ R_5 = \frac{3{,}0\,\mathrm{V}}{1{,}00\,\mathrm{A}} = \boxed{3{,}0\,\Omega} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2021 arts, fysica vraag 5, officieel antwoord A
+\begin{exercise}
+    \toelatingsexamen{arts 2021}{5}
+
+    Een elektrische schakeling bestaat uit drie weerstanden, een spanningsbron $U$ en een ampèremeter $A$. De stroomsterkte gemeten door de ampèremeter is gelijk aan $I$.
+
+    \begin{center}
+            \includegraphics[width=7.7cm]{pic5/toelatingsexamen/te2021arts_05.png}
+        \end{center}
+
+    Het vermogen ontwikkeld in de weerstand met waarde $\dfrac{R}{2}$ is gelijk aan:
+
+    \begin{multipleChoice}
+        \choice[correct]{$\dfrac{8\,I^2\cdot R}{25}$.}
+        \choice{$I^2\cdot R$.}
+        \choice{$\dfrac{16\,I^2\cdot R}{5}$.}
+        \choice{$\dfrac{25\,I^2\cdot R}{32}$.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De weerstand $R/2$ staat parallel met een tak met weerstand $R + R = 2R$. Dat is vier keer zo veel, dus door de tak met $R/2$ loopt vier keer zo veel stroom. De totale stroom $I$ verdeelt zich dus als $\frac{4}{5}I$ door $R/2$ en $\frac{1}{5}I$ door de andere tak.
+        \[ P = \frac{R}{2} \cdot \left(\frac{4}{5}I\right)^2 = \frac{R}{2} \cdot \frac{16}{25}I^2 = \boxed{\frac{8\,I^2 \cdot R}{25}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2017 juli, fysica vraag 15, officieel antwoord C
+\begin{exercise}
+    \toelatingsexamen{arts en tandarts, juli 2017}{15}
+
+    De achterruitverwarming in een auto bestaat uit 10 parallel geschakelde draden, elk met een weerstand van 10,0 $\Omega$ (zie figuur). De draden zijn verbonden met een spanningsbron van 12,0 V.
+
+    \begin{center}
+            \includegraphics[width=10.5cm]{pic5/toelatingsexamen/te2017jul_15.png}
+        \end{center}
+
+    Op de achterruit heeft zich een laagje ijs gevormd met massa 200 g en temperatuur 0 $^\circ$C. We veronderstellen dat de hoeveelheid ontwikkelde warmte in de draden volledig wordt afgestaan aan het ijs. Om 1,00 kg ijs bij 0 $^\circ$C te smelten tot water van 0 $^\circ$C is $334\times 10^{3}$ J warmte nodig.
+
+    Hoe lang duurt het om het ijs op de achterruit te smelten?
+
+    \begin{multipleChoice}
+        \choice{116 s.}
+        \choice{232 s.}
+        \choice[correct]{464 s.}
+        \choice{696 s.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Tien draden van $10{,}0\,\Omega$ parallel hebben een vervangingsweerstand van $1{,}00\,\Omega$. Het vermogen is
+        \[ P = \frac{U^2}{R_v} = \frac{(12{,}0\,\mathrm{V})^2}{1{,}00\,\Omega} = 144\,\mathrm{W} \]
+        Om 0,200 kg ijs te smelten, is $0{,}200\,\mathrm{kg} \cdot 334\cdot 10^{3}\,\mathrm{J/kg} = 6{,}68\cdot 10^{4}\,\mathrm{J}$ nodig.
+        \[ \Delta t = \frac{E}{P} = \frac{6{,}68\cdot 10^{4}\,\mathrm{J}}{144\,\mathrm{W}} = \boxed{464\,\mathrm{s}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% 2022 tandarts, fysica vraag 5, officieel antwoord D
+\begin{exercise}
+    \toelatingsexamen{tandarts 2022}{5}
+
+    Gegeven is een schakeling met vier weerstanden met weerstandswaarden $R$, $R_1$, $R_2$, $R_3$, een ideale spanningsbron met spanning $U$ en een ideale ampèremeter A. De stroomsterkte $I$ gemeten door de ampèremeter is gelijk aan 0 A.
+
+    \begin{center}
+            \includegraphics[width=10.7cm]{pic5/toelatingsexamen/te2022tand_05.png}
+        \end{center}
+
+    De uitdrukking voor $R$ wordt gegeven door
+
+    \begin{multipleChoice}
+        \choice{$R_2$.}
+        \choice{$\dfrac{R_1\cdot R_2}{R_3}$.}
+        \choice{$\dfrac{R_1\cdot R_3}{R_2}$.}
+        \choice[correct]{$\dfrac{R_2\cdot R_3}{R_1}$.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Er loopt geen stroom door de ampèremeter. Door $R_3$ en $R$ loopt dus dezelfde stroom $I_a$ en door $R_1$ en $R_2$ dezelfde stroom $I_b$. Een ideale ampèremeter heeft geen weerstand, dus er staat geen spanning over. Daarom is de spanning over $R_3$ gelijk aan die over $R_1$ en de spanning over $R$ gelijk aan die over $R_2$.
+        \[ R_3 \cdot I_a = R_1 \cdot I_b \qquad\text{en}\qquad R \cdot I_a = R_2 \cdot I_b \]
+        Uit de eerste vergelijking volgt $I_b = \frac{R_3}{R_1} \cdot I_a$. Substitutie in de tweede geeft
+        \[ R \cdot I_a = R_2 \cdot \frac{R_3}{R_1} \cdot I_a \quad\Rightarrow\quad \boxed{R = \frac{R_2 \cdot R_3}{R_1}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+\end{document}

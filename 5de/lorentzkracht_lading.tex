@@ -1,0 +1,238 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{De lorentzkracht op een bewegende lading}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    De lorentzkracht op een geladen deeltje dat door een magnetisch veld beweegt: richting, zin en grootte. De lorentzkracht verricht geen arbeid. Het magnetisch veld van de aarde als schild en het noorderlicht.
+\end{abstract}
+\maketitle
+\label{ond:lorentzkracht_lading}
+
+\section{Van stroom naar bewegende ladingen}\label{sec:kracht-op-lading}
+Een elektrische stroom in een draad is niets anders dan een stroom van bewegende ladingen. De lorentzkracht op de draad, zie~\verwijs[De lorentzkracht op een stroomvoerende geleider]{ond:lorentzkracht_geleider}{lorentzkracht_geleider}, is dus de som van de krachten op al die kleine bewegende ladingen. De ladingen kunnen de draad niet uit en duwen de draad mee.
+
+Daaruit volgt dat ook een \textbf{vrij bewegende lading} een kracht ondervindt in een magnetisch veld: een elektron in een elektronenbundel, een proton uit de ruimte, een ion in een deeltjesversneller. Een lading in rust ondervindt geen magnetische kracht. Magnetische velden werken enkel op \textbf{bewegende} ladingen, net zoals ze enkel door bewegende ladingen gemaakt worden.
+
+\begin{remark}[expandable=true,title={Extra: van de kracht op een draad naar de kracht op een lading}]\nl
+    Neem een stuk draad met lengte $\ell$ loodrecht op een homogeen veld $B$. De ladingen in dat stuk hebben samen een lading $Q$ en bewegen met een snelheid $v$. Ze hebben een tijd $\Delta t = \dfrac{\ell}{v}$ nodig om het stuk draad te doorlopen. In die tijd passeert dus een lading $Q$ door een doorsnede van de draad: de stroom is $I = \dfrac{Q}{\Delta t} = \dfrac{Q \cdot v}{\ell}$. De kracht op het stuk draad wordt
+    \[ F_L = B \cdot I \cdot \ell = B \cdot \frac{Q \cdot v}{\ell} \cdot \ell = Q \cdot v \cdot B \]
+    Dat is precies de formule voor één lading $Q$ die met snelheid $v$ loodrecht op het veld beweegt.
+\end{remark}
+
+\section{Richting, zin en grootte}\label{sec:grootte-lorentzkracht-lading}
+Voor een bewegende lading gelden dezelfde regels als voor een stroom. Een positieve lading die beweegt, is een stroom in de zin van haar snelheid. Een negatieve lading die beweegt, is een stroom in de \textbf{tegengestelde} zin van haar snelheid (net zoals elektronen in een draad tegen de conventionele stroomzin in bewegen).
+
+\begin{proposition}[foldable=true,title={Lorentzkracht op een bewegende lading}]\nl
+    Een lading $q$ die met snelheid $v$ door een magnetisch veld $B$ beweegt, ondervindt een lorentzkracht met grootte
+    \begin{equation}\label{eq:F_L_lading}
+        F_L = |q| \cdot v \cdot B \cdot \sin\alpha
+    \end{equation}
+    met $\alpha$ de hoek tussen de snelheid $\vec{v}$ en het magnetisch veld $\vec{B}$.
+    \begin{itemize}
+        \item De kracht staat \textbf{loodrecht op $\vec{v}$} en \textbf{loodrecht op $\vec{B}$}.
+        \item \textbf{Positieve lading}: pistoolregel met de wijsvinger in de zin van $\vec{v}$.
+        \item \textbf{Negatieve lading}: de kracht wijst in de \textbf{tegengestelde} zin.
+        \item Beweegt de lading evenwijdig met het veld, of is ze in rust, dan is $F_L = 0$.
+    \end{itemize}
+\end{proposition}
+
+Figuur~\ref{fig:lorentzkracht_ladingen} toont een proton en een elektron die met dezelfde snelheid door hetzelfde veld bewegen.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \veldraster{in}{0}{0}{6}{2.4}
+            \poslading{p}{1.5,0.9}
+            \draw[snelheid] (p.east) -- ++(1.1,0) node[below=1pt, fill=white, inner sep=1pt]{$\vec{v}$};
+            \draw[kracht] (p.north) -- ++(0,1.0) node[above=1pt, fill=white, inner sep=1pt]{$\vec{F}_L$};
+            \neglading{e}{4.5,1.5}
+            \draw[snelheid] (e.east) -- ++(1.1,0) node[above=1pt, fill=white, inner sep=1pt]{$\vec{v}$};
+            \draw[kracht] (e.south) -- ++(0,-1.0) node[below=1pt, fill=white, inner sep=1pt]{$\vec{F}_L$};
+        \end{tikzpicture}
+    \end{center}
+    \caption{Een proton (links) en een elektron (rechts) bewegen naar rechts in een magnetisch veld dat in het blad wijst. Op het proton wijst de lorentzkracht naar boven, op het elektron naar onder.}
+    \label{fig:lorentzkracht_ladingen}
+\end{figure}
+%---------------------------
+
+%---------------------------
+\begin{example}[foldable=true,title={Proton in een deeltjesversneller}]\nl
+    Een proton beweegt met een snelheid van $2{,}0 \cdot 10^{6}\,\mathrm{m/s}$ loodrecht op een magnetisch veld van $0{,}50\,\mathrm{T}$. Bereken de lorentzkracht op het proton en vergelijk ze met de zwaartekracht op het proton ($m_p = 1{,}673 \cdot 10^{-27}\,\mathrm{kg}$).
+
+    \begin{remark}[title={Denkstap}]\nl
+        Het proton beweegt loodrecht op het veld, dus $\sin\alpha = 1$. De lading van een proton is de elementaire lading $e$. Een proton is heel licht: verwacht je dat de zwaartekracht een rol speelt?
+    \end{remark}
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & q = e = 1{,}602 \cdot 10^{-19}\,\mathrm{C} & & v = 2{,}0 \cdot 10^{6}\,\mathrm{m/s} & & B = 0{,}50\,\mathrm{T} & & \alpha = 90^\circ
+        \end{align*}
+
+        \underline{Gevraagd:} $F_L$ en de verhouding $F_L/F_z$
+
+        \underline{Oplossing:} We gebruiken de lorentzkracht op een bewegende lading, vergelijking~\eqref{eq:F_L_lading}.
+        \begin{align*}
+            F_L &= |q| \cdot v \cdot B \cdot \sin\alpha = 1{,}602 \cdot 10^{-19}\,\mathrm{C} \cdot 2{,}0 \cdot 10^{6}\,\mathrm{m/s} \cdot 0{,}50\,\mathrm{T} \cdot \sin 90^\circ = \boxed{1{,}6 \cdot 10^{-13}\,\mathrm{N}}
+        \end{align*}
+        De zwaartekracht op het proton is
+        \begin{align*}
+            F_z &= m_p \cdot g = 1{,}673 \cdot 10^{-27}\,\mathrm{kg} \cdot 9{,}81\,\mathrm{m/s^2} = 1{,}64 \cdot 10^{-26}\,\mathrm{N}
+        \end{align*}
+        De lorentzkracht is ongeveer $10^{13}$ keer groter. Bij geladen deeltjes in een magnetisch veld mag je de zwaartekracht dus verwaarlozen.
+    \end{solution}
+\end{example}
+%---------------------------
+
+\begin{question}
+    Welke deeltjes ondervinden \textbf{geen} lorentzkracht? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{een neutron dat loodrecht op het veld beweegt}
+        \choice[correct]{een proton dat in rust is in het veld}
+        \choice[correct]{een elektron dat evenwijdig met de veldlijnen beweegt}
+        \choice{een elektron dat loodrecht op het veld beweegt}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        Een neutron heeft geen lading: $q = 0$. Een proton in rust heeft geen snelheid: $v = 0$. Een elektron dat evenwijdig met het veld beweegt, heeft $\sin\alpha = 0$. In die drie gevallen is $F_L = 0$. Enkel het elektron dat loodrecht op het veld beweegt, ondervindt een kracht.
+    \end{solution}
+\end{question}
+
+\section{De lorentzkracht verricht geen arbeid}\label{sec:lorentzkracht-geen-arbeid}
+De lorentzkracht staat altijd loodrecht op de snelheid. Een kracht loodrecht op de verplaatsing verricht geen arbeid, zie~\verwijs[Arbeid]{app:arbeid}{appendix_energie_arbeid}. De kinetische energie van de lading blijft dus gelijk. Daardoor blijft ook de \textbf{grootte} van de snelheid gelijk. De lorentzkracht verandert enkel de \textbf{richting} van de snelheid: ze buigt de lading af.
+
+\begin{proposition}[foldable=true,title={Gevolg voor de baan van een lading}]\nl
+    De lorentzkracht verricht geen arbeid: de grootte van de snelheid van een lading in een magnetisch veld blijft constant, enkel de richting verandert. Beweegt een lading loodrecht op een homogeen magnetisch veld, dan beschrijft ze een \textbf{cirkelbaan}.
+\end{proposition}
+
+Bekijk figuur~\ref{fig:cirkelbaan}: in elk punt van de baan wijst de kracht loodrecht op de snelheid, naar het middelpunt van de cirkel. Zo blijft de lading rondjes draaien.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \veldraster{uit}{-2.4}{-2.4}{2.4}{2.4}
+            \draw[black!60, dashed, line width=0.8pt] (0,0) circle (1.5);
+            \foreach \h/\vh in {90/0, 0/-90, 210/120}{
+                \poslading{q\h}{\h:1.5}
+                \draw[snelheid] (q\h) ++(\vh:0.3) -- ++(\vh:0.9);
+                \draw[kracht] (q\h) ++(\h+180:0.3) -- ++(\h+180:0.7);
+            }
+            \node[red!100!black, fill=white, inner sep=1pt] at (0.9,2.05) {$\vec{v}$};
+            \node[blue!100!black, fill=white, inner sep=1pt] at (0.3,0.75) {$\vec{F}_L$};
+        \end{tikzpicture}
+    \end{center}
+    \caption{Een positieve lading in een homogeen magnetisch veld uit het blad. De lorentzkracht staat loodrecht op de snelheid en wijst naar het middelpunt: de lading beschrijft een cirkel in wijzerzin.}
+    \label{fig:cirkelbaan}
+\end{figure}
+%---------------------------
+
+\begin{remark}[expandable=true,title={Extra: de straal van de cirkelbaan}]\nl
+    Voor een eenparige cirkelbeweging is een middelpuntzoekende kracht $F = \dfrac{m \cdot v^2}{r}$ nodig (dat zie je in het zesde jaar). Hier levert de lorentzkracht die kracht:
+    \[ |q| \cdot v \cdot B = \frac{m \cdot v^2}{r} \quad \Rightarrow \quad r = \frac{m \cdot v}{|q| \cdot B} \]
+    Voor het proton uit het voorbeeld hierboven geeft dat $r = \dfrac{1{,}673 \cdot 10^{-27}\,\mathrm{kg} \cdot 2{,}0 \cdot 10^{6}\,\mathrm{m/s}}{1{,}602 \cdot 10^{-19}\,\mathrm{C} \cdot 0{,}50\,\mathrm{T}} = 4{,}2 \cdot 10^{-2}\,\mathrm{m}$. Snellere of zwaardere deeltjes maken een grotere cirkel, een sterker veld maakt de cirkel kleiner.
+\end{remark}
+
+In een bellenvat, een toestel uit de deeltjesfysica, laten geladen deeltjes een spoor van belletjes na. Het vat zit in een sterk magnetisch veld. Uit de kromming van een spoor leiden fysici het teken van de lading af, zie figuur~\ref{fig:sporen}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \veldraster{uit}{0}{0}{4.8}{3.0}
+            \fill (2.4,-0.3) circle (0.6mm);
+            \draw[line width=1.2pt, black!80] (2.4,-0.3) arc (180:110:2.6) node[above=2pt, fill=white, inner sep=1pt]{A};
+            \draw[line width=1.2pt, black!80] (2.4,-0.3) arc (0:65:2.2) node[above=2pt, fill=white, inner sep=1pt]{B};
+            \draw[line width=1.2pt, black!80] (2.4,-0.3) -- (2.4,3.2) node[above=2pt, fill=white, inner sep=1pt]{C};
+        \end{tikzpicture}
+    \end{center}
+    \caption{Drie deeltjes vertrekken onderaan naar boven in een magnetisch veld uit het blad. Spoor A buigt naar rechts, spoor B naar links, spoor C buigt niet af.}
+    \label{fig:sporen}
+\end{figure}
+%---------------------------
+
+\begin{question}
+    In figuur~\ref{fig:sporen} bewegen drie deeltjes naar boven in een magnetisch veld uit het blad. Welke uitspraak is juist?
+
+    \begin{multipleChoice}
+        \choice[correct]{A is positief, B is negatief en C is neutraal.}
+        \choice{A is negatief, B is positief en C is neutraal.}
+        \choice{A en B zijn positief en C is negatief.}
+        \choice{Alle drie de deeltjes zijn positief, maar C beweegt het snelst.}
+    \end{multipleChoice}
+
+    \begin{hint}
+        Pas de pistoolregel toe op een positief deeltje dat naar boven beweegt. Naar welke kant duwt de kracht?
+    \end{hint}
+
+    \begin{solution}\nl
+        Voor een positief deeltje: wijsvinger naar boven ($\vec{v}$), middenvinger uit het blad ($\vec{B}$). De duim wijst naar rechts: een positief deeltje buigt naar rechts af, zoals spoor A. Een negatief deeltje buigt naar de andere kant, zoals spoor B. Spoor C buigt niet af: dat deeltje heeft geen lading.
+    \end{solution}
+\end{question}
+
+\section{Het magnetisch veld van de aarde als schild}\label{sec:noorderlicht}
+De zon stoot voortdurend geladen deeltjes uit, vooral protonen en elektronen: de \textbf{zonnewind}. Ook uit de rest van het heelal komen snelle geladen deeltjes op de aarde af (kosmische straling). Veel van die deeltjes zijn schadelijk voor levende wezens en voor elektronica in satellieten.
+
+Het magnetisch veld van de aarde, zie~\verwijs[Het magnetisch veld van de aarde]{sec:aardmagnetisme}{magnetisme_veld}, werkt als een schild. Een deeltje dat loodrecht op de veldlijnen op de aarde afkomt, wordt door de lorentzkracht afgebogen en bereikt het aardoppervlak niet. Een deeltje dat langs de veldlijnen beweegt, ondervindt weinig kracht. Daardoor draaien de deeltjes in een spiraal rond de veldlijnen, die ze naar de polen leiden, zie figuur~\ref{fig:noorderlicht}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            % veldlijnen van de aarde (dipool, r = L sin^2(theta))
+            \foreach \L in {2.0,3.0}{
+                \draw[Mveldlijn] plot[domain=150:30, samples=100, variable=\t] ({\L*sin(\t)^3},{\L*sin(\t)^2*cos(\t)});
+                \draw[Mveldlijn] plot[domain=150:30, samples=100, variable=\t] ({-\L*sin(\t)^3},{\L*sin(\t)^2*cos(\t)});
+            }
+            % aarde
+            \shade[ball color=blue!25] (0,0) circle (1.0);
+            \draw (0,0) circle (1.0);
+            \node[font=\small] at (0,1.22) {GN};
+            \node[font=\small] at (0,-1.22) {GZ};
+            % zonnewind
+            \foreach \y in {-0.8,0,0.8}{\draw[-{Latex[length=2mm]}, orange!80!black, line width=0.8pt] (-4.6,\y) -- (-3.7,\y);}
+            \node[orange!80!black, font=\small, align=center] at (-4.2,1.5) {zonnewind};
+            % spiraalbaan naar de noordpool
+            \draw[red!80!black, line width=0.8pt] plot[smooth, domain=0:1, samples=120, variable=\s] ({-2.2+1.85*\s+0.13*sin(2200*\s)},{1.35+0.0*\s+0.13*cos(2200*\s)-0.25*\s*\s});
+            \fill[green!60!black, opacity=0.6] (-0.45,0.95) arc (115:65:1.06) -- (0.42,0.83) arc (65:115:0.99) -- cycle;
+            \node[green!40!black, font=\small] at (1.5,1.6) {poollicht};
+            \draw[green!40!black, thin] (1.0,1.5) -- (0.35,1.0);
+        \end{tikzpicture}
+    \end{center}
+    \caption{Geladen deeltjes uit de zonnewind worden door het magnetisch veld van de aarde afgebogen. Een deel spiraalt rond de veldlijnen naar de poolgebieden. Daar botsen ze met de luchtmoleculen en ontstaat het poollicht. (Schets, niet op schaal.)}
+    \label{fig:noorderlicht}
+\end{figure}
+%---------------------------
+
+\begin{proposition}[foldable=true,title={Schermwerking en noorderlicht}]\nl
+    Het magnetisch veld van de aarde buigt geladen deeltjes uit de ruimte af door de lorentzkracht: het beschermt de aarde tegen een groot deel van de zonnewind en de kosmische straling. Deeltjes die toch binnendringen, worden langs de veldlijnen naar de poolgebieden geleid. Daar botsen ze hoog in de atmosfeer met zuurstof- en stikstofmoleculen, die daardoor licht uitzenden: het \textbf{noorderlicht} (en in het zuiden het zuiderlicht).
+\end{proposition}
+
+\begin{remark}[expandable=true,title={Extra: de Van Allengordels}]\nl
+    Een deel van de deeltjes blijft gevangen in het magnetisch veld en spiraalt heen en weer tussen het noorden en het zuiden. Zo ontstaan rond de aarde twee ringvormige zones met veel snelle geladen deeltjes: de Van Allengordels, op enkele duizenden tot tienduizenden kilometer hoogte. Satellieten en ruimtevaarders vermijden die zones zo veel mogelijk.
+\end{remark}
+
+\begin{question}
+    Waarom zie je het noorderlicht bijna nooit in België, maar wel in het noorden van Noorwegen?
+
+    \begin{multipleChoice}
+        \choice[correct]{De geladen deeltjes worden langs de magnetische veldlijnen naar de poolgebieden geleid.}
+        \choice{Het magnetisch veld van de aarde trekt de deeltjes aan en is het sterkst aan de evenaar.}
+        \choice{Het is in Noorwegen kouder. Enkel koude lucht kan licht uitzenden.}
+        \choice{De zon schijnt in Noorwegen minder, zodat de zonnewind er sterker is.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De lorentzkracht buigt de deeltjes af en laat ze in een spiraal rond de veldlijnen bewegen. De veldlijnen van de aarde lopen naar de polen. Daar komen de deeltjes de atmosfeer binnen. Een magnetisch veld trekt een lading niet aan: de kracht staat altijd loodrecht op de snelheid.
+    \end{solution}
+\end{question}
+
+\end{document}

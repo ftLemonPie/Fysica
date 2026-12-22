@@ -1,0 +1,94 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Een stroomvoerende winding in een magnetisch veld}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    De lorentzkrachten op een stroomvoerende winding in een homogeen magnetisch veld doen de winding draaien. Dat is het principe van de elektromotor.
+\end{abstract}
+\maketitle
+\label{ond:lorentzkracht_winding}
+
+\section{Krachten op een stroomvoerende winding}\label{sec:winding-in-veld}
+Een rechthoekige winding (een lus van draad) kan draaien rond een as. Ze hangt in een homogeen magnetisch veld, bijvoorbeeld tussen de polen van een U-magneet. Loopt er stroom door de winding, dan ondervindt elke zijde een lorentzkracht, zie~\verwijs[De lorentzkracht op een stroomvoerende geleider]{ond:lorentzkracht_geleider}{lorentzkracht_geleider}.
+
+We bekijken de winding langs de draaias, zie figuur~\ref{fig:winding_standen}. De twee zijden evenwijdig met de as zie je dan als twee draden loodrecht op het blad. In de ene zijde loopt de stroom uit het blad, in de andere in het blad. Met de pistoolregel vind je dat de krachten op die twee zijden even groot zijn en \textbf{tegengesteld}: de ene zijde wordt naar boven geduwd, de andere naar onder. Ze liggen niet op dezelfde lijn, dus doen ze de winding \textbf{draaien}. (De krachten op de twee andere zijden heffen elkaar op en doen de winding niet draaien.)
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.9\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \foreach \hoek/\nr [count=\i from 0] in {180/(a), 135/(b), 90/(c)}{
+                \begin{scope}[xshift=\i*4.6cm]
+                    \foreach \y in {-1.6,-0.8,0.8,1.6}{\draw[Mveldlijn] (-1.8,\y) -- (1.8,\y);}
+                    \draw[black!50, dashed] (0,0) circle (1.1);
+                    \draw[line width=1.2pt, gray!70!black] (\hoek:1.1) -- (\hoek+180:1.1);
+                    \fill (0,0) circle (0.6mm);
+                    \stroomuit{a\i}{\hoek:1.1}
+                    \stroomin{b\i}{\hoek+180:1.1}
+                    \draw[kracht] (a\i.north) -- ++(0,0.75);
+                    \draw[kracht] (b\i.south) -- ++(0,-0.75);
+                    \node at (0,-2.2) {\nr};
+                \end{scope}
+            }
+            \node[teal!100!black, above] at (1.6,1.6) {$\vec{B}$};
+            \node[blue!100!black, fill=white, inner sep=1pt] at (-0.75,0.95) {$\vec{F}_L$};
+        \end{tikzpicture}
+    \end{center}
+    \caption{Een stroomvoerende winding, bekeken langs de draaias (de stip in het midden), in een homogeen veld naar rechts. Links loopt de stroom uit het blad, rechts in het blad. (a) Het vlak van de winding ligt evenwijdig met het veld: de krachten draaien de winding in wijzerzin. (b) De winding is al gedraaid en draait verder. (c) Het vlak staat loodrecht op het veld: de krachten liggen op één lijn en draaien de winding niet meer.}
+    \label{fig:winding_standen}
+\end{figure}
+%---------------------------
+
+\begin{proposition}[foldable=true,title={Een stroomvoerende winding draait in een magnetisch veld}]\nl
+    Een stroomvoerende winding in een magnetisch veld ondervindt twee even grote, tegengestelde lorentzkrachten op de zijden evenwijdig met de draaias. Die krachten doen de winding \textbf{draaien}, tot het vlak van de winding \textbf{loodrecht op het veld} staat. In die stand liggen de krachten op één lijn en draaien ze de winding niet meer: de winding is in evenwicht.
+\end{proposition}
+
+\begin{question}
+    In welke stand van figuur~\ref{fig:winding_standen} is het draaiend effect van de lorentzkrachten het grootst?
+
+    \begin{multipleChoice}
+        \choice[correct]{(a): het vlak van de winding ligt evenwijdig met het veld.}
+        \choice{(b): de winding staat schuin op het veld.}
+        \choice{(c): het vlak van de winding staat loodrecht op het veld.}
+        \choice{In alle standen is het draaiend effect even groot, want de krachten zijn altijd even groot.}
+    \end{multipleChoice}
+
+    \begin{hint}
+        Een deur draait het makkelijkst als je loodrecht op de deur duwt, zo ver mogelijk van de scharnieren. In welke stand staan de krachten zo ten opzichte van de winding?
+    \end{hint}
+
+    \begin{solution}\nl
+        De krachten zijn in elke stand even groot, maar hun draaiend effect verschilt. In (a) staan de krachten loodrecht op de winding en op de grootste afstand van de as: het draaiend effect is maximaal. In (c) wijzen de krachten langs de winding en trekken ze enkel aan de as: geen draaiend effect.
+    \end{solution}
+\end{question}
+
+\section{De elektromotor}\label{sec:elektromotor}
+Een stroomvoerende winding in een magnetisch veld zet \textbf{elektrische energie om in bewegingsenergie}. Dat is het principe van elke \textbf{elektromotor}: de motor van een elektrische fiets of wagen, een ventilator, een boormachine, een stofzuiger of het trilmotortje in je smartphone. In een echte motor zit geen enkele winding maar een spoel met veel windingen, vaak rond een ijzeren kern. Zo worden de krachten veel groter.
+
+Er is wel een probleem. Een winding draait tot ze loodrecht op het veld staat, schiet door haar vaart nog een beetje door en wordt dan teruggeduwd: ze blijft niet ronddraaien. Om een motor te laten blijven draaien, moet de stroom in de winding \textbf{na elke halve draai van zin wisselen}.
+
+\begin{remark}[expandable=true,title={Extra: de gelijkstroommotor als systeem}]\nl
+    In een gelijkstroommotor zorgt een \textbf{collector} voor het omkeren van de stroom. De uiteinden van de winding zijn verbonden met twee halve ringen die meedraaien met de as. Twee vaste koolborstels drukken tegen die halve ringen en voeren de stroom aan. Telkens als de winding loodrecht op het veld staat, schuiven de borstels van de ene halve ring naar de andere: de stroom in de winding keert om. Zo blijven de lorentzkrachten de winding in dezelfde zin draaien.
+
+    Het draaiende deel heet de \textbf{rotor} (of het anker), het vaste deel met de magneten de \textbf{stator}. In grote motoren is de stator een elektromagneet in plaats van een permanente magneet. Moderne motoren van elektrische wagens hebben geen borstels: elektronica schakelt de stroom op het juiste moment om.
+\end{remark}
+
+\begin{question}
+    Je keert de stroom in de winding van figuur~\ref{fig:winding_standen}(a) om. Wat gebeurt er?
+
+    \begin{multipleChoice}
+        \choice[correct]{De winding draait in tegenwijzerzin.}
+        \choice{De winding draait nog steeds in wijzerzin.}
+        \choice{De winding draait niet meer.}
+        \choice{De winding wordt naar rechts geduwd, in de zin van het veld.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Keert de stroom om, dan keren beide lorentzkrachten om: de linkerzijde wordt nu naar onder geduwd, de rechterzijde naar boven. De winding draait in tegenwijzerzin. Zo kan je de draaizin van een gelijkstroommotor omkeren door de aansluitingen om te wisselen.
+    \end{solution}
+\end{question}
+
+\end{document}

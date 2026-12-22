@@ -1,0 +1,164 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Het inductieverschijnsel}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    De proeven van Faraday met een magneet en een spoel, inductiespanning en inductiestroom, het begrip magnetische flux en de factoren waarvan de inductiespanning afhangt.
+\end{abstract}
+\maketitle
+\label{ond:inductie_verschijnsel}
+
+\section{De proeven van Faraday}\label{sec:proef-inductie}
+Verbind een spoel met een gevoelige ampèremeter waarvan de nul in het midden van de schaal staat. Zo'n meter heet een \textbf{galvanometer}: de naald wijkt naar links of naar rechts uit, afhankelijk van de zin van de stroom. Er zit geen batterij in de kring. Neem nu een staafmagneet en voer de proeven van figuur~\ref{fig:proeven_faraday} uit.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.9\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \foreach \nr/\dx/\pijl/\hoek [count=\i from 0] in {(a)/0/1/40, (b)/0/0/90, (c)/0/-1/140, (d)/180/1/140}{
+                \begin{scope}[xshift={mod(\i,2)*7cm}, yshift={-int(\i/2)*3.6cm}]
+                    % spoel
+                    \foreach \x in {0,0.25,...,2.0}{\draw[line width=0.8pt, red!60!black] (\x,0) ellipse (0.1 and 0.55);}
+                    \draw[line width=0.6pt] (0,-0.55) -- (0,-1.6) -- (0.75,-1.6) (2.0,-0.55) -- (2.0,-1.6) -- (1.25,-1.6);
+                    \draw[line width=0.6pt, fill=white] (1.0,-1.6) circle (0.25);
+                    \draw[line width=0.8pt] (1.0,-1.6) -- ++(\hoek:0.22);
+                    % magneet
+                    \staafmagneet[2]{M\i}{-1.6,0}{\dx}
+                    \ifnum\pijl=1 \draw[snelheid] (-2.0,0.55) -- ++(0.9,0); \fi
+                    \ifnum\pijl=-1 \draw[snelheid] (-1.1,0.55) -- ++(-0.9,0); \fi
+                    \node at (0.9,-2.2) {\nr};
+                \end{scope}
+            }
+        \end{tikzpicture}
+    \end{center}
+    \caption{De proeven van Faraday. (a) De noordpool beweegt naar de spoel: de naald wijkt naar rechts uit. (b) De magneet ligt stil: geen stroom. (c) De noordpool beweegt weg van de spoel: de naald wijkt naar links uit. (d) De zuidpool beweegt naar de spoel: de naald wijkt naar links uit.}
+    \label{fig:proeven_faraday}
+\end{figure}
+%---------------------------
+
+De waarnemingen:
+\begin{itemize}
+    \item Zolang de magneet \textbf{beweegt} ten opzichte van de spoel, loopt er een stroom. Ligt de magneet stil, dan is er geen stroom, ook niet als de magneet in de spoel steekt.
+    \item Beweeg je de magneet de andere kant op, of keer je de polen om, dan loopt de stroom in de andere zin.
+    \item Houd je de magneet stil en beweeg je de spoel, dan krijg je hetzelfde resultaat. Enkel de \textbf{relatieve beweging} telt.
+\end{itemize}
+
+Ook zonder bewegende magneet lukt het. Plaats twee spoelen naast elkaar: de eerste verbonden met een batterij en een schakelaar, de tweede met de galvanometer. Op het moment dat je de schakelaar sluit of opent, wijkt de naald even uit. Zolang de stroom in de eerste spoel constant is, gebeurt er niets.
+
+\begin{definition}[foldable=true,title={Elektromagnetische inductie}]\nl
+    Als het magnetisch veld door een spoel verandert, ontstaat er in de spoel een spanning: de \textbf{inductiespanning} $U_i$. Dat verschijnsel heet \textbf{elektromagnetische inductie}. Is de kring gesloten, dan loopt er een \textbf{inductiestroom} $I_i$.
+\end{definition}
+
+De spoel gedraagt zich dus als een spanningsbron, zolang het veld erin verandert. Een open spoel (zonder meter of lampje) krijgt ook een inductiespanning, maar er kan geen stroom lopen.
+
+\begin{question}
+    Een spoel is verbonden met een galvanometer. In welke situaties wijkt de naald uit? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{Je duwt een magneet in de spoel.}
+        \choice{Een magneet ligt stil in de spoel.}
+        \choice[correct]{Je trekt de spoel weg van een magneet die stilligt.}
+        \choice[correct]{Je schakelt een elektromagneet naast de spoel uit.}
+        \choice{Naast de spoel staat een elektromagneet met een constante stroom.}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        Er ontstaat enkel een inductiestroom als het magnetisch veld in de spoel verandert. Dat gebeurt bij een relatieve beweging van magneet en spoel en bij het in- of uitschakelen van een elektromagneet. Een stilliggende magneet of een constante stroom geeft een constant veld: geen inductie.
+    \end{solution}
+\end{question}
+
+\section{Magnetische flux}\label{sec:flux-kwalitatief}
+Om inductie goed te beschrijven, voeren we een nieuwe grootheid in: de \textbf{magnetische flux} $\Phi$ (de Griekse hoofdletter phi). Het woord flux betekent stroming. De flux zegt hoeveel magnetisch veld er \textbf{door} een oppervlak gaat, bijvoorbeeld door een winding van een spoel.
+
+Je kan de flux voorstellen met veldlijnen: hoe meer veldlijnen er door het oppervlak gaan, hoe groter de flux. Figuur~\ref{fig:flux_kwalitatief} toont een winding in een homogeen veld, van opzij bekeken.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.9\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \foreach \hoek/\nr [count=\i from 0] in {90/(a), 30/(b), 0/(c)}{
+                \begin{scope}[xshift=\i*5.0cm]
+                    \foreach \y in {-1.2,-0.8,...,1.2}{\draw[Mveldlijn] (-2.8,\y) -- (1.6,\y);}
+                    \draw[line width=3pt, orange!80!black] (\hoek:1.0) -- (\hoek+180:1.0);
+                    \node at (0,-1.75) {\nr};
+                \end{scope}
+            }
+            \node[teal!100!black, above] at (1.6,1.2) {$\vec{B}$};
+        \end{tikzpicture}
+    \end{center}
+    \caption{Een winding (oranje, van opzij gezien) in een homogeen magnetisch veld. (a) De winding staat loodrecht op de veldlijnen: de flux is maximaal. (b) De winding staat schuin: er gaan minder veldlijnen door, de flux is kleiner. (c) De winding ligt evenwijdig met de veldlijnen: er gaan geen veldlijnen door, de flux is nul.}
+    \label{fig:flux_kwalitatief}
+\end{figure}
+%---------------------------
+
+\begin{definition}[foldable=true,title={Magnetische flux}]\nl
+    De \textbf{magnetische flux} $\Phi$ door een oppervlak geeft aan hoeveel magnetisch veld er door dat oppervlak gaat. De flux is groter als
+    \begin{itemize}
+        \item het magnetisch veld \textbf{sterker} is
+        \item het oppervlak \textbf{groter} is
+        \item het oppervlak meer \textbf{loodrecht} op de veldlijnen staat
+    \end{itemize}
+    De eenheid van flux is de \textbf{weber} (Wb).
+\end{definition}
+
+Met de flux kunnen we alle proeven van Faraday in één zin samenvatten.
+
+\begin{proposition}[foldable=true,title={Voorwaarde voor inductie}]\nl
+    In een spoel ontstaat een inductiespanning als de \textbf{magnetische flux} door de spoel \textbf{verandert}. Een constante flux, hoe groot ook, geeft geen inductiespanning.
+\end{proposition}
+
+Je kan de flux op drie manieren veranderen:
+\begin{itemize}
+    \item het \textbf{veld} veranderen: een magneet dichterbij of verder brengen, een elektromagneet in- of uitschakelen
+    \item het \textbf{oppervlak} veranderen: een winding uitrekken of samendrukken in een veld
+    \item de \textbf{stand} veranderen: een winding laten draaien in een veld
+\end{itemize}
+
+\begin{question}
+    Een winding ligt in een homogeen magnetisch veld. In welke stand gaat er \textbf{geen} flux door de winding?
+
+    \begin{multipleChoice}
+        \choice{als de winding loodrecht op de veldlijnen staat}
+        \choice[correct]{als de winding evenwijdig met de veldlijnen ligt}
+        \choice{als de winding schuin op de veldlijnen staat}
+        \choice{in elke stand gaat er even veel flux door de winding}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Ligt de winding evenwijdig met de veldlijnen, zoals in figuur~\ref{fig:flux_kwalitatief}(c), dan gaan er geen veldlijnen door de winding: de flux is nul.
+    \end{solution}
+\end{question}
+
+\section{Waarvan hangt de inductiespanning af?}\label{sec:grootte-inductie}
+Herhaal de proef van figuur~\ref{fig:proeven_faraday}(a) en let op hoe ver de naald uitwijkt. Je vindt:
+\begin{itemize}
+    \item Hoe \textbf{sneller} je de magneet beweegt, hoe groter de uitwijking. De flux verandert dan in een kortere tijd.
+    \item Met een \textbf{sterkere} magneet is de uitwijking groter. De flux verandert dan meer.
+    \item Met een spoel met \textbf{meer windingen} is de uitwijking groter. In elke winding ontstaat een spanning. Die spanningen tellen op.
+\end{itemize}
+
+\begin{proposition}[foldable=true,title={Grootte van de inductiespanning}]\nl
+    De inductiespanning is groter als de flux door de spoel \textbf{sneller} verandert, als de flux \textbf{meer} verandert en als de spoel \textbf{meer windingen} heeft.
+\end{proposition}
+
+\begin{question}
+    Je duwt een magneet in een spoel en meet een inductiespanning. Hoe kan je de inductiespanning groter maken? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{de magneet sneller in de spoel duwen}
+        \choice[correct]{een spoel met meer windingen gebruiken}
+        \choice[correct]{een sterkere magneet gebruiken}
+        \choice{de magneet heel lang in de spoel laten liggen}
+        \choice{de magneet trager in de spoel duwen}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        Een snellere beweging, een sterkere magneet en meer windingen geven een grotere inductiespanning. Een magneet die stilligt in de spoel, geeft geen spanning: de flux verandert niet.
+    \end{solution}
+\end{question}
+
+\end{document}

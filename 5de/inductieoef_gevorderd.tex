@@ -1,0 +1,158 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Vraagstukken inductie: gevorderde oefeningen}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Gevorderde oefeningen: grafieken van de flux, een bewegende staaf, een spoel in een spoel, de fietscomputer en de generator.
+\end{abstract}
+\maketitle
+
+\section{Gevorderde oefeningen}
+
+%———————————————————————————————————————
+% GEVORDERD 1: grafiek flux
+\begin{exercise}
+    De grafiek toont de flux door elke winding van een spoel met $50$ windingen.
+
+    \begin{center}
+        \begin{tikzpicture}[xscale=6, yscale=0.25]
+            \draw[->, black!50] (0,0) -- (0.95,0) node[right, black]{$t$ (s)};
+            \draw[->, black!50] (0,0) -- (0,10.5) node[above, black]{$\Phi$ (mWb)};
+            \foreach \x in {0.2,0.4,0.6,0.8}{\draw[black!50] (\x,0.3) -- (\x,-0.3) node[below, font=\small, black]{$\x$};}
+            \draw[black!50] (0.015,8) -- (-0.015,8) node[left, font=\small, black]{$8{,}0$};
+            \draw[very thick, orange!80!black] (0,0) -- (0.4,8) -- (0.6,8) -- (0.8,0);
+        \end{tikzpicture}
+    \end{center}
+
+    Bereken de grootte van de gemiddelde inductiespanning in elk tijdsinterval.
+
+    Van $0$ tot $0{,}4\,\mathrm{s}$: $|U_i| = \answer[tolerance=0.025,onlineshowanswerbutton]{1.0}\,\mathrm{V}$
+
+    Van $0{,}4$ tot $0{,}6\,\mathrm{s}$: $|U_i| = \answer[tolerance=0.01,onlineshowanswerbutton]{0}\,\mathrm{V}$
+
+    Van $0{,}6$ tot $0{,}8\,\mathrm{s}$: $|U_i| = \answer[tolerance=0.05,onlineshowanswerbutton]{2.0}\,\mathrm{V}$
+
+    In het laatste interval heeft de spanning \wordChoice{\choice{hetzelfde teken als}\choice[correct]{het omgekeerde teken van}} de spanning in het eerste interval.
+
+    \begin{solution}\nl
+        \underline{Gegevens:} $N = 50$, de grafiek
+
+        \underline{Gevraagd:} $|U_i|$ in elk interval
+
+        \underline{Oplossing:} De spanning hangt af van de helling van de grafiek.
+        \begin{align*}
+            0 \text{ tot } 0{,}4\,\mathrm{s}: \quad |U_i| &= 50 \cdot \frac{8{,}0 \cdot 10^{-3}\,\mathrm{Wb}}{0{,}4\,\mathrm{s}} = \boxed{1{,}0\,\mathrm{V}}\\
+            0{,}4 \text{ tot } 0{,}6\,\mathrm{s}: \quad |U_i| &= \boxed{0\,\mathrm{V}} \quad \text{(de flux is constant)}\\
+            0{,}6 \text{ tot } 0{,}8\,\mathrm{s}: \quad |U_i| &= 50 \cdot \frac{8{,}0 \cdot 10^{-3}\,\mathrm{Wb}}{0{,}2\,\mathrm{s}} = \boxed{2{,}0\,\mathrm{V}}
+        \end{align*}
+        In het eerste interval stijgt de flux, in het laatste daalt ze. Volgens de wet van Lenz keert de zin van de inductiestroom dan om. Daardoor keert ook het teken van de spanning om. De daling gaat twee keer zo snel, dus de spanning is twee keer zo groot.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEVORDERD 2: rails
+\begin{exercise}
+    Een metalen staaf van $40\,\mathrm{cm}$ schuift met een constante snelheid van $2{,}0\,\mathrm{m/s}$ over twee rails, zoals in figuur~\verwijs[De bewegende staaf]{fig:rails}{inductie_faraday}. Het magnetisch veld is $0{,}25\,\mathrm{T}$ en wijst in het blad. De totale weerstand van de kring is $0{,}50\,\Omega$.
+
+    \[ |U_i| = \answer[tolerance=0.005,onlineshowanswerbutton]{0.20} \, \mathrm{V} \qquad I_i = \answer[tolerance=0.01,onlineshowanswerbutton]{0.40} \, \mathrm{A} \]
+
+    De inductiestroom loopt in de staaf \wordChoice{\choice[correct]{naar boven}\choice{naar onder}} (de staaf beweegt naar rechts).
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & \ell = 40\,\mathrm{cm} = 0{,}40\,\mathrm{m} & & v = 2{,}0\,\mathrm{m/s} & & B = 0{,}25\,\mathrm{T} & & R = 0{,}50\,\Omega
+        \end{align*}
+
+        \underline{Gevraagd:} $|U_i|$, $I_i$ en de zin
+
+        \underline{Oplossing:}
+        \begin{align*}
+            |U_i| &= B \cdot \ell \cdot v = 0{,}25\,\mathrm{T} \cdot 0{,}40\,\mathrm{m} \cdot 2{,}0\,\mathrm{m/s} = \boxed{0{,}20\,\mathrm{V}}\\
+            I_i &= \frac{|U_i|}{R} = \frac{0{,}20\,\mathrm{V}}{0{,}50\,\Omega} = \boxed{0{,}40\,\mathrm{A}}
+        \end{align*}
+        Zin met het stappenplan van Lenz: de flux in het blad stijgt, dus $\vec{B}_i$ wijst uit het blad. De stroom loopt in tegenwijzerzin rond de kring, dus in de staaf naar boven.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEVORDERD 3: spoel in een spoel
+\begin{exercise}
+    Een lange spoel heeft $800$ windingen en een lengte van $40\,\mathrm{cm}$. Er loopt een stroom van $3{,}0\,\mathrm{A}$ door. In het midden van die spoel staat een klein spoeltje met $60$ windingen en een doorsnede van $5{,}0\,\mathrm{cm^2}$, met dezelfde as. Je schakelt de stroom in de grote spoel uit. Na $0{,}020\,\mathrm{s}$ is hij nul.
+
+    Bereken het magnetisch veld in de grote spoel voor het uitschakelen.
+
+    \[ B = \answer[tolerance=0.19,onlineshowanswerbutton]{7.5} \cdot 10^{-3}\,\mathrm{T} \]
+
+    Bereken de gemiddelde inductiespanning in het kleine spoeltje.
+
+    \[ |U_i| = \answer[tolerance=0.3,onlineshowanswerbutton]{11} \, \mathrm{mV} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & N_1 = 800 & & \ell = 0{,}40\,\mathrm{m} & & I = 3{,}0\,\mathrm{A} & & N_2 = 60 & & A = 5{,}0 \cdot 10^{-4}\,\mathrm{m^2} & & \Delta t = 0{,}020\,\mathrm{s}
+        \end{align*}
+
+        \underline{Gevraagd:} $B$ en $|U_i|$
+
+        \underline{Oplossing:} Het veld in de lange spoel, zie~\verwijs[Het magnetisch veld van een spoel]{eq:B_spoel}{magnetisme_spoel}:
+        \begin{align*}
+            B &= \mu_0 \cdot \frac{N_1 \cdot I}{\ell} = 4\pi \cdot 10^{-7}\,\frac{\mathrm{T\cdot m}}{\mathrm{A}} \cdot \frac{800 \cdot 3{,}0\,\mathrm{A}}{0{,}40\,\mathrm{m}} = \boxed{7{,}5 \cdot 10^{-3}\,\mathrm{T}}
+        \end{align*}
+        Het veld daalt naar nul, dus de flux door elke winding van het spoeltje daalt met $|\Delta\Phi| = B \cdot A$.
+        \begin{align*}
+            |\Delta\Phi| &= 7{,}5 \cdot 10^{-3}\,\mathrm{T} \cdot 5{,}0 \cdot 10^{-4}\,\mathrm{m^2} = 3{,}8 \cdot 10^{-6}\,\mathrm{Wb}\\
+            |U_i| &= N_2 \cdot \frac{|\Delta\Phi|}{\Delta t} = 60 \cdot \frac{3{,}8 \cdot 10^{-6}\,\mathrm{Wb}}{0{,}020\,\mathrm{s}} = \boxed{1{,}1 \cdot 10^{-2}\,\mathrm{V}}
+        \end{align*}
+        Dat is $11\,\mathrm{mV}$ (gerekend met de niet-afgeronde tussenwaarden).
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEVORDERD 4: fietscomputer
+\begin{exercise}
+    Het voorwiel van een fiets heeft een diameter van $70\,\mathrm{cm}$. De fietscomputer meet $0{,}25\,\mathrm{s}$ tussen twee spanningspulsen. Hoe snel rijdt de fietser?
+
+    \[ v = \answer[tolerance=0.22,onlineshowanswerbutton]{8.8} \, \mathrm{m/s} = \answer[tolerance=0.8,onlineshowanswerbutton]{32} \, \mathrm{km/h} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & d = 70\,\mathrm{cm} = 0{,}70\,\mathrm{m} & & \Delta t = 0{,}25\,\mathrm{s}
+        \end{align*}
+
+        \underline{Gevraagd:} $v$
+
+        \underline{Oplossing:} Tussen twee pulsen draait het wiel één keer rond. De fiets legt dan een afstand af gelijk aan de omtrek van het wiel.
+        \begin{align*}
+            v &= \frac{\pi \cdot d}{\Delta t} = \frac{\pi \cdot 0{,}70\,\mathrm{m}}{0{,}25\,\mathrm{s}} = \boxed{8{,}8\,\mathrm{m/s}} = 32\,\mathrm{km/h}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEVORDERD 5: generator conceptueel
+\begin{question}
+    Een generator levert een sinusvormige wisselspanning. Je laat de spoel twee keer zo snel draaien. Wat gebeurt er? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{De frequentie van de spanning verdubbelt.}
+        \choice[correct]{De grootste waarde van de spanning wordt groter.}
+        \choice{De grootste waarde van de flux door de spoel wordt groter.}
+        \choice{De periode van de spanning verdubbelt.}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        De spoel maakt twee keer zoveel omwentelingen per seconde: de frequentie verdubbelt en de periode halveert. De flux verandert twee keer zo snel, dus de spanning wordt groter (de amplitude verdubbelt). De grootste flux hangt enkel af van $B$, $A$ en de stand van de spoel en blijft gelijk.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+\end{document}

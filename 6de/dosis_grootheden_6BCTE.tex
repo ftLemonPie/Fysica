@@ -1,0 +1,103 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (6 BCTE, zonder weegfactoren in formules; limiet leerlingen 16-18 jaar: Vinçotte, infobrochure dosimetrie 2024)
+\title{Dosis en dosislimieten}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    De geabsorbeerde dosis in gray, de dosis in sievert, het dosistempo, de dosimeter en de dosislimieten.
+\end{abstract}
+\maketitle
+\label{ond:dosis_grootheden_6BCTE}
+
+\section{Gray en sievert}\label{sec:gray-sievert_6BCTE}
+Straling geeft energie af aan je lichaam. Hoe meer energie per kilogram weefsel, hoe meer schade.
+
+\begin{definition}[foldable=true,title={Geabsorbeerde dosis}]\nl
+    De \textbf{geabsorbeerde dosis} is de stralingsenergie die per kilogram weefsel of materiaal wordt opgenomen. De eenheid is de \textbf{gray} (Gy): $1\,\mathrm{Gy} = 1\,\frac{\mathrm{J}}{\mathrm{kg}}$.
+\end{definition}
+
+Dezelfde geabsorbeerde dosis is niet voor elke soort straling even schadelijk. Alfastraling ioniseert zeer sterk en is per gray ongeveer $20$ keer schadelijker dan bètastraling of gammastraling. Voor de veiligheid van mensen gebruiken we daarom een andere eenheid.
+
+\begin{definition}[foldable=true,title={Dosis in sievert}]\nl
+    De dosis in \textbf{sievert} (Sv) geeft aan hoe schadelijk de opgenomen straling is voor een mens. De soort straling is daarbij al meegerekend. Voor bètastraling en gammastraling over het hele lichaam komt $1\,\mathrm{Gy}$ overeen met $1\,\mathrm{Sv}$.
+\end{definition}
+
+Een sievert is zeer veel. Meestal gebruiken we:
+\[
+    1\,\mathrm{mSv} = 10^{-3}\,\mathrm{Sv} \qquad \text{en} \qquad 1\,\mathrm{\mu Sv} = 10^{-6}\,\mathrm{Sv}
+\]
+
+\begin{remark}[title={Becquerel, gray of sievert?}]\nl
+    \begin{itemize}
+        \item \textbf{Becquerel} (Bq) zegt iets over de \textbf{bron}: hoeveel kernen er per seconde vervallen.
+        \item \textbf{Gray} (Gy) zegt hoeveel \textbf{energie} er per kilogram opgenomen wordt.
+        \item \textbf{Sievert} (Sv) zegt iets over de \textbf{mens}: hoe schadelijk dat is.
+    \end{itemize}
+    Vergelijk het met regen: becquerel is hoe hard het regent, sievert is hoe nat jij wordt.
+\end{remark}
+
+\begin{question}
+    Vul aan. De sterkte van een bron druk je uit in \wordChoice{\choice[correct]{becquerel}\choice{gray}\choice{sievert}}. De wettelijke limiet voor een laborant is een getal in \wordChoice{\choice{becquerel}\choice{gray}\choice[correct]{millisievert}}.
+
+    \begin{solution}\nl
+        De activiteit van een bron staat in becquerel. Voor de veiligheid van mensen telt hoe schadelijk de opgenomen straling is: dat is de dosis in sievert of millisievert.
+    \end{solution}
+\end{question}
+
+\section{Dosistempo}\label{sec:dosistempo_6BCTE}
+Een stralingsmeter in een labo toont niet de dosis, maar hoe snel je ze oploopt: het \textbf{dosistempo}, bijvoorbeeld in microsievert per uur ($\mathrm{\mu Sv/h}$). Het verband is hetzelfde als tussen snelheid en afstand:
+\begin{equation}
+    \text{dosis} = \text{dosistempo} \cdot \text{tijd}
+    \label{eq:dosistempo_6BCTE}
+\end{equation}
+
+\begin{example}[foldable=true,title={Een werkdag bij een afgeschermde bron}]\nl
+    Een operator controleert een installatie met een gammabron. Het dosistempo op die plaats is $2{,}5\,\mathrm{\mu Sv/h}$. De operator is er in totaal $40$ uur per jaar. Hoe groot is de dosis per jaar?
+
+    \begin{solution}\nl
+        \underline{Gegevens:} dosistempo $= 2{,}5\,\mathrm{\mu Sv/h}$, tijd $= 40\,\mathrm{h}$
+
+        \underline{Gevraagd:} dosis
+
+        \underline{Oplossing:}
+        \[
+            \text{dosis} = \text{dosistempo} \cdot \text{tijd} = 2{,}5\,\mathrm{\mu Sv/h} \cdot 40\,\mathrm{h} = 100\,\mathrm{\mu Sv} = \boxed{1{,}0 \cdot 10^{-4}\,\mathrm{Sv}}
+        \]
+        Dat is $0{,}10\,\mathrm{mSv}$: veel minder dan wat een Belg per jaar uit natuurlijke bronnen krijgt.
+    \end{solution}
+\end{example}
+
+\section{Dosislimieten}\label{sec:dosislimieten_6BCTE}
+\begin{proposition}[foldable=true,title={Dosislimieten in België}]\nl
+    De wet legt grenzen op aan de dosis boven op de natuurlijke straling. Medische onderzoeken van jezelf tellen niet mee.
+    \begin{itemize}
+        \item \textbf{Bevolking}: $1\,\mathrm{mSv}$ per jaar.
+        \item \textbf{Leerlingen en studenten van 16 tot 18 jaar} die voor hun opleiding met straling moeten werken: $6\,\mathrm{mSv}$ per jaar.
+        \item \textbf{Werknemers} die beroepshalve met straling werken: $20\,\mathrm{mSv}$ per twaalf maanden.
+    \end{itemize}
+    Het Federaal Agentschap voor Nucleaire Controle (FANC) ziet erop toe dat de limieten nageleefd worden.
+\end{proposition}
+
+Een limiet is geen streefdoel. De regel is altijd: hou de dosis \textbf{zo laag als redelijkerwijs mogelijk}.
+
+\begin{definition}[foldable=true,title={Dosimeter}]\nl
+    Een \textbf{dosimeter} meet de dosis die een persoon oploopt. Wie beroepshalve met straling werkt, draagt hem op de borst, onder de eventuele loden schort. Wie met de handen dicht bij een bron komt, draagt ook een ringdosimeter. Een dosimeter beschermt je niet: hij meet alleen.
+\end{definition}
+
+\begin{question}
+    Een laborant draagt tijdens het werk een dosimeter. Waarvoor dient die?
+
+    \begin{multipleChoice}
+        \choice{om de straling tegen te houden}
+        \choice{om te waarschuwen voor giftige dampen}
+        \choice[correct]{om achteraf te weten welke dosis de laborant opliep en die met de limiet te vergelijken}
+        \choice{om de activiteit van de bron te verlagen}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Een dosimeter meet de opgelopen dosis. Beschermen doe je met tijd, afstand en afscherming.
+    \end{solution}
+\end{question}
+
+\end{document}

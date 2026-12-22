@@ -348,6 +348,12 @@
 }
 \fi
 
+%% Lokale correctie 22/12/26 (Daan): zonder dit loopt elke TikZ-node met align=... vast in de html-build
+%% ("TeX capacity exceeded, input stack size", \CT@row@color ... \the\everycr).
+%% Oorzaak: in TeX Live 2026 is \CT@everycr gelijk aan \everycr, maar colortbl.4ht van tex4ht zet er
+%% nog \the\everycr in, zodat \everycr zichzelf blijft oproepen. Mag weg zodra tex4ht dit oplost.
+\ifx\CT@everycr\everycr \everycr{}\fi
+
 \Hinput{ximera}
 
 

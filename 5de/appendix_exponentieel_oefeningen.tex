@@ -1,0 +1,175 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Oefeningen: exponentiële functies en logaritmen}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Oefeningen op de groeifactor, verdubbelen en halveren, logaritmen en logaritmische schalen.
+\end{abstract}
+\maketitle
+
+\section{Oefeningen exponentiële functies en logaritmen}
+
+%———————————————————————————————————————
+\begin{exercise}
+    Hoe groot is de groeifactor per stap?
+    \begin{enumerate}
+        \item De hoeveelheid stijgt met $8\,\%$ per jaar: $a = \answer[tolerance=0.001,onlineshowanswerbutton]{1.08}$
+        \item De hoeveelheid daalt met $30\,\%$ per uur: $a = \answer[tolerance=0.001,onlineshowanswerbutton]{0.70}$
+        \item De hoeveelheid verdrievoudigt elke dag: $a = \answer[onlineshowanswerbutton]{3}$
+    \end{enumerate}
+
+    \begin{solution}\nl
+        Na een stijging met $8\,\%$ is er $108\,\%$, dus $a = 1{,}08$. Na een daling met $30\,\%$ blijft er $70\,\%$ over, dus $a = 0{,}70$. Verdrievoudigen is vermenigvuldigen met $3$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+\begin{exercise}
+    Bereken zonder rekenmachine.
+    \begin{enumerate}
+        \item $\log 10\,000 = \answer[onlineshowanswerbutton]{4}$
+        \item $\log 0{,}01 = \answer[onlineshowanswerbutton]{-2}$
+        \item $\log 10^{7} = \answer[onlineshowanswerbutton]{7}$
+        \item $\ln 1 = \answer[onlineshowanswerbutton]{0}$
+    \end{enumerate}
+
+    \begin{solution}\nl
+        De logaritme is de exponent: $10\,000 = 10^{4}$, $0{,}01 = 10^{-2}$ en $1 = \mathrm{e}^{0}$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+\begin{exercise}
+    Een bacteriecultuur groeit in $90$ minuten van $2{,}0 \cdot 10^{3}$ tot $1{,}6 \cdot 10^{4}$ cellen. Hoe groot is de verdubbelingstijd?
+
+    \[ T_2 = \answer[tolerance=0.7,onlineshowanswerbutton]{30}\,\mathrm{min} \]
+
+    \begin{hint}
+        Hoeveel keer groter is het aantal cellen geworden?
+    \end{hint}
+
+    \begin{solution}\nl
+        \underline{Gegevens:} $N_0 = 2{,}0 \cdot 10^{3}$, $N = 1{,}6 \cdot 10^{4}$, $t = 90\,\mathrm{min}$
+
+        \underline{Gevraagd:} $T_2$
+
+        \underline{Oplossing:}
+        \[ \frac{N}{N_0} = \frac{1{,}6 \cdot 10^{4}}{2{,}0 \cdot 10^{3}} = 8 = 2^{3} \]
+        Er waren $3$ verdubbelingen in $90$ minuten:
+        \[ T_2 = \frac{90\,\mathrm{min}}{3} = 30\,\mathrm{min} = \boxed{1{,}8 \cdot 10^{3}\,\mathrm{s}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+\begin{exercise}
+    Cafeïne heeft in je lichaam een halveringstijd van ongeveer $5{,}0$ uur. Om $16$ uur drink je een koffie met $120\,\mathrm{mg}$ cafeïne.
+
+    \begin{question}
+        Hoeveel milligram zit er om $23$ uur nog in je lichaam?
+        \[ \answer[tolerance=1.2,onlineshowanswerbutton]{45}\,\mathrm{mg} \]
+        \begin{solution}\nl
+            \underline{Gegevens:} $N_0 = 120\,\mathrm{mg}$, $T_{1/2} = 5{,}0\,\mathrm{h}$, $t = 7{,}0\,\mathrm{h}$
+
+            \underline{Gevraagd:} $N$
+
+            \underline{Oplossing:}
+            \[ N = N_0 \cdot \left(\frac{1}{2}\right)^{t/T_{1/2}} = 120\,\mathrm{mg} \cdot \left(\frac{1}{2}\right)^{7{,}0/5{,}0} = 45\,\mathrm{mg} = \boxed{4{,}5 \cdot 10^{-5}\,\mathrm{kg}} \]
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Na hoeveel uur is er nog $10\,\mathrm{mg}$ over?
+        \[ t = \answer[tolerance=0.45,onlineshowanswerbutton]{17.9}\,\mathrm{h} \]
+        \begin{hint}
+            Zonder eerst de macht af. Welke bewerking haalt daarna de exponent naar beneden?
+        \end{hint}
+        \begin{solution}\nl
+            \underline{Gegevens:} $N_0 = 120\,\mathrm{mg}$, $N = 10\,\mathrm{mg}$, $T_{1/2} = 5{,}0\,\mathrm{h}$
+
+            \underline{Gevraagd:} $t$
+
+            \underline{Oplossing:}
+            \begin{align*}
+                \left(\frac{1}{2}\right)^{t/T_{1/2}} &= \frac{N}{N_0} = \frac{10\,\mathrm{mg}}{120\,\mathrm{mg}} = 0{,}0833 && \text{(macht afzonderen)} \\
+                \frac{t}{T_{1/2}} \cdot \log 0{,}5 &= \log 0{,}0833 && \text{(logaritme van beide leden)} \\
+                t &= T_{1/2} \cdot \frac{\log 0{,}0833}{\log 0{,}5} = 5{,}0\,\mathrm{h} \cdot 3{,}58 = 17{,}9\,\mathrm{h} = \boxed{6{,}5 \cdot 10^{4}\,\mathrm{s}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+\begin{exercise}
+    Een oplossing heeft $[\mathrm{H_3O^+}] = 2{,}5 \cdot 10^{-4}\,\mathrm{mol/L}$.
+
+    \begin{question}
+        Bereken de pH.
+        \[ \mathrm{pH} = \answer[tolerance=0.05,onlineshowanswerbutton]{3.6} \]
+        \begin{solution}\nl
+            \[ \mathrm{pH} = -\log [\mathrm{H_3O^+}] = -\log \left(2{,}5 \cdot 10^{-4}\right) = \boxed{3{,}60} \]
+            Controle: de concentratie ligt tussen $10^{-4}$ en $10^{-3}$, dus de pH ligt tussen $3$ en $4$.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Je verdunt de oplossing tot de concentratie $[\mathrm{H_3O^+}]$ $100$ keer kleiner is. Wat gebeurt er met de pH?
+
+        \begin{multipleChoice}
+            \choice{De pH wordt $100$ keer kleiner.}
+            \choice{De pH daalt met $2$.}
+            \choice[correct]{De pH stijgt met $2$.}
+            \choice{De pH stijgt met $100$.}
+        \end{multipleChoice}
+
+        \begin{solution}\nl
+            Een factor $100 = 10^{2}$ komt overeen met $2$ stappen op de logaritmische schaal. Bij een kleinere concentratie hoort een grotere pH: $5{,}60$.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+\begin{exercise}
+    Eén machine geeft op een bepaalde plaats een geluidsniveau van $80\,\mathrm{dB}$. Hoe groot is het geluidsniveau als er daar tien identieke machines tegelijk werken?
+
+    \[ L = \answer[tolerance=0.5,onlineshowanswerbutton]{90}\,\mathrm{dB} \]
+
+    \begin{hint}
+        Wat gebeurt er met de intensiteit als er tien machines werken?
+    \end{hint}
+
+    \begin{solution}\nl
+        \underline{Gegevens:} $L_1 = 80\,\mathrm{dB}$, de intensiteit wordt $10$ keer zo groot
+
+        \underline{Gevraagd:} $L$
+
+        \underline{Oplossing:} met de rekenregel voor een product:
+        \[ L = 10 \cdot \log \frac{10 \cdot I_1}{I_0} = 10 \cdot \log 10 + 10 \cdot \log \frac{I_1}{I_0} = 10\,\mathrm{dB} + 80\,\mathrm{dB} = \boxed{90\,\mathrm{dB}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+\begin{exercise}
+    De hoeveelheid van een stof daalt volgens $N = N_0 \cdot \mathrm{e}^{-k \cdot t}$ met $k = 0{,}0462\,\mathrm{h^{-1}}$. Bereken de halveringstijd.
+
+    \[ T_{1/2} = \answer[tolerance=0.3,onlineshowanswerbutton]{15.0}\,\mathrm{h} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:} $k = 0{,}0462\,\mathrm{h^{-1}}$
+
+        \underline{Gevraagd:} $T_{1/2}$
+
+        \underline{Oplossing:}
+        \[ T_{1/2} = \frac{\ln 2}{k} = \frac{0{,}693}{0{,}0462\,\mathrm{h^{-1}}} = 15{,}0\,\mathrm{h} = \boxed{5{,}40 \cdot 10^{4}\,\mathrm{s}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+\end{document}

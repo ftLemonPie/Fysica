@@ -1,0 +1,188 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Wisselspanning en de generator}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Een winding die draait in een magnetisch veld wekt een wisselspanning op. Zo werkt een generator.
+\end{abstract}
+\maketitle
+\label{ond:inductie_wisselspanning}
+
+\section{Een draaiende winding in een magnetisch veld}\label{sec:wisselspanning}
+Een winding kan draaien rond een as in een homogeen magnetisch veld, net zoals in de elektromotor, zie~\verwijs[De elektromotor]{sec:elektromotor}{lorentzkracht_winding}. Nu sturen we geen stroom door de winding: we doen ze draaien, bijvoorbeeld met een slinger, een turbine of het wiel van een fiets.
+
+Tijdens het draaien verandert de hoek $\alpha$ tussen de normaal $\vec{n}$ en het veld $\vec{B}$. Volgens $\Phi = B\cdot A\cdot\cos\alpha$, zie~\verwijs[De formule voor de magnetische flux]{eq:flux}{inductie_flux}, verandert de flux dan voortdurend. Er ontstaat dus een inductiespanning. Figuur~\ref{fig:wisselspanning} volgt de winding tijdens één omwenteling.
+
+\begin{itemize}
+    \item In stand (a) staat het vlak van de winding loodrecht op het veld ($\alpha = 0^\circ$). De flux is \textbf{maximaal}. Juist op dat moment verandert de flux bijna niet: de inductiespanning is \textbf{nul}.
+    \item In stand (b) ligt het vlak evenwijdig met het veld ($\alpha = 90^\circ$). De flux is \textbf{nul}, maar ze verandert op dat moment het \textbf{snelst}: de inductiespanning is maximaal.
+    \item In stand (c) is de flux opnieuw maximaal in grootte, maar de veldlijnen gaan nu langs de andere kant door de winding: $\Phi$ is negatief.
+    \item In stand (d) is de flux nul en verandert ze het snelst, maar in de andere zin dan in (b). De inductiespanning is maximaal en heeft het \textbf{omgekeerde teken}.
+\end{itemize}
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.95\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \def\stap{3.0}
+            \foreach \alf/\nr [count=\i from 0] in {0/(a), 90/(b), 180/(c), 270/(d)}{
+                \begin{scope}[xshift=\i*\stap cm]
+                    \foreach \y in {-0.9,-0.3,0.3,0.9}{\draw[Mveldlijn] (-1.2,\y) -- (1.2,\y);}
+                    \draw[line width=1.4pt, gray!70!black] (\alf+90:0.9) -- (\alf-90:0.9);
+                    \fill[red!70!black] (\alf+90:0.9) circle (0.9mm);
+                    \fill (0,0) circle (0.6mm);
+                    \draw[-{Latex}, thick] (0,0) -- (\alf:0.7);
+                    \node at (0,-1.35) {\nr};
+                \end{scope}
+            }
+            \node[teal!100!black, above] at (1.05,0.9) {$\vec{B}$};
+            \node[font=\small, fill=white, inner sep=1pt] at (0.75,-0.3) {$\vec{n}$};
+            \draw[-{Latex}, thick, black!60] (10.6,0) ++(-60:0.35) arc (-60:240:0.35);
+            \node[font=\small, black!60] at (10.6,-0.65) {draaizin};
+            % grafieken
+            \begin{scope}[yshift=-3.0cm]
+                \draw[->, black!50] (-0.2,0) -- (13.0,0) node[right, black]{$t$};
+                \draw[->, black!50] (0,-0.9) -- (0,1.0) node[above, black]{$\Phi$};
+                \draw[thick, orange!80!black] plot[domain=0:12, samples=80, smooth] (\x,{0.75*cos(\x*30)});
+                \foreach \x in {0,3,6,9,12}{\draw[black!40, dashed] (\x,-0.8) -- (\x,0.8);}
+            \end{scope}
+            \begin{scope}[yshift=-5.2cm]
+                \draw[->, black!50] (-0.2,0) -- (13.0,0) node[right, black]{$t$};
+                \draw[->, black!50] (0,-0.9) -- (0,1.0) node[above, black]{$U_i$};
+                \draw[thick, red!70!black] plot[domain=0:12, samples=80, smooth] (\x,{0.75*sin(\x*30)});
+                \foreach \x in {0,3,6,9,12}{\draw[black!40, dashed] (\x,-0.8) -- (\x,0.8);}
+                \foreach \x/\l in {0/0, 3/\frac{T}{4}, 6/\frac{T}{2}, 9/\frac{3T}{4}, 12/T}{\node[below, font=\small] at (\x,-0.9) {$\l$};}
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{Een winding draait met constante snelheid in een homogeen veld naar rechts, bekeken langs de draaias. Het rode bolletje toont één zijde van de winding, de pijl is de normaal $\vec{n}$. Onder elke stand staat het bijbehorende moment in de grafieken van de flux $\Phi$ en de inductiespanning $U_i$. $T$ is de tijd van één omwenteling.}
+    \label{fig:wisselspanning}
+\end{figure}
+%---------------------------
+
+De flux volgt een cosinus, de spanning een sinus. De spanning is groot waar de grafiek van de flux steil is, en nul waar die grafiek een top of een dal heeft. Dat is precies wat de wet van Faraday zegt: de spanning hangt af van hoe \textbf{snel} de flux verandert, niet van hoe groot ze is.
+
+\begin{definition}[foldable=true,title={Wisselspanning}]\nl
+    Een spanning die periodiek van teken wisselt, heet een \textbf{wisselspanning}. Bij een draaiende winding in een homogeen veld is ze \textbf{sinusvormig}.
+    \begin{itemize}
+        \item De \textbf{periode} $T$ is de tijd van één volledige schommeling (één omwenteling van de winding).
+        \item De \textbf{frequentie} $f = \dfrac{1}{T}$ is het aantal schommelingen per seconde, in hertz ($\mathrm{Hz}$).
+    \end{itemize}
+    Het elektriciteitsnet in Europa levert een wisselspanning met een frequentie van $50\,\mathrm{Hz}$.
+\end{definition}
+
+De grootste waarde van de spanning (de \textbf{amplitude}) wordt groter als de winding sneller draait, als het veld sterker is, als de oppervlakte groter is en als je meer windingen gebruikt.
+
+\begin{question}
+    Een winding draait in een homogeen magnetisch veld. In welke stand is de inductiespanning maximaal?
+
+    \begin{multipleChoice}
+        \choice{als het vlak van de winding loodrecht op het veld staat, want dan is de flux maximaal}
+        \choice[correct]{als het vlak van de winding evenwijdig met het veld ligt, want dan verandert de flux het snelst}
+        \choice{de spanning is in elke stand even groot, want de winding draait met constante snelheid}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De inductiespanning hangt af van hoe snel de flux verandert. Ligt het vlak evenwijdig met het veld, dan is de flux nul, maar ze verandert het snelst (de grafiek van $\Phi$ is daar het steilst).
+    \end{solution}
+\end{question}
+
+\begin{remark}[expandable=true,title={Extra: de formule voor de wisselspanning}]\nl
+    Draait een spoel met $N$ windingen met constante snelheid, dan noemen we $\omega = 2\pi f$ de \textbf{hoeksnelheid} (in $\mathrm{rad/s}$). De hoek is dan $\alpha = \omega\cdot t$ en de flux door één winding $\Phi = B\cdot A\cdot\cos(\omega t)$. Met wiskunde die je later ziet (afgeleiden), vind je de ogenblikkelijke inductiespanning:
+    \[
+        U_i(t) = N\cdot B\cdot A\cdot\omega\cdot\sin(\omega t)
+    \]
+    De amplitude is $U_{max} = N\cdot B\cdot A\cdot\omega$.
+
+    \textbf{Voorbeeld.} Een spoel met $200$ windingen van $10\,\mathrm{cm}$ op $10\,\mathrm{cm}$ draait met een frequentie van $50\,\mathrm{Hz}$ in een veld van $0{,}15\,\mathrm{T}$. Dan is
+    \[
+        U_{max} = 200\cdot 0{,}15\,\mathrm{T}\cdot 0{,}010\,\mathrm{m^2}\cdot 2\pi\cdot 50\,\mathrm{Hz} = 94\,\mathrm{V}
+    \]
+\end{remark}
+
+\section{De generator}\label{sec:generator}
+Een \textbf{generator} (of dynamo) zet bewegingsenergie om in elektrische energie met behulp van elektromagnetische inductie. Hij bestaat uit twee delen, zie figuur~\ref{fig:generator}.
+\begin{itemize}
+    \item De \textbf{rotor} is het deel dat draait.
+    \item De \textbf{stator} is het deel dat stilstaat.
+\end{itemize}
+In het eenvoudigste model draait een spoel (de rotor) tussen de polen van een magneet (de stator). Om de spanning naar buiten te brengen terwijl de spoel draait, zijn de uiteinden van de spoel verbonden met twee \textbf{sleepringen}. Daarop schuren twee vaste contacten, de \textbf{borstels}. Zo draaien de draden van de spoel niet in de knoop en levert de generator een wisselspanning aan de lamp.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.9\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            % polen
+            \fill[red!75!black] (-3.2,-0.8) rectangle (-2.2,1.4);
+            \node[white, font=\bfseries] at (-2.7,0.3) {N};
+            \fill[gray!25] (2.2,-0.8) rectangle (3.2,1.4);
+            \draw (2.2,-0.8) rectangle (3.2,1.4);
+            \node[font=\bfseries] at (2.7,0.3) {Z};
+            \foreach \y in {-0.4,0.3,1.0}{\draw[Mveldlijn] (-2.2,\y) -- (2.2,\y);}
+            % as
+            \draw[black!60, dashed] (0,1.5) -- (0,-2.6);
+            % winding
+            \draw[line width=1.6pt, orange!80!black] (-0.12,-0.2) -- (-1.0,-0.2) -- (-1.0,1.25) -- (0.85,1.25) -- (0.85,-0.2) -- (0.12,-0.2);
+            % sleepringen en aansluitingen
+            \draw[thick, fill=gray!15] (0,-1.4) ellipse (0.5 and 0.14);
+            \draw[thick, fill=gray!15] (0,-2.1) ellipse (0.5 and 0.14);
+            \draw[line width=1pt, orange!80!black] (-0.12,-0.2) -- (-0.12,-1.27);
+            \draw[line width=1pt, orange!80!black] (0.12,-0.2) -- (0.12,-1.97);
+            % borstels en kring
+            \fill[black!70] (0.5,-1.52) rectangle (0.8,-1.28);
+            \fill[black!70] (0.5,-2.22) rectangle (0.8,-1.98);
+            \draw (0.8,-1.4) -- (2.6,-1.4) -- (2.6,-1.55);
+            \draw (0.8,-2.1) -- (2.6,-2.1) -- (2.6,-1.95);
+            \draw[fill=yellow!40] (2.6,-1.75) circle (0.2);
+            \draw (2.46,-1.89) -- (2.74,-1.61) (2.46,-1.61) -- (2.74,-1.89);
+            \draw[-{Latex}, thick, black!60] (0,-2.6) ++(200:0.4 and 0.12) arc (200:520:0.4 and 0.12);
+            % labels
+            \node[font=\small, anchor=west] at (3.4,1.1) {stator (magneet)};
+            \node[font=\small, orange!80!black] at (-0.1,1.65) {rotor (spoel)};
+            \node[font=\small, anchor=east] at (-0.6,-1.75) {sleepringen};
+            \node[font=\small, anchor=west] at (0.85,-1.05) {borstels};
+            \node[font=\small, anchor=west] at (2.9,-1.75) {lamp};
+        \end{tikzpicture}
+    \end{center}
+    \caption{Eenvoudig model van een wisselstroomgenerator. De spoel draait tussen de polen van een magneet. Via de sleepringen en de borstels gaat de wisselspanning naar de lamp.}
+    \label{fig:generator}
+\end{figure}
+%---------------------------
+
+\begin{remark}[expandable=true,title={Generator en elektromotor}]\nl
+    Een generator en een elektromotor zijn op dezelfde manier gebouwd: een spoel die kan draaien in een magnetisch veld, zie~\verwijs[De elektromotor]{sec:elektromotor}{lorentzkracht_winding}. Het verschil zit in de energieomzetting.
+    \begin{itemize}
+        \item Een \textbf{elektromotor} zet elektrische energie om in bewegingsenergie (de lorentzkracht doet de spoel draaien).
+        \item Een \textbf{generator} zet bewegingsenergie om in elektrische energie (de draaiende spoel wekt een inductiespanning op).
+    \end{itemize}
+    Een elektrische wagen gebruikt dat: bij het remmen werkt de motor als generator en laadt hij de batterij op.
+\end{remark}
+
+%---------------------------
+\begin{example}[foldable=true,title={Fietsdynamo en alternator}]\nl
+    \begin{itemize}
+        \item In een \textbf{fietsdynamo} draait een kleine magneet (de rotor) in een vaste spoel (de stator). Ook zo verandert de flux door de spoel. Hoe sneller je fietst, hoe feller de lamp brandt.
+        \item De \textbf{alternator} in een auto wordt aangedreven door de motor en laadt de batterij op tijdens het rijden.
+    \end{itemize}
+\end{example}
+%---------------------------
+
+Bijna alle elektrische energie die we gebruiken, komt uit grote generatoren in elektriciteitscentrales, zie~\verwijs[Elektriciteitscentrales]{sec:centrales}{inductie_toepassingen}.
+
+\begin{remark}[expandable=true,title={Extra: de transformator}]\nl
+    Een \textbf{transformator} bestaat uit twee spoelen rond dezelfde ijzeren kern: de \textbf{primaire spoel} met $N_p$ windingen en de \textbf{secundaire spoel} met $N_s$ windingen. Een wisselspanning $U_p$ over de primaire spoel maakt een veranderend magnetisch veld in de kern. De kern leidt dat veld door de secundaire spoel, waar het een wisselspanning $U_s$ opwekt. In een ideale transformator geldt:
+    \[
+        \frac{U_s}{U_p} = \frac{N_s}{N_p}
+    \]
+    Met meer windingen aan de secundaire kant wordt de spanning groter, met minder windingen kleiner. Een transformator werkt \textbf{enkel met wisselspanning}: een constante stroom maakt een constant veld en wekt niets op.
+
+    \textbf{Voorbeeld.} Een lader moet $12\,\mathrm{V}$ maken uit de netspanning van $230\,\mathrm{V}$. De primaire spoel heeft $1150$ windingen. Dan heeft de secundaire spoel $N_s = 1150\cdot\dfrac{12\,\mathrm{V}}{230\,\mathrm{V}} = 60$ windingen.
+
+    Op het hoogspanningsnet transporteert men elektrische energie bij zeer hoge spanning (tot $380\,\mathrm{kV}$). De stroom is dan klein en er gaat minder energie verloren als warmte in de kabels. Transformatoren verhogen de spanning bij de centrale en verlagen ze weer dicht bij de gebruiker.
+\end{remark}
+
+\end{document}

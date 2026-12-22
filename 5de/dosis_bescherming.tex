@@ -1,0 +1,74 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Bescherming tegen straling}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Hoe je de dosis klein houdt met tijd, afstand en afscherming. Het verschil tussen bestraling en besmetting.
+\end{abstract}
+\maketitle
+\label{ond:dosis_bescherming}
+
+\section{Tijd, afstand en afscherming}\label{sec:tijd-afstand-afscherming}
+Wie met straling werkt, volgt een eenvoudige regel: hou de dosis zo laag als redelijkerwijs mogelijk is. Daarvoor zijn er drie middelen.
+
+\begin{proposition}[foldable=true,title={Drie manieren om je te beschermen}]\nl
+    \begin{itemize}
+        \item \textbf{Tijd}: hoe korter je bij een bron blijft, hoe kleiner de dosis. Bij een constant dosistempo is de dosis evenredig met de tijd.
+        \item \textbf{Afstand}: hoe verder je van een bron staat, hoe kleiner het dosistempo. De straling verspreidt zich in alle richtingen, dus op grotere afstand valt er minder straling op je lichaam.
+        \item \textbf{Afscherming}: zet materiaal tussen jezelf en de bron. Welk materiaal je nodig hebt, hangt af van de soort straling.
+    \end{itemize}
+\end{proposition}
+
+Voor de afscherming gebruik je wat je weet over het doordringend vermogen, zie~\verwijs[Ioniserend en doordringend vermogen]{fig:afscherming}{radioactiviteit_eigenschappen}.
+\begin{itemize}
+    \item \textbf{Alfastraling} wordt al door een blad papier of de buitenste laag van de huid tegengehouden.
+    \item \textbf{Bètastraling} houd je tegen met enkele millimeter aluminium of een plaat kunststof.
+    \item \textbf{Gammastraling} en röntgenstraling verzwak je met zware materialen zoals lood of met dikke lagen beton. Bij een röntgenfoto krijg je een loden schort over de organen die niet in beeld moeten komen. De radioloog gaat tijdens de opname achter een afgeschermde wand staan.
+\end{itemize}
+
+\begin{example}[foldable=true,title={Tijd en afstand in het ziekenhuis}]\nl
+    Een patiënt kreeg een behandeling met jodium-131 en zendt zelf gammastraling uit. Het verplegend personeel blijft daarom zo kort mogelijk in de kamer (tijd), blijft op enkele meter van het bed als het kan (afstand) en de kamer heeft dikke muren (afscherming). Bezoek is beperkt, zeker voor zwangere vrouwen en kinderen.
+\end{example}
+
+\begin{question}
+    Een laborant werkt met een bètastraler. Welke maatregel helpt het minst?
+
+    \begin{multipleChoice}
+        \choice{een plaat kunststof van een centimeter dik tussen bron en lichaam}
+        \choice{de bron met een lange tang hanteren}
+        \choice{het werk zo snel mogelijk afronden}
+        \choice[correct]{een mondmasker van papier dragen bij het hanteren van de gesloten bron}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Afscherming, afstand en tijd helpen alle drie. Een papieren masker houdt bètastraling niet tegen en heeft bij een gesloten bron ook geen zin: er komt geen radioactieve stof vrij die je kan inademen.
+    \end{solution}
+\end{question}
+
+\begin{example}[expandable=true,title={Extra: de kwadratenwet}]\nl
+    Een kleine bron zendt gammastraling uit in alle richtingen. Op een afstand $r$ is de straling verdeeld over een boloppervlak $4\pi r^2$. Op een twee keer zo grote afstand is dat oppervlak vier keer zo groot. Zolang de lucht weinig straling tegenhoudt, geldt dus
+    \[
+        \text{dosistempo} \sim \frac{1}{r^2}
+    \]
+    Op $1{,}0\,\mathrm{m}$ van een bron is het dosistempo $40\,\mathrm{\mu Sv/h}$. Op $3{,}0\,\mathrm{m}$ is het
+    \[
+        40\,\mathrm{\mu Sv/h} \cdot \left(\frac{1{,}0\,\mathrm{m}}{3{,}0\,\mathrm{m}}\right)^2 = 4{,}4\,\mathrm{\mu Sv/h}
+    \]
+    Twee stappen achteruit maken al een groot verschil.
+\end{example}
+
+\section{Bestraling en besmetting}\label{sec:bestraling-besmetting}
+\begin{definition}[expandable=true,title={Extra: bestraling en besmetting}]\nl
+    \begin{itemize}
+        \item Bij \textbf{bestraling} neemt je lichaam straling op van een bron die zich buiten het lichaam bevindt. De bestraling stopt zodra je ver genoeg van de bron gaat of ze afschermt. Je wordt er zelf niet radioactief van.
+        \item Bij \textbf{besmetting} komt de radioactieve stof zelf op of in je lichaam: op de huid of de kleren (uitwendig), of door inademen, eten of drinken (inwendig). De straling gaat dan door, ook als je weggaat. De stof moet verwijderd worden: kleren uittrekken, de huid wassen. Een inwendige besmetting verdwijnt alleen door radioactief verval of doordat het lichaam de stof uitscheidt.
+    \end{itemize}
+\end{definition}
+
+\begin{remark}[title={Jodiumtabletten}]\nl
+    Bij een kernongeval kan radioactief jodium-131 vrijkomen. Het lichaam stapelt jodium op in de schildklier. Wie op tijd een tablet met gewoon, niet-radioactief jodium inneemt, verzadigt de schildklier. Het radioactieve jodium wordt dan niet meer opgenomen en het lichaam scheidt het uit. Zo voorkom je een inwendige besmetting van de schildklier. In België kan je bij de apotheek gratis jodiumtabletten krijgen.
+\end{remark}
+
+\end{document}

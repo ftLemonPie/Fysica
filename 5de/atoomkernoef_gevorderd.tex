@@ -1,0 +1,233 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Vraagstukken atoomkern: bindingsenergie, fusie en splijting}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Massadeficit, bindingsenergie en specifieke bindingsenergie berekenen, en de energie bij kernsplijting en kernfusie.
+\end{abstract}
+\maketitle
+
+\section{Bindingsenergie}
+Gebruik de massa's uit de appendix, zie~\verwijs[Tabel met nucliden]{app:gegevens_nucliden}{appendix_gegevens_nucliden}, met $m_p = 1{,}007276\,\mathrm{u}$, $m_n = 1{,}008665\,\mathrm{u}$ en $m_e = 0{,}000549\,\mathrm{u}$. Reken met alle decimalen.
+
+%———————————————————————————————————————
+% GEVORDERD 1: Li-7
+\begin{exercise}
+    Lithium-7 wordt gebruikt in batterijen. De atoommassa van $\ce{^{7}_{3}Li}$ is $7{,}016003\,\mathrm{u}$.
+
+    \begin{question}
+        Bereken het massadeficit van Li-7.
+        \[ \Delta m = \answer[tolerance=0.001,onlineshowanswerbutton]{0.042132} \, \mathrm{u} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & Z = 3 & & N = 7 - 3 = 4 & & m_{\text{atoom}} = 7{,}016003\,\mathrm{u}
+            \end{align*}
+
+            \underline{Gevraagd:} $\Delta m$
+
+            \underline{Oplossing:} Omdat de atoommassa ook de elektronen bevat, tellen we bij elk proton een elektron op.
+            \begin{align*}
+                \Delta m &= Z \cdot (m_p + m_e) + N \cdot m_n - m_{\text{atoom}}\\
+                &= 3 \cdot 1{,}007825\,\mathrm{u} + 4 \cdot 1{,}008665\,\mathrm{u} - 7{,}016003\,\mathrm{u}\\
+                &= 3{,}023475\,\mathrm{u} + 4{,}034660\,\mathrm{u} - 7{,}016003\,\mathrm{u} = \boxed{0{,}042132\,\mathrm{u}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Bereken de bindingsenergie en de specifieke bindingsenergie van Li-7.
+        \[ E_b = \answer[tolerance=1,onlineshowanswerbutton]{39.25} \, \mathrm{MeV} \qquad \mathrm{SBE} = \answer[tolerance=0.1,onlineshowanswerbutton]{5.607} \, \mathrm{MeV} \]
+
+        \begin{solution}\nl
+            \underline{Oplossing:} Een massa van $1\,\mathrm{u}$ komt overeen met $931{,}5\,\mathrm{MeV}$.
+            \begin{align*}
+                E_b &= 0{,}042132\,\mathrm{u} \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}} = \boxed{39{,}25\,\mathrm{MeV}}\\
+                \mathrm{SBE} &= \frac{E_b}{A} = \frac{39{,}25\,\mathrm{MeV}}{7} = \boxed{5{,}607\,\mathrm{MeV}}
+            \end{align*}
+            Li-7 is veel minder stevig gebonden dan He-4 ($7{,}075\,\mathrm{MeV}$ per nucleon).
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEVORDERD 2: U-235
+\begin{exercise}
+    Bereken de bindingsenergie en de specifieke bindingsenergie van uranium-235. Controleer met de SBE-grafiek.
+
+    \[ E_b = \answer[tolerance=40,onlineshowanswerbutton]{1783.88} \, \mathrm{MeV} \qquad \mathrm{SBE} = \answer[tolerance=0.2,onlineshowanswerbutton]{7.591} \, \mathrm{MeV} \]
+
+    \begin{hint}
+        Zoek de atoommassa van U-235 in de tabel met nucliden. Hoeveel neutronen heeft de kern?
+    \end{hint}
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & Z = 92 & & N = 235 - 92 = 143 & & m_{\text{atoom}} = 235{,}043928\,\mathrm{u}
+        \end{align*}
+
+        \underline{Gevraagd:} $E_b$ en SBE
+
+        \underline{Oplossing:}
+        \begin{align*}
+            \Delta m &= 92 \cdot 1{,}007825\,\mathrm{u} + 143 \cdot 1{,}008665\,\mathrm{u} - 235{,}043928\,\mathrm{u}\\
+            &= 92{,}719900\,\mathrm{u} + 144{,}239095\,\mathrm{u} - 235{,}043928\,\mathrm{u} = 1{,}915067\,\mathrm{u}\\
+            E_b &= 1{,}915067\,\mathrm{u} \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}} = \boxed{1783{,}88\,\mathrm{MeV}}\\
+            \mathrm{SBE} &= \frac{1783{,}88\,\mathrm{MeV}}{235} = \boxed{7{,}591\,\mathrm{MeV}}
+        \end{align*}
+        Op de grafiek lees je bij $A = 235$ ongeveer $7{,}6\,\mathrm{MeV}$ af: dat klopt.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+\section{Kernsplijting en kernfusie}
+
+%———————————————————————————————————————
+% GEVORDERD 3: splijting Sr-94 + Xe-140
+\begin{exercise}
+    Bereken de energie die vrijkomt bij de splijting
+    \[ \ce{^{235}_{92}U} + \ce{^{1}_{0}n} \rightarrow \ce{^{94}_{38}Sr} + \ce{^{140}_{54}Xe} + 2\,\ce{^{1}_{0}n} \]
+
+    \[ Q = \answer[tolerance=5,onlineshowanswerbutton]{184.68} \, \mathrm{MeV} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & m_{\mathrm{U}} = 235{,}043928\,\mathrm{u} & & m_{\mathrm{Sr}} = 93{,}915356\,\mathrm{u} & & m_{\mathrm{Xe}} = 139{,}921646\,\mathrm{u} & & m_n = 1{,}008665\,\mathrm{u}
+        \end{align*}
+
+        \underline{Gevraagd:} $Q$
+
+        \underline{Oplossing:} We vergelijken de totale massa voor en na de reactie.
+        \begin{align*}
+            m_{\text{voor}} &= 235{,}043928\,\mathrm{u} + 1{,}008665\,\mathrm{u} = 236{,}052593\,\mathrm{u}\\
+            m_{\text{na}} &= 93{,}915356\,\mathrm{u} + 139{,}921646\,\mathrm{u} + 2 \cdot 1{,}008665\,\mathrm{u} = 235{,}854332\,\mathrm{u}\\
+            Q &= (236{,}052593\,\mathrm{u} - 235{,}854332\,\mathrm{u}) \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}} = 0{,}198261\,\mathrm{u} \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}} = \boxed{184{,}68\,\mathrm{MeV}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEVORDERD 4: controle met bindingsenergie
+\begin{exercise}
+    Bij de splijting $\ce{^{235}_{92}U} + \ce{^{1}_{0}n} \rightarrow \ce{^{141}_{56}Ba} + \ce{^{92}_{36}Kr} + 3\,\ce{^{1}_{0}n}$ komt $173{,}28\,\mathrm{MeV}$ vrij, zie~\verwijs[Kernfusie en kernsplijting]{sec:kernsplijting}{atoomkern_fusie_splijting}. De bindingsenergie van U-235 is $1783{,}88\,\mathrm{MeV}$, van Ba-141 $1173{,}99\,\mathrm{MeV}$ en van Kr-92 $783{,}17\,\mathrm{MeV}$. Toon aan dat je dezelfde energie vindt met de bindingsenergieën.
+
+    \[ Q = \answer[tolerance=5,onlineshowanswerbutton]{173.28} \, \mathrm{MeV} \]
+
+    \begin{hint}
+        Losse neutronen hebben geen bindingsenergie. Hoeveel steviger zijn de nucleonen na de splijting gebonden?
+    \end{hint}
+
+    \begin{solution}\nl
+        De energie die vrijkomt, is de toename van de totale bindingsenergie:
+        \begin{align*}
+            Q &= E_{b,\mathrm{Ba}} + E_{b,\mathrm{Kr}} - E_{b,\mathrm{U}} = 1173{,}99\,\mathrm{MeV} + 783{,}17\,\mathrm{MeV} - 1783{,}88\,\mathrm{MeV} = \boxed{173{,}28\,\mathrm{MeV}}
+        \end{align*}
+        Dat is hetzelfde resultaat als met de massa's: beide methodes zijn gelijkwaardig.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEVORDERD 5: fusie D + He-3
+\begin{exercise}
+    In sommige fusiereactoren wil men deuterium laten versmelten met helium-3:
+    \[ \ce{^{2}_{1}H} + \ce{^{3}_{2}He} \rightarrow \ce{^{4}_{2}He} + \ce{^{1}_{1}H} \]
+    Bereken de energie die vrijkomt.
+
+    \[ Q = \answer[tolerance=0.5,onlineshowanswerbutton]{18.35} \, \mathrm{MeV} \]
+
+    \begin{hint}
+        Het proton dat vrijkomt, noteren we hier als waterstofkern. Omdat er links en rechts evenveel elektronen zijn, mag je de atoommassa van H-1 gebruiken.
+    \end{hint}
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & m_{\mathrm{D}} = 2{,}014102\,\mathrm{u} & & m_{\mathrm{He\text{-}3}} = 3{,}016029\,\mathrm{u} & & m_{\mathrm{He\text{-}4}} = 4{,}002603\,\mathrm{u} & & m_{\mathrm{H}} = 1{,}007825\,\mathrm{u}
+        \end{align*}
+
+        \underline{Gevraagd:} $Q$
+
+        \underline{Oplossing:}
+        \begin{align*}
+            m_{\text{voor}} &= 2{,}014102\,\mathrm{u} + 3{,}016029\,\mathrm{u} = 5{,}030131\,\mathrm{u}\\
+            m_{\text{na}} &= 4{,}002603\,\mathrm{u} + 1{,}007825\,\mathrm{u} = 5{,}010428\,\mathrm{u}\\
+            Q &= 0{,}019703\,\mathrm{u} \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}} = \boxed{18{,}35\,\mathrm{MeV}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEVORDERD 6: endo-energetisch
+\begin{exercise}
+    Kan een koolstof-12-kern spontaan uiteenvallen in drie heliumkernen ($\ce{^{12}_{6}C} \rightarrow 3\,\ce{^{4}_{2}He}$)? Bereken $Q$ en besluit.
+
+    \[ Q = \answer[tolerance=0.2,onlineshowanswerbutton]{-7.27} \, \mathrm{MeV} \]
+
+    De reactie is \wordChoice{\choice{exo-energetisch}\choice[correct]{endo-energetisch}}.
+
+    \begin{solution}\nl
+        \begin{align*}
+            m_{\text{voor}} &= 12{,}000000\,\mathrm{u} \qquad m_{\text{na}} = 3 \cdot 4{,}002603\,\mathrm{u} = 12{,}007809\,\mathrm{u}\\
+            Q &= (12{,}000000\,\mathrm{u} - 12{,}007809\,\mathrm{u}) \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}} = \boxed{-7{,}27\,\mathrm{MeV}}
+        \end{align*}
+        $Q$ is negatief: de reactie is endo-energetisch en gebeurt niet vanzelf. Je moet minstens $7{,}27\,\mathrm{MeV}$ toevoegen, bijvoorbeeld met een foton met veel energie. In sterren gebeurt het omgekeerde: drie heliumkernen versmelten tot koolstof en daarbij komt energie vrij.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEVORDERD 7: per kg brandstof
+\begin{exercise}
+    Bij elke splijting van een U-235-kern komt gemiddeld ongeveer $173{,}28\,\mathrm{MeV}$ vrij, zoals in het voorbeeld met barium en krypton. Bij het verbranden van $1\,\mathrm{kg}$ steenkool komt ongeveer $29\,\mathrm{MJ}$ vrij.
+
+    \begin{question}
+        Hoeveel kernen zitten er in $1{,}0\,\mathrm{kg}$ uranium-235?
+        \[ N = \answer[tolerance=0.06,onlineshowanswerbutton]{2.56} \cdot 10^{24} \]
+
+        \begin{hint}
+            Zet eerst de massa van één U-235-atoom om naar kilogram.
+        \end{hint}
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & m = 1{,}0\,\mathrm{kg} & & m_{\mathrm{U}} = 235{,}043928\,\mathrm{u} & & 1\,\mathrm{u} = 1{,}66054 \cdot 10^{-27}\,\mathrm{kg}
+            \end{align*}
+
+            \underline{Gevraagd:} $N$
+
+            \underline{Oplossing:} De massa van één atoom is
+            \begin{align*}
+                m_{\mathrm{U}} &= 235{,}043928 \cdot 1{,}66054 \cdot 10^{-27}\,\mathrm{kg} = 3{,}90300 \cdot 10^{-25}\,\mathrm{kg}\\
+                N &= \frac{m}{m_{\mathrm{U}}} = \frac{1{,}0\,\mathrm{kg}}{3{,}90300 \cdot 10^{-25}\,\mathrm{kg}} = \boxed{2{,}56 \cdot 10^{24}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Bereken de energie die vrijkomt als al die kernen splijten, in joule. Hoeveel kilogram steenkool levert dezelfde energie?
+        \[ E = \answer[tolerance=0.2,onlineshowanswerbutton]{7.1} \cdot 10^{13} \, \mathrm{J} \qquad m_{\text{steenkool}} = \answer[tolerance=0.06,onlineshowanswerbutton]{2.4} \cdot 10^{6} \, \mathrm{kg} \]
+
+        \begin{solution}\nl
+            \underline{Oplossing:} Eerst in MeV, dan omzetten naar joule met $1\,\mathrm{MeV} = 1{,}60 \cdot 10^{-13}\,\mathrm{J}$.
+            \begin{align*}
+                E &= N \cdot Q = 2{,}56 \cdot 10^{24} \cdot 173{,}28\,\mathrm{MeV} = 4{,}44 \cdot 10^{26}\,\mathrm{MeV}\\
+                &= 4{,}44 \cdot 10^{26} \cdot 1{,}60 \cdot 10^{-13}\,\mathrm{J} = \boxed{7{,}1 \cdot 10^{13}\,\mathrm{J}}\\
+                m_{\text{steenkool}} &= \frac{7{,}1 \cdot 10^{13}\,\mathrm{J}}{29 \cdot 10^{6}\,\mathrm{J/kg}} = \boxed{2{,}4 \cdot 10^{6}\,\mathrm{kg}}
+            \end{align*}
+            Eén kilogram U-235 levert evenveel energie als ongeveer $2400$ ton steenkool, een trein van tientallen wagons.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+\end{document}

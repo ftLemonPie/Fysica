@@ -1,0 +1,129 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Toepassingen van elektromagnetische inductie}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Microfoon, pick-up, detectielus, fietscomputer, draadloos laden en elektriciteitscentrales: overal wekt een veranderend magnetisch veld een spanning op.
+\end{abstract}
+\maketitle
+\label{ond:inductie_toepassingen}
+
+\section{Inductie in het dagelijks leven}\label{sec:toepassingen-inductie}
+Elke toepassing in dit onderdeel werkt volgens hetzelfde principe: \textbf{het magnetisch veld door een spoel verandert, dus ontstaat er in die spoel een spanning}, zie~\verwijs[De proeven van Faraday]{sec:proef-inductie}{inductie_verschijnsel}. Bij elke toepassing kan je je dus afvragen: waar zit de spoel en waardoor verandert het veld erin?
+
+%---------------------------
+\begin{example}[foldable=true,title={De dynamische microfoon}]\nl
+    Een dynamische microfoon is gebouwd als een luidspreker, zie~\verwijs[Toepassing: de luidspreker]{sec:luidspreker}{lorentzkracht_geleider}: een licht membraan met een spoeltje, dat rond een vaste magneet kan bewegen.
+    \begin{itemize}
+        \item Geluid is een drukgolf in de lucht. Die doet het membraan en het spoeltje heen en weer trillen.
+        \item Het spoeltje beweegt ten opzichte van de magneet. Het veld door het spoeltje verandert voortdurend.
+        \item Er ontstaat een kleine wisselspanning die het ritme van het geluid volgt. Een versterker maakt die spanning groter.
+    \end{itemize}
+    Een microfoon werkt dus als een omgekeerde luidspreker: geluid wordt een elektrisch signaal in plaats van omgekeerd.
+\end{example}
+%---------------------------
+
+%---------------------------
+\begin{example}[foldable=true,title={De pick-up van een elektrische gitaar}]\nl
+    Onder de stalen snaren van een elektrische gitaar zit een \textbf{pick-up}: een kleine permanente magneet met een spoel errond.
+    \begin{itemize}
+        \item De magneet magnetiseert het stukje snaar erboven. Dat stukje snaar wordt zelf een klein magneetje.
+        \item Als de snaar trilt, beweegt dat magneetje op en neer boven de spoel. Het veld door de spoel verandert.
+        \item In de spoel ontstaat een wisselspanning met dezelfde frequentie als de trillende snaar. Die gaat naar de versterker.
+    \end{itemize}
+    Daarom werkt een pick-up niet met nylon snaren: die worden niet gemagnetiseerd.
+\end{example}
+%---------------------------
+
+%---------------------------
+\begin{example}[foldable=true,title={De detectielus in de weg}]\nl
+    Aan verkeerslichten en slagbomen zie je soms rechthoekige zaagsneden in het asfalt. Daarin ligt een \textbf{detectielus}: een spoel met enkele grote windingen.
+    \begin{itemize}
+        \item Door de lus loopt een wisselstroom. Die maakt een magnetisch veld dat voortdurend verandert.
+        \item Rijdt een wagen over de lus, dan beïnvloedt de metalen bodem van de wagen dat veld (er ontstaan stromen in het metaal, die zelf een veld maken).
+        \item De elektronica meet dat het veld in de lus anders is en geeft een signaal: er staat een wagen. Het verkeerslicht springt op groen of de slagboom gaat open.
+    \end{itemize}
+    Een fiets bevat weinig metaal. Daarom reageert een detectielus vaak niet op fietsers.
+\end{example}
+%---------------------------
+
+%---------------------------
+\begin{example}[foldable=true,title={De fietscomputer}]\nl
+    Een fietscomputer meet je snelheid zonder batterij in de sensor, zie figuur~\ref{fig:fietscomputer}.
+    \begin{itemize}
+        \item Op een spaak van het voorwiel zit een klein magneetje. Op de vork zit een sensor met een spoeltje.
+        \item Telkens als het magneetje voorbij de sensor schiet, verandert het veld door het spoeltje heel snel. Er ontstaat een korte \textbf{spanningspuls}.
+        \item Elke puls betekent één omwenteling van het wiel. De computer kent de omtrek van het wiel en meet de tijd tussen twee pulsen. Daaruit berekent hij de snelheid en de afgelegde afstand.
+    \end{itemize}
+
+    \begin{center}
+        \begin{tikzpicture}
+            \draw[line width=2pt, black!70] (0,0) circle (1.6);
+            \foreach \a in {0,30,...,330}{\draw[black!40] (0,0) -- (\a:1.55);}
+            \fill[black!70] (0,0) circle (0.12);
+            % vork
+            \draw[line width=2.5pt, gray!60] (0,0) -- (1.0,2.6);
+            % magneet op spaak
+            \fill[red!75!black, rotate around={30:(0,0)}] (0.85,-0.08) rectangle (1.15,0.08);
+            % sensor op vork
+            \fill[gray!25, draw=black] (0.22,0.95) rectangle (0.62,1.3);
+            \foreach \y in {1.03,1.12,1.21}{\draw[red!60!black] (0.27,\y) -- (0.57,\y);}
+            % kabel naar scherm
+            \draw[thick, black!60] (0.42,1.3) .. controls (0.6,2.2) and (1.6,2.7) .. (2.3,2.7);
+            \draw[thick, fill=gray!10] (2.3,2.45) rectangle (3.7,2.95);
+            \node[font=\footnotesize] at (3.0,2.7) {$27\,\mathrm{km/h}$};
+            \node[font=\small, anchor=west] at (2.0,0.0) {magneetje op een spaak};
+            \draw[black!50] (2.0,0.0) -- (1.05,0.5);
+            \node[font=\small, anchor=west] at (2.1,1.5) {sensor met spoel};
+            \draw[black!50] (2.1,1.5) -- (0.64,1.15);
+        \end{tikzpicture}
+        \captionof{figure}{Een fietscomputer: bij elke omwenteling schiet het magneetje voorbij de spoel in de sensor.}
+        \label{fig:fietscomputer}
+    \end{center}
+\end{example}
+%---------------------------
+
+%---------------------------
+\begin{example}[foldable=true,title={Draadloos opladen}]\nl
+    Een elektrische tandenborstel of een smartphone kan je opladen zonder stekker in het toestel.
+    \begin{itemize}
+        \item In de lader zit een spoel waar een wisselstroom door loopt. Die maakt een magnetisch veld dat voortdurend verandert.
+        \item In het toestel zit een tweede spoel. Leg je het toestel op de lader, dan gaat het veranderende veld door die tweede spoel.
+        \item In de tweede spoel ontstaat een wisselspanning. Een schakeling in het toestel zet die om en laadt er de batterij mee op.
+    \end{itemize}
+    Er is geen elektrisch contact nodig. Daarom kan de tandenborstel volledig waterdicht zijn.
+\end{example}
+%---------------------------
+
+\begin{question}
+    Bij welke toepassing verandert het veld door de spoel omdat er een \textbf{magneet beweegt}? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{de fietscomputer}
+        \choice[correct]{de pick-up van een elektrische gitaar}
+        \choice{draadloos opladen}
+        \choice{de detectielus in de weg}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        Bij de fietscomputer beweegt het magneetje op de spaak, bij de pick-up de gemagnetiseerde snaar. Bij draadloos opladen en bij de detectielus beweegt er niets: daar verandert het veld omdat er een \textbf{wisselstroom} door een spoel loopt.
+    \end{solution}
+\end{question}
+
+\section{Elektriciteitscentrales}\label{sec:centrales}
+Bijna alle elektrische energie die we gebruiken, wordt opgewekt door \textbf{generatoren} in elektriciteitscentrales. In een generator draait een grote spoel in een magnetisch veld (of een magneet in een spoel). Het veld door de spoel verandert voortdurend en er ontstaat een wisselspanning.
+
+Het verschil tussen de centrales zit in wat de generator doet draaien.
+\begin{itemize}
+    \item In een \textbf{stoomcentrale} (op aardgas, steenkool, biomassa of kernenergie) wordt water verhit tot stoom. De stoom drijft een turbine aan die de generator laat draaien.
+    \item In een \textbf{windturbine} doet de wind de wieken draaien, die de generator aandrijven.
+    \item In een \textbf{waterkrachtcentrale} stroomt water door een turbine.
+\end{itemize}
+
+\begin{remark}[expandable=true,title={Zonnepanelen werken anders}]\nl
+    Een zonnepaneel bevat geen generator: er draait niets en er is geen magneet. Een zonnecel zet de energie van licht rechtstreeks om in elektrische energie, met een ander natuurkundig effect. Zonnepanelen en batterijen zijn de belangrijkste uitzonderingen: bijna alle andere elektrische energie komt uit generatoren.
+\end{remark}
+
+\end{document}

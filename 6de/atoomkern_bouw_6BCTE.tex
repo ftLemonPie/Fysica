@@ -1,0 +1,145 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (6 BCTE, vereenvoudigde versie van 5de/atoomkern_bouw: zonder coulombkracht berekenen)
+\title{De bouw van de atoomkern}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Protonen en neutronen, de notatie van een nuclide, isotopen en de kracht die de kern samenhoudt.
+\end{abstract}
+\maketitle
+\label{ond:atoomkern_bouw_6BCTE}
+
+\section{Protonen en neutronen}\label{sec:bouw-kern_6BCTE}
+Uit de lessen chemie ken je het atoommodel: een kleine, positieve kern met daarrond elektronen. De kern bestaat uit protonen en neutronen. Samen heten ze \textbf{nucleonen} of kerndeeltjes.
+
+\begin{definition}[foldable=true,title={Atoomnummer, neutronengetal en massagetal}]\nl
+    \begin{itemize}
+        \item Het \textbf{atoomnummer} $Z$ is het aantal protonen in de kern. Het bepaalt over welk element het gaat.
+        \item Het \textbf{neutronengetal} $N$ is het aantal neutronen in de kern.
+        \item Het \textbf{massagetal} $A$ is het totale aantal nucleonen: $A = Z + N$.
+    \end{itemize}
+\end{definition}
+
+Een kern met een bepaald aantal protonen en neutronen noemen we een \textbf{nuclide}.
+
+\begin{definition}[foldable=true,title={Notatie van een nuclide}]\nl
+    Een nuclide van het element X noteren we als
+    \[
+        {}^{A}_{Z}\mathrm{X} \qquad \text{of korter als X-}A
+    \]
+\end{definition}
+
+\begin{example}[foldable=true,title={Kobalt-60}]\nl
+    Kobalt-60 wordt gebruikt om medisch materiaal te steriliseren. De notatie is $\ce{^{60}_{27}Co}$ of Co-60.
+    \begin{itemize}
+        \item onderaan staat $Z = 27$: er zijn $27$ protonen
+        \item bovenaan staat $A = 60$: er zijn $60$ nucleonen
+        \item het aantal neutronen is $N = A - Z = 60 - 27 = 33$
+    \end{itemize}
+\end{example}
+
+Ook losse deeltjes krijgen zo'n notatie, zie tabel~\ref{tab:notatie_deeltjes_6BCTE}. Je hebt ze nodig om kernreacties op te schrijven.
+
+\begin{table}[ht!]
+    \begin{center}
+        \begin{tabular}{l c l}
+            \toprule
+            deeltje & notatie & uitleg \\
+            \midrule
+            proton & $\ce{^{1}_{1}p}$ of $\ce{^{1}_{1}H}$ & een waterstofkern \\
+            neutron & $\ce{^{1}_{0}n}$ & lading $0$ \\
+            elektron & $\ce{^{0}_{-1}e}$ & lading $-1$, geen nucleon \\
+            heliumkern & $\ce{^{4}_{2}He}$ & twee protonen en twee neutronen \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    \caption{Notatie van deeltjes in kernreacties. Bovenaan staat het aantal nucleonen, onderaan de lading (in elementaire ladingen).}
+    \label{tab:notatie_deeltjes_6BCTE}
+\end{table}
+
+\begin{question}
+    Jodium-131 wordt gebruikt om de schildklier te behandelen. Hoeveel neutronen zitten er in een kern $\ce{^{131}_{53}I}$?
+
+    \begin{multipleChoice}
+        \choice{$53$}
+        \choice[correct]{$78$}
+        \choice{$131$}
+        \choice{$184$}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        $N = A - Z = 131 - 53 = 78$.
+    \end{solution}
+\end{question}
+
+\section{Isotopen}\label{sec:isotopen_6BCTE}
+Kernen van hetzelfde element hebben altijd evenveel protonen, maar het aantal neutronen kan verschillen. Waterstof bestaat bijvoorbeeld in drie vormen, zie figuur~\ref{fig:isotopen_waterstof_6BCTE}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[nn/.style={circle, thin, draw=black!50, top color=black!10, bottom color=black!40, minimum size=6mm}]
+            \node[poslading] at (0,0) {$+$};
+            \node[below=6mm, align=center] at (0,0) {waterstof-1\\$\ce{^{1}_{1}H}$};
+            \begin{scope}[xshift=3cm]
+                \node[poslading] at (-0.18,0) {$+$};
+                \node[nn] at (0.18,0) {};
+                \node[below=6mm, align=center] at (0,0) {deuterium\\$\ce{^{2}_{1}H}$};
+            \end{scope}
+            \begin{scope}[xshift=6cm]
+                \node[nn] at (-0.18,-0.1) {};
+                \node[nn] at (0.18,-0.1) {};
+                \node[poslading] at (0,0.22) {$+$};
+                \node[below=6mm, align=center] at (0,0) {tritium\\$\ce{^{3}_{1}H}$};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{De drie isotopen van waterstof. Elke kern heeft één proton (rood), maar het aantal neutronen (grijs) verschilt.}
+    \label{fig:isotopen_waterstof_6BCTE}
+\end{figure}
+%---------------------------
+
+\begin{definition}[foldable=true,title={Isotopen}]\nl
+    \textbf{Isotopen} zijn nucliden van hetzelfde element. Ze hebben hetzelfde atoomnummer $Z$, maar een verschillend massagetal $A$.
+\end{definition}
+
+Isotopen hebben evenveel elektronen. Ze reageren chemisch dus hetzelfde. In het labo kan je ze niet scheiden met een gewone chemische reactie. Hun kernen kunnen zich wel heel anders gedragen: koolstof-12 is stabiel, koolstof-14 is radioactief.
+
+\begin{question}
+    Welke nucliden zijn isotopen van elkaar? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{$\ce{^{235}_{92}U}$ en $\ce{^{238}_{92}U}$}
+        \choice{$\ce{^{14}_{6}C}$ en $\ce{^{14}_{7}N}$}
+        \choice[correct]{$\ce{^{12}_{6}C}$ en $\ce{^{14}_{6}C}$}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        Isotopen hebben hetzelfde atoomnummer (onderaan). C-14 en N-14 hebben hetzelfde massagetal, maar een ander atoomnummer: het zijn verschillende elementen.
+    \end{solution}
+\end{question}
+
+\section{Wat houdt de kern samen?}\label{sec:sterke-interactie-kern_6BCTE}
+Protonen zijn positief en stoten elkaar af. Toch zitten ze in een kern dicht op elkaar. Er moet dus een kracht zijn die sterker is dan de elektrische afstoting.
+
+\begin{proposition}[foldable=true,title={De sterke kernkracht}]\nl
+    De nucleonen in een kern worden samengehouden door de \textbf{sterke kernkracht}.
+    \begin{itemize}
+        \item Ze trekt alle nucleonen naar elkaar toe: protonen en neutronen.
+        \item Ze is veel sterker dan de elektrische afstoting, maar werkt alleen op een zeer korte afstand.
+    \end{itemize}
+\end{proposition}
+
+Een nucleon voelt de sterke kernkracht dus alleen van zijn buren. De elektrische afstoting werkt wel tussen alle protonen. Grote kernen hebben daarom extra neutronen nodig: die trekken mee aan, maar stoten niet af. Klopt de verhouding tussen protonen en neutronen niet, dan is de kern \textbf{instabiel}. Zulke kernen zijn radioactief. Daarover gaat het volgende hoofdstuk.
+
+\begin{question}
+    Vul aan. Twee protonen in een kern stoten elkaar af door de \wordChoice{\choice[correct]{elektrische kracht}\choice{sterke kernkracht}} en trekken elkaar aan door de \wordChoice{\choice{elektrische kracht}\choice[correct]{sterke kernkracht}}. Neutronen ondervinden alleen de \wordChoice{\choice{elektrische kracht}\choice[correct]{sterke kernkracht}}.
+
+    \begin{solution}\nl
+        Protonen hebben een lading en stoten elkaar elektrisch af. Neutronen hebben geen lading. De sterke kernkracht werkt tussen alle nucleonen.
+    \end{solution}
+\end{question}
+
+\end{document}

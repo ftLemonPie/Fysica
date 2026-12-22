@@ -1,0 +1,157 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (6 BCTE)
+\title{Basisoefeningen: straling en veiligheid}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Basisoefeningen op de dosis, het dosistempo, de dosislimieten en situaties uit het labo.
+\end{abstract}
+\maketitle
+
+\section{Basisoefeningen straling en veiligheid}
+Gebruik de dosislimieten uit de theorie, zie~\verwijs[Dosis en dosislimieten]{sec:dosislimieten_6BCTE}{dosis_grootheden_6BCTE}.
+
+%———————————————————————————————————————
+% BASIS 1: dosis uit dosistempo
+\begin{exercise}
+    Tijdens een vlucht is het dosistempo door straling uit de ruimte ongeveer $5{,}0\,\mathrm{\mu Sv/h}$. Hoeveel microsievert loop je op tijdens een vlucht van $8{,}0$ uur?
+
+    \[ \answer[tolerance=1,onlineshowanswerbutton]{40}\,\mathrm{\mu Sv} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:} dosistempo $= 5{,}0\,\mathrm{\mu Sv/h}$, tijd $= 8{,}0\,\mathrm{h}$
+
+        \underline{Gevraagd:} dosis
+
+        \underline{Oplossing:}
+        \[ \text{dosis} = \text{dosistempo} \cdot \text{tijd} = 5{,}0\,\mathrm{\mu Sv/h} \cdot 8{,}0\,\mathrm{h} = 40\,\mathrm{\mu Sv} = \boxed{4{,}0 \cdot 10^{-5}\,\mathrm{Sv}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 2: vergelijken met limiet
+\begin{exercise}
+    Een labo-assistent werkt $200$ uur per jaar op een plaats waar het dosistempo $6{,}0\,\mathrm{\mu Sv/h}$ is.
+
+    \begin{question}
+        Hoeveel millisievert is dat per jaar?
+        \[ \answer[tolerance=0.03,onlineshowanswerbutton]{1.2}\,\mathrm{mSv} \]
+        \begin{solution}\nl
+            \underline{Gegevens:} dosistempo $= 6{,}0\,\mathrm{\mu Sv/h}$, tijd $= 200\,\mathrm{h}$
+
+            \underline{Gevraagd:} dosis
+
+            \underline{Oplossing:}
+            \[ \text{dosis} = 6{,}0\,\mathrm{\mu Sv/h} \cdot 200\,\mathrm{h} = 1200\,\mathrm{\mu Sv} = 1{,}2\,\mathrm{mSv} = \boxed{1{,}2 \cdot 10^{-3}\,\mathrm{Sv}} \]
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Welke uitspraak is juist?
+
+        \begin{multipleChoice}
+            \choice{De dosis ligt boven de limiet voor werknemers.}
+            \choice[correct]{De dosis ligt onder de limiet voor werknemers, maar boven die voor de bevolking.}
+            \choice{De dosis ligt onder beide limieten.}
+        \end{multipleChoice}
+
+        \begin{solution}\nl
+            De limiet is $20\,\mathrm{mSv}$ voor werknemers en $1\,\mathrm{mSv}$ voor de bevolking. $1{,}2\,\mathrm{mSv}$ ligt ertussen.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 3: maximale tijd
+\begin{exercise}
+    Een technicus moet een herstelling doen op een plaats met een dosistempo van $50\,\mathrm{\mu Sv/h}$. Het bedrijf wil dat de dosis voor deze taak hoogstens $100\,\mathrm{\mu Sv}$ is. Hoeveel uur mag de herstelling duren?
+
+    \[ \answer[tolerance=0.05,onlineshowanswerbutton]{2.0}\,\mathrm{h} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:} dosistempo $= 50\,\mathrm{\mu Sv/h}$, dosis $= 100\,\mathrm{\mu Sv}$
+
+        \underline{Gevraagd:} tijd
+
+        \underline{Oplossing:}
+        \[ \text{tijd} = \frac{\text{dosis}}{\text{dosistempo}} = \frac{100\,\mathrm{\mu Sv}}{50\,\mathrm{\mu Sv/h}} = 2{,}0\,\mathrm{h} = \boxed{7{,}2 \cdot 10^{3}\,\mathrm{s}} \]
+        Duurt het werk langer, dan moet een collega het overnemen of moet er extra afscherming komen.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 4: geabsorbeerde dosis bij steriliseren
+\begin{exercise}
+    Om spuiten te steriliseren is een geabsorbeerde dosis van $25\,\mathrm{kGy}$ nodig. Hoeveel kilojoule stralingsenergie neemt een doos van $2{,}0\,\mathrm{kg}$ dan op?
+
+    \[ \answer[tolerance=1,onlineshowanswerbutton]{50}\,\mathrm{kJ} \]
+
+    \begin{hint}
+        Wat betekent $1\,\mathrm{Gy}$ in woorden?
+    \end{hint}
+
+    \begin{solution}\nl
+        \underline{Gegevens:} geabsorbeerde dosis $= 25\,\mathrm{kGy} = 25\,\frac{\mathrm{kJ}}{\mathrm{kg}}$, $m = 2{,}0\,\mathrm{kg}$
+
+        \underline{Gevraagd:} opgenomen energie
+
+        \underline{Oplossing:} elke kilogram neemt $25\,\mathrm{kJ}$ op:
+        \[ 25\,\frac{\mathrm{kJ}}{\mathrm{kg}} \cdot 2{,}0\,\mathrm{kg} = 50\,\mathrm{kJ} = \boxed{5{,}0 \cdot 10^{4}\,\mathrm{J}} \]
+        Voor een mens is enkele gray al dodelijk. Bacteriën verdragen veel meer. Daarom is de dosis zo groot.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 5: situatie labo
+\begin{exercise}
+    In een labo staat een flesje met een oplossing van jodium-131. De activiteit is $80\,\mathrm{MBq}$ en de halveringstijd is ongeveer $8{,}0$ dagen. Jodium-131 zendt bètastraling en gammastraling uit.
+
+    \begin{question}
+        Welke gevaren zijn er?
+
+        \begin{multipleChoice}
+            \choice{alleen bestraling}
+            \choice{alleen besmetting}
+            \choice[correct]{bestraling en besmetting}
+        \end{multipleChoice}
+
+        \begin{solution}\nl
+            De gammastraling dringt door het flesje: bestraling. Een oplossing is een open bron, dus bij morsen of verdampen is er ook besmetting.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Welke afscherming kies je rond het flesje?
+
+        \begin{multipleChoice}
+            \choice{een kartonnen doos}
+            \choice{een glazen bokaal}
+            \choice[correct]{een potje van lood}
+        \end{multipleChoice}
+
+        \begin{solution}\nl
+            Gammastraling verzwak je met een zwaar materiaal zoals lood. Karton en glas zijn daarvoor te dun en te licht.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Hoe groot is de activiteit na $24$ dagen?
+        \[ \answer[tolerance=0.2,onlineshowanswerbutton]{10}\,\mathrm{MBq} \]
+        \begin{solution}\nl
+            \underline{Gegevens:} activiteit bij het begin $= 80\,\mathrm{MBq}$, $T_{1/2} = 8{,}0$ dagen, tijd $= 24$ dagen
+
+            \underline{Gevraagd:} activiteit na $24$ dagen
+
+            \underline{Oplossing:} $24$ dagen zijn $3$ halveringstijden:
+            \[ 80\,\mathrm{MBq} \rightarrow 40\,\mathrm{MBq} \rightarrow 20\,\mathrm{MBq} \rightarrow 10\,\mathrm{MBq} = \boxed{1{,}0 \cdot 10^{7}\,\mathrm{Bq}} \]
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+\end{document}

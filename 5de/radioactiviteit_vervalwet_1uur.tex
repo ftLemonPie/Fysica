@@ -1,0 +1,125 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (1 uur: halveringstijd kwalitatief, beslist 21/12/26)
+\title{De halveringstijd}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    De halveringstijd als statistisch effect en hoeveel van een radioactieve stof na een aantal halveringstijden overblijft.
+\end{abstract}
+\maketitle
+\label{ond:radioactiviteit_vervalwet_1uur}
+
+\section{Toeval en halveringstijd}\label{sec:halveringstijd}
+Wanneer vervalt één bepaalde radioactieve kern? Dat kan niemand voorspellen. Een kern heeft geen geheugen en wordt niet ouder: een kern die al duizend jaar bestaat, heeft evenveel kans om in de volgende seconde te vervallen als een kern die net ontstaan is. Toch gedraagt een grote hoeveelheid kernen zich zeer voorspelbaar. Dat kan je nabootsen met muntstukken.
+
+\begin{example}[foldable=true,title={Proef: vervallen met muntstukken}]\nl
+    Je gooit $200$ muntstukken op tafel. Elk muntstuk met munt boven is \emph{vervallen} en leg je opzij. Met de overige muntstukken gooi je opnieuw. Je herhaalt dat tot er geen muntstukken meer over zijn. Een computersimulatie van die proef gaf de volgende resultaten:
+    \begin{center}
+        \begin{tabular}{l c c c c c c c c c}
+            \toprule
+            aantal worpen & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ \\
+            overgebleven muntstukken & $200$ & $110$ & $49$ & $26$ & $18$ & $10$ & $7$ & $3$ & $3$ \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    Bij elke worp blijft ongeveer de helft over, zie figuur~\ref{fig:muntstukken}. Welk muntstuk vervalt, weet je op voorhand niet. Hoeveel muntstukken er ongeveer vervallen, weet je wel. Hoe meer muntstukken, hoe beter de punten op de kromme liggen.
+\end{example}
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[x=0.8cm, y=0.022cm]
+            \draw[black!10] (0,0) grid[xstep=1, ystep=25] (8,200);
+            \draw[thick, blue!70!black, domain=0:8, samples=100] plot (\x,{200*0.5^\x});
+            \foreach \x/\y in {0/200,1/110,2/49,3/26,4/18,5/10,6/7,7/3,8/3} {\fill[red!80!black] (\x,\y) circle (2pt);}
+            \draw[dashed, black!60] (0,100) -- (1,100) -- (1,0);
+            \draw[dashed, black!60] (0,50) -- (2,50) -- (2,0);
+            \draw[dashed, black!60] (0,25) -- (3,25) -- (3,0);
+            \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (8.6,0) node[right]{$n$ (worpen)};
+            \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (0,215) node[above]{$N$};
+            \foreach \x in {0,...,8} {\node[below, font=\footnotesize] at (\x,0) {$\x$};}
+            \foreach \y in {0,50,100,150,200} {\node[left, font=\footnotesize] at (0,\y) {$\y$};}
+        \end{tikzpicture}
+    \end{center}
+    \caption{Het aantal overgebleven muntstukken (punten) en de kromme die er het best bij past. Na elke worp is er ongeveer de helft over.}
+    \label{fig:muntstukken}
+\end{figure}
+%---------------------------
+
+Bij radioactieve kernen werkt het net zo, maar de kans om te vervallen hangt af van de soort kern. Er zijn ook zoveel kernen dat de kromme perfect klopt: in één milligram stof zitten al meer dan $10^{18}$ kernen.
+
+\begin{definition}[foldable=true,title={Halveringstijd}]\nl
+    De \textbf{halveringstijd} $T_{1/2}$ van een radioactieve nuclide is de tijd waarin de helft van een hoeveelheid van die kernen vervalt. De halveringstijd hangt alleen af van de soort kern, niet van de hoeveelheid, de temperatuur of de druk.
+\end{definition}
+
+De halveringstijden lopen enorm uiteen: van een fractie van een seconde tot miljarden jaren, zie de tabel met nucliden in de appendix~\verwijs[Tabel met nucliden]{sec:tabel-nucliden}{appendix_gegevens_nucliden}.
+
+\section{Hoeveel blijft er over?}\label{sec:halveringen}
+Na één halveringstijd is de helft van de kernen over. Na nog een halveringstijd is de helft van die helft over, dus een kwart. Zo gaat het verder, zie tabel~\ref{tab:halveringen}.
+
+\begin{table}[ht!]
+    \begin{center}
+        \begin{tabular}{l c c c c c c}
+            \toprule
+            verstreken tijd & $0$ & $T_{1/2}$ & $2\,T_{1/2}$ & $3\,T_{1/2}$ & $4\,T_{1/2}$ & $10\,T_{1/2}$ \\
+            \midrule
+            deel dat overblijft & $1$ & $\frac{1}{2}$ & $\frac{1}{4}$ & $\frac{1}{8}$ & $\frac{1}{16}$ & $\approx \frac{1}{1000}$ \\
+            in procent & $100\,\%$ & $50\,\%$ & $25\,\%$ & $12{,}5\,\%$ & $6{,}25\,\%$ & $\approx 0{,}1\,\%$ \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    \caption{Het deel van de radioactieve kernen dat na een aantal halveringstijden nog niet vervallen is.}
+    \label{tab:halveringen}
+\end{table}
+
+Een radioactieve stof is dus nooit helemaal vervallen. Na tien halveringstijden is er wel zo weinig over dat we de stof meestal als niet meer radioactief beschouwen.
+
+\begin{example}[foldable=true,title={Jodium-131 in een ziekenhuis}]\nl
+    Een ziekenhuis ontvangt $20\,\mathrm{mg}$ jodium-131. De halveringstijd is ongeveer $8$ dagen. Hoeveel is er na $24$ dagen nog over?
+
+    $24$ dagen zijn $3$ halveringstijden. Er blijft $\frac{1}{8}$ over: $\frac{20\,\mathrm{mg}}{8} = 2{,}5\,\mathrm{mg} = \boxed{2{,}5 \cdot 10^{-6}\,\mathrm{kg}}$.
+\end{example}
+
+\begin{definition}[foldable=true,title={Activiteit}]\nl
+    De \textbf{activiteit} van een radioactieve stof is het aantal kernen dat per seconde vervalt. De eenheid is de \textbf{becquerel} (Bq): $1\,\mathrm{Bq}$ is één verval per seconde.
+\end{definition}
+
+Hoe minder radioactieve kernen er over zijn, hoe minder er per seconde vervallen. Na één halveringstijd is ook de activiteit gehalveerd.
+
+\begin{question}
+    Een radioactieve stof heeft een halveringstijd van $3$ dagen. Welk deel van de kernen is na $12$ dagen nog niet vervallen?
+
+    \begin{multipleChoice}
+        \choice{$\frac{1}{4}$}
+        \choice{$\frac{1}{8}$}
+        \choice[correct]{$\frac{1}{16}$}
+        \choice{$0$, alles is vervallen}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        $12$ dagen zijn $4$ halveringstijden: $\frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{16}$. Een radioactieve stof is nooit helemaal vervallen: er blijft telkens de helft over.
+    \end{solution}
+\end{question}
+
+\begin{question}
+    Een bron heeft vandaag een activiteit van $800\,\mathrm{Bq}$. De halveringstijd is $2$ uur. Na hoeveel tijd is de activiteit gedaald tot $100\,\mathrm{Bq}$?
+
+    \begin{multipleChoice}
+        \choice{$4$ uur}
+        \choice[correct]{$6$ uur}
+        \choice{$8$ uur}
+        \choice{$16$ uur}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        $800\,\mathrm{Bq} \rightarrow 400\,\mathrm{Bq} \rightarrow 200\,\mathrm{Bq} \rightarrow 100\,\mathrm{Bq}$: dat zijn $3$ halveringstijden of $3 \cdot 2\,\text{uur} = 6$ uur.
+    \end{solution}
+\end{question}
+
+\begin{remark}[title={Kortlevend en langlevend afval}]\nl
+    Afval met een korte halveringstijd, zoals jodium-131, is na enkele maanden bijna niet meer radioactief. Langlevend afval, met plutonium-239 (halveringstijd $24\,000$ jaar) als bekend voorbeeld, blijft honderdduizenden jaren gevaarlijk. Daarom moet hoogradioactief afval zeer lang veilig opgeborgen worden, zie~\verwijs[Kernenergie]{ond:atoomkern_kernenergie}{atoomkern_kernenergie}.
+\end{remark}
+
+\end{document}

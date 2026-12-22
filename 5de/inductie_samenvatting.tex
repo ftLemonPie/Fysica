@@ -1,0 +1,65 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Samenvatting: elektromagnetische inductie}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Samenvatting van het inductieverschijnsel, de magnetische flux, de wetten van Faraday en Lenz, wisselspanning en de toepassingen.
+\end{abstract}
+
+\begin{onlineOnly}%voor bladindeling
+    \maketitle
+\end{onlineOnly}
+
+\newgeometry{left=3cm,bottom=0.1cm}
+\pagestyle{empty}
+
+\begin{conclusion}[title={Samenvatting}]\nl
+
+    % Verschijnsel
+    \samenbox{Elektromagnetische inductie}{
+        Verandert het magnetisch veld door een spoel, dan ontstaat er een \textbf{inductiespanning} $U_i$. Is de kring gesloten, dan loopt er een \textbf{inductiestroom} $I_i$. Het veld kan veranderen door een bewegende magneet, een bewegende spoel, of een stroom die aan- of uitgeschakeld wordt. Zonder verandering is er geen inductie.
+    }
+
+    % Flux
+    \samenbox{Magnetische flux}{
+        De flux geeft aan hoeveel magnetisch veld door een oppervlak gaat, zie vergelijking~\verwijs[flux]{eq:flux}{inductie_flux}:
+        \[ \Phi = B\cdot A\cdot\cos\alpha \qquad 1\,\mathrm{Wb} = 1\,\mathrm{T\cdot m^2} \]
+        met $\alpha$ de hoek tussen $\vec{B}$ en de normaal $\vec{n}$ op het oppervlak. De flux verandert als $B$, $A$ of $\alpha$ verandert.
+    }
+
+    % Faraday
+    \samenbox{Wet van Faraday}{
+        De gemiddelde inductiespanning in een spoel met $N$ windingen is, zie vergelijking~\verwijs[Faraday]{eq:faraday}{inductie_faraday}:
+        \[ |U_i| = N\cdot\frac{|\Delta\Phi|}{\Delta t} \]
+        In een grafiek $\Phi(t)$ hangt $U_i$ af van de \textbf{helling}: horizontaal stuk, geen spanning. Bewegingsspanning van een staaf met lengte $\ell$ en snelheid $v$ loodrecht op $\vec{B}$: $|U_i| = B\cdot\ell\cdot v$.
+    }
+
+    % Lenz
+    \samenbox{Wet van Lenz}{
+        De inductiestroom werkt de \textbf{verandering} van de flux tegen. Stappenplan van gevolg naar oorzaak:
+        \begin{enumerate}
+            \item Zin van $\vec{B}$ door de kring. Stijgt of daalt de flux?
+            \item Flux stijgt: $\vec{B}_i$ tegengesteld aan $\vec{B}$. Flux daalt: $\vec{B}_i$ zelfde zin als $\vec{B}$.
+            \item Rechterhandregel (duim volgens $\vec{B}_i$) geeft de zin van $I_i$.
+            \item Waar $I_i$ de spoel verlaat, is de $+$pool van $U_i$.
+        \end{enumerate}
+        Gevolg van energiebehoud: een spoel stoot een naderende magneet af en trekt een vertrekkende magneet aan.
+    }
+
+    % Wisselspanning
+    \samenbox{Wisselspanning en generator}{
+        Een winding die draait in een magnetisch veld wekt een sinusvormige \textbf{wisselspanning} op. De spanning is nul als de flux maximaal is en maximaal als de flux nul is. Frequentie $f = \frac{1}{T}$, netfrequentie $50\,\mathrm{Hz}$. Een \textbf{generator} (rotor, stator, sleepringen, borstels) zet bewegingsenergie om in elektrische energie. Bijna alle elektrische energie komt uit generatoren in centrales, zonnepanelen niet.
+    }
+
+    % Toepassingen
+    \samenbox{Toepassingen en wervelstromen}{
+        Microfoon, pick-up, detectielus, fietscomputer en draadloos laden: telkens verandert het veld door een spoel. \textbf{Wervelstromen} zijn inductiestromen in een stuk metaal. Ze remmen beweging af (magnetische rem) en warmen het metaal op (inductiekookplaat).
+    }
+
+\end{conclusion}
+
+\restoregeometry
+\pagestyle{plain}
+\end{document}

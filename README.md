@@ -250,10 +250,27 @@ bijwerken (`5de/inleiding_stand_51.tex` voor 1 uur, `5de/inleiding_stand_52.tex`
 | H2 elektrisch veld | geschreven, nagekeken | geschreven, nagekeken |
 | H3 potentiaal | geschreven, gedeelde bestanden aangepast aan de verbeteringen van 1 uur (16/11/26), rest nog niet nagekeken | aangepast (16/11/26) na verbeteringen: geen kinetische energie, geen spanningspijl; nog na te lezen |
 | H4 gemengde schakelingen | n.v.t. | geschreven, aangepast na verbeteringen (16/11/26), nog na te lezen |
-| H4/H5 het magnetisch veld (`magnetisme_*`) | geschreven, nog niet nagekeken | zelfde bestanden, behalve `magnetisme_elektromagneet_1uur` (toepassingen Extra), nog niet nagekeken |
+| H4/H5 het magnetisch veld (`magnetisme_*`) | geschreven, nog niet nagekeken; vergeleken met Interactie (21/12/26); nieuw (enkel 2 uur): `magnetisme_spoel_windingen.tex` | zelfde bestanden, behalve `magnetisme_elektromagneet_1uur` (toepassingen Extra), nog niet nagekeken |
+| Kernfysica H7-H9 (2 uur), H8-H10 (1 uur) (`atoomkern_*`, `radioactiviteit_*`, `dosis_*`) | blauwdruk (21/12/26); H7 theorie geschreven (21-22/12/26): `atoomkern_inleiding`, `_deeltjes`, `_antimaterie`, `_bouw`, `_bindingsenergie`, `_bindingsenergie_berekenen`, `_fusie_splijting`, `_kernenergie`, `_kernenergie_toekomst`, samenvatting en oefeningen; H8 radioactiviteit volledig geschreven (22/12/26); niet nagekeken | H8 theorie geschreven: `atoomkern_inleiding_1uur`, `atoomkern_deeltjes_1uur` (verkort) + gedeelde `_bouw`, `_bindingsenergie`, `_fusie_splijting`, `_kernenergie`; niet nagekeken, nog uitgecommentarieerd in `Cursus_5de_1uur.tex`; H9 radioactiviteit (`_inleiding_1uur`, `_vervalwet_1uur`, `_samenvatting_1uur` + gedeelde bestanden) idem |
+| H5 lorentzkracht (`lorentzkracht_*`), H6 elektromagnetische inductie (`inductie_*`) | geschreven volgens de blauwdrukken (22/12/26), in `Cursus_DDO_5.tex`; niet nagekeken, nog niet gebuild | H6 en H7: geschreven (22/12/26), aparte `_inleiding_1uur` en `_samenvatting_1uur`, zonder evenwijdige geleiders, lorentz-toepassingen, flux berekenen, Faraday, Lenz, wisselspanning en wervelstromen; in `Cursus_5de_1uur.tex`; niet nagekeken |
 | Appendix vectorrekenen, standaardvorm, arbeid en energie, meten van spanning en spanningsbronnen, natuurconstanten | geschreven | geschreven |
 
+## Stand van zaken 6 BCTE (22/12/26)
+Cursusbestand `6de/Cursus_6BCTE.tex`, blauwdruk `blauwdrukken/blauwdruk_kernfysica_6BCTE.md`, stand voor de leerlingen `6de/inleiding_stand_6BCTE.tex`.
+
+| Hoofdstuk | Stand |
+|---|---|
+| H1 kernsplijting en kernfusie (`atoomkern*_6BCTE`) | geschreven, pdf getest, niet nagekeken |
+| H2 radioactiviteit (`radioactiviteit*_6BCTE`) | geschreven, pdf getest, niet nagekeken |
+| H3 straling en veiligheid (`dosis*_6BCTE`) | geschreven, pdf getest, niet nagekeken |
+| Golven | gezien in het 1ste semester, nog te schrijven (Daan) |
+| Appendix standaardvorm, exponentiële functies en logaritmen, tabel met nucliden | gedeeld met de 5de (`../5de/`) |
+
 ## te doen volgende keer
+
+- [ ] 6 BCTE kernfysica (22/12/26): H1 tot en met H3 nalezen, html builden, open punten in §4 van de blauwdruk beslissen
+- [ ] Appendix exponentiële functies en logaritmen (`5de/appendix_exponentieel_*`, 22/12/26, 4 bestanden, 2 TikZ-figuren), gedeeld door alle cursussen van de 5de en de 6de: nalezen en html builden
+- [ ] 6 BCTE: golven schrijven (plaats voorzien in `Cursus_6BCTE.tex`)
 
 - [x] style md aanpassen
 - [ ] H3 potentiaal (2 uur): theorie en oefeningen nalezen, extra oefeningen maken
@@ -265,8 +282,29 @@ bijwerken (`5de/inleiding_stand_51.tex` voor 1 uur, `5de/inleiding_stand_52.tex`
 - [ ] H4 vermogen, Joule-effect en veiligheid (1 uur, geschreven 14/11/26: `schakelingen_vermogen.tex`, `schakelingenoef_vermogen.tex`) nakijken
 - [ ] Magnetisch veld (2 uur H4, 1 uur H5) nalezen: theorie, figuren, oefeningen; beslissen of 1 uur `magnetismeoef_gevorderd` volledig houdt
 - [ ] extra quiskes in H2, extra oefeningen H1
+- [x] Blauwdrukken lorentzkracht (2 uur H5, 1 uur H6) en elektromagnetische inductie (2 uur H6, 1 uur H7) opgesteld (21/12/26): `blauwdrukken/blauwdruk_lorentzkracht.md`, `blauwdrukken/blauwdruk_inductie.md`
+- [x] Blauwdrukken lorentzkracht en inductie: open punten beslist (21-22/12/26); voorlopig, nog te bevestigen: 1 uur rekent enkel bij loodrechte stand, 2 uur eerst Faraday dan Lenz
+- [x] Preamble: stijlen `velduit`/`veldin` en macro `\veldraster` toegevoegd (22/12/26)
+- [ ] Preamble: macro U-magneet (TikZ-chat)
+- [x] Lorentzkracht en inductie schrijven volgens de blauwdrukken (22/12/26, 13 + 16 bestanden, enkel TikZ)
+- [x] Pdf-fout *Dimension too large* in `lorentzkracht_lading.tex` (figuur noorderlicht, 1 en 2 uur) hersteld (22/12/26)
+- [ ] Lorentzkracht en inductie (1 en 2 uur) nalezen en builden; nog toe te voegen: video proef magneet en spoel, eventueel foto's
+- [ ] `lorentzkracht_geleider` (gedeeld): `\verwijs` naar `magnetisme_elektromagneet_toepassingen` wijst in 1 uur naar het 2-uursbestand (label bestaat ook in `_1uur`)
+- [ ] Magnetisch veld (2 uur): nieuw bestand `magnetisme_spoel_windingen.tex` (21/12/26, aantal windingen uit draadlengte, benadering + uitgerolde cilinder, 3 TikZ-figuren) nalezen; beslissen of de nauwkeurige afleiding Extra moet worden
+- [x] Magnetisme (1 en 2 uur, 22/12/26): "magnetische influentie" overal vervangen door magnetisering (door een extern veld); de term staat nog één keer, tussen haakjes in de definitie in `magnetisme_permanente_magneten.tex`
+- [ ] Magnetisch veld: ontbrekende conceptvragen per sectie en extra oefeningen uit de vergelijking met Interactie (21/12/26) toevoegen
 - [x] H1: 1 uur en 2 uur vergeleken voor opladen en aantrekken van neutrale voorwerpen (20/11/26): influentie bij een geleider toegevoegd (eigen TikZ-figuur) in beide `aantrekken_ongeladen_deeltjes`-bestanden, vraag over drie geleiders verhuisd van `oef_vragen` naar `opladen_inductie` (enkel 2 uur), inductie als Extra aangeduid, eigenschap over contact tussen identieke geleiders toegevoegd, opgave herhaling 1 uur aangevuld
 - [ ] H1 (20/11/26): aanpassingen nalezen en de nieuwe TikZ-figuur in pdf en html bekijken
+- [x] Blauwdruk kernfysica (3 hoofdstukken, 1 en 2 uur) opgesteld (21/12/26): `blauwdrukken/blauwdruk_kernfysica.md`
+- [x] Blauwdruk kernfysica: open punten beslist (21/12/26, zie §8 van de blauwdruk); kernnotatie met `mhchem` in de preamble en de stijlgids
+- [ ] `mhchem` (`\ce{...}`): pdf en html eenmaal controleren na de volgende build
+- [ ] Kernfysica H7 (2 uur): `atoomkern_inleiding`, `atoomkern_deeltjes`, `atoomkern_antimaterie` (21/12/26, 2 TikZ-figuren) en 1 uur `atoomkern_inleiding_1uur`, `atoomkern_deeltjes_1uur` nalezen
+- [ ] Kernfysica H7/H8 theorie (22/12/26): `atoomkern_bouw`, `_bindingsenergie`, `_bindingsenergie_berekenen`, `_fusie_splijting`, `_kernenergie`, `_kernenergie_toekomst` nalezen (5 TikZ-figuren, o.a. SBE-grafiek)
+- [x] Kernfysica H7/H8: samenvatting (+ `_1uur`) en oefeningen (`atoomkernoef_inleiding`, `_vragen`, `_basis`, `_gevorderd` enkel 2 uur) geschreven (22/12/26), nog na te lezen
+- [ ] Appendix `appendix_gegevens_nucliden.tex` herschreven (22/12/26): enkel een tabel met 184 nucliden per element (Z, A, massa, % in de natuur, halveringstijd, verval; bewust geen dochter), 3 pagina's, zodat de pdf van dat onderdeel één downloadbaar document is; nalezen en in de echte build controleren of elk tabelblok op één pagina past. De overzichtsnuclidekaart staat nu in `radioactiviteit_verval` (html van die grote TikZ-figuur controleren)
+- [ ] Kernfysica H8 (2 uur) / H9 (1 uur) radioactiviteit (22/12/26): `radioactiviteit_*` en `radioactiviteitoef_*` (theorie, samenvatting, oefeningen, 5 TikZ-figuren) nalezen; figuur soorten straling aangepast op vraag van Daan (stippellijnen tussen deelfiguren, snelheidsvector $\vec{v}$ in stijl `snelheid`, ook in `6de/radioactiviteit_straling_6BCTE.tex`, 22/12/26)
+- [ ] Kernfysica H9 (2 uur) / H10 (1 uur) ioniserende straling en de mens (22/12/26): `dosis_*` en `dosisoef_*` nalezen
+- [ ] Kernfysica 1 uur: hoofdstukken H8-H10 activeren in `Cursus_5de_1uur.tex` na nalezen; dan eerst de `\verwijs` naar `sec:annihilatie` in `atoomkern_bindingsenergie.tex` oplossen (staat in `atoomkern_antimaterie`, enkel 2 uur, geeft `??` in de pdf van 1 uur)
 
 
 
@@ -276,6 +314,8 @@ bijwerken (`5de/inleiding_stand_51.tex` voor 1 uur, `5de/inleiding_stand_52.tex`
     - [x] onderschrift QRcode lukt niet goed
     - [ ] verbeteren
     - [ ] zelfde met \youtube in pdf
+- [x] Html-build: *TeX capacity exceeded [input stack size]* met `\CT@row@color` bij elke TikZ-node met `align=...` (22/12/26, 5de en 6BCTE). Fout in tex4ht met TeX Live 2026, opgevangen in `.ximera_local/ximera.4ht` (zoek "Lokale correctie"). Terugzetten als je `.ximera_local` ooit vervangt.
+- [x] Html: `\ref`/`\eqref` naar een figuur, tabel of formule op dezelfde pagina gaf `??` (22/12/26). Ximera bouwde html maar één ronde. Opgevangen in `.ximera_local/luaxake/luaxake-transform-html.lua` (zoek "Lokale correctie"): een tweede ronde als er verwijzingen ontbreken. Terugzetten als je `.ximera_local` ooit vervangt.
 - [ ] \choiceTrue enzo werkt niet: https://tex.stackexchange.com/questions/76416/how-to-type-multiple-choice-questions-with-more-than-one-correct-choice
 - [ ] \SI{}{} werkt in pdf, maar in HTML heeft het x als vermenigvuldiging
 
@@ -289,7 +329,11 @@ bijwerken (`5de/inleiding_stand_51.tex` voor 1 uur, `5de/inleiding_stand_52.tex`
 - [ ] Herhalignsoefeningen per H en per deel
     - [x] H1-H3 elektriciteit, 2 uur (herhaling_elektriciteitoef_*, geschreven 19/11/26, niet nagekeken)
     - [x] H1-H4 elektriciteit, 1 uur (herhaling_elektriciteitoef_*_1uur, geschreven 19/11/26, niet nagekeken)
-- [ ] oefeningen toelatingsproeven
+- [x] oefeningen toelatingsproeven (22/12/26): 117 letterlijke vragen (2015-2026) in 9 bestanden `<onderwerp>oef_toelatingsexamen.tex`
+    - [ ] nalezen en builden, figuren in pdf en html bekijken
+    - [ ] 1 uur: beslissen of `potentiaaloef_`, `lorentzkrachtoef_` en `inductieoef_toelatingsexamen` (nu uitgecommentarieerd) erin komen
+    - [ ] 6de jaar: vragen staan klaar in `~/Ximera/Bronnen/Examenoefeningen/Toelatingsexamen/`, nog geen cursusbestanden
+- [ ] oefeningen 2de ronde fysica-olympiade: bundels volgen van Daan in `~/Ximera/Bronnen/Examenoefeningen/Fysica-olympiade 2de ronde/`, daarna `<onderwerp>oef_olympiade.tex`
 - [ ] Appendix nummering herstarten romeins.
 - [ ] verwijzingen nakijken.
 - [ ] ref laat label zien in html

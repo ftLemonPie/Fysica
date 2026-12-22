@@ -1,0 +1,111 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (6 BCTE; ongevallen Extra volgens leerplan; Dessel: VRT NWS 10/9/2025)
+\title{Veiligheid van kernenergie}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Hoe een kerncentrale de straling binnenhoudt, wat er met het radioactief afval gebeurt en waarin kernfusie verschilt.
+\end{abstract}
+\maketitle
+\label{ond:dosis_kernenergie_6BCTE}
+
+\section{Straling binnenhouden}\label{sec:veiligheid-centrale_6BCTE}
+Hoe een kerncentrale werkt, zag je in~\verwijs[Kernenergie]{ond:atoomkern_kernenergie_6BCTE}{atoomkern_kernenergie_6BCTE}. De brokstukken van de splijting, zoals jodium-131, cesium-137 en strontium-90, zijn sterk radioactief. Ze moeten binnen blijven en de straling moet tegengehouden worden.
+
+\begin{proposition}[foldable=true,title={Veiligheid in een kerncentrale}]\nl
+    \begin{itemize}
+        \item \textbf{Tegen bestraling}: dikke lagen water, staal en beton rond de reactor.
+        \item \textbf{Tegen besmetting}: meerdere barrières na elkaar. De splijtstof zit in gesloten metalen buizen, in een stalen reactorvat, in een gebouw met dikke betonnen muren.
+        \item \textbf{Altijd koelen}: ook als de kettingreactie gestopt is, geven de radioactieve brokstukken nog warmte af. Zonder koeling kan de splijtstof smelten.
+    \end{itemize}
+    Bij een normale werking krijgen omwonenden daardoor bijna geen extra dosis.
+\end{proposition}
+
+\begin{question}
+    De regelstaven hebben de kettingreactie volledig gestopt. Waarom moet de reactor toch nog gekoeld worden?
+
+    \begin{multipleChoice}
+        \choice{De kettingreactie begint vanzelf opnieuw.}
+        \choice[correct]{De radioactieve brokstukken blijven vervallen en geven daarbij warmte af.}
+        \choice{Het water moet warm blijven voor de turbine.}
+        \choice{De regelstaven smelten anders door de neutronen.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De splijting kan je stoppen, het radioactief verval niet. De brokstukken geven nog lang warmte af.
+    \end{solution}
+\end{question}
+
+\section{Radioactief afval}\label{sec:afval-straling_6BCTE}
+\begin{definition}[foldable=true,title={Soorten radioactief afval}]\nl
+    \begin{itemize}
+        \item \textbf{Laagradioactief en kortlevend afval}: handschoenen, filters, spuiten en materiaal uit labo's, ziekenhuizen en kerncentrales. Na ongeveer $300$ jaar is de meeste radioactiviteit verdwenen.
+        \item \textbf{Hoogradioactief en langlevend afval}: vooral gebruikte splijtstof. Die blijft honderdduizenden jaren gevaarlijk.
+    \end{itemize}
+\end{definition}
+
+In België komt het kortlevende afval in Dessel in een berging aan de oppervlakte, met dikke lagen beton. Die moet het afval minstens $300$ jaar van de omgeving afsluiten. Voor het langlevende afval is er nog geen berging. In Mol onderzoekt men in een laboratorium diep onder de grond of een kleilaag daarvoor geschikt is.
+
+\begin{question}
+    Cesium-137 heeft een halveringstijd van ongeveer $30$ jaar. Waarom is $300$ jaar een logische termijn voor de berging van afval met cesium-137?
+
+    \begin{multipleChoice}
+        \choice{Beton gaat precies $300$ jaar mee.}
+        \choice{Na $300$ jaar is al het cesium verdwenen.}
+        \choice[correct]{Dat zijn $10$ halveringstijden, dus er is nog maar ongeveer een duizendste over.}
+        \choice{Na $300$ jaar is nog de helft over.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        $300$ jaar gedeeld door $30$ jaar is $10$. Na $10$ halveringen blijft er ongeveer $\frac{1}{1000}$ over. Volledig verdwenen is het nooit, maar de straling is dan zeer klein.
+    \end{solution}
+\end{question}
+
+\section{Splijting en fusie vergeleken}\label{sec:veiligheid-fusie_6BCTE}
+Tabel~\ref{tab:veiligheid_splijting_fusie_6BCTE} vergelijkt de veiligheid van een kerncentrale met die van een toekomstige fusiereactor.
+
+\begin{table}[ht!]
+    \begin{center}
+        \small
+        \begin{tabular}{p{3.2cm} p{5cm} p{5cm}}
+            \toprule
+            & kernsplijting & kernfusie \\
+            \midrule
+            op hol slaan & moet actief vermeden worden met regelstaven en koeling & onmogelijk: bij een storing koelt het plasma af en stopt de fusie \\
+            \addlinespace
+            radioactieve stoffen in de reactor & uranium, plutonium en sterk radioactieve brokstukken & een kleine hoeveelheid tritium \\
+            \addlinespace
+            afval & een deel blijft honderdduizenden jaren gevaarlijk & vooral de wand van de reactor, die door neutronen radioactief wordt: laagradioactief afval bij de ontmanteling \\
+            \addlinespace
+            stand van zaken & wordt al tientallen jaren gebruikt & nog in onderzoek \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    \caption{De veiligheid van kernsplijting en kernfusie vergeleken.}
+    \label{tab:veiligheid_splijting_fusie_6BCTE}
+\end{table}
+
+\begin{question}
+    Welke uitspraak over kernfusie is juist?
+
+    \begin{multipleChoice}
+        \choice{Bij kernfusie komt er helemaal geen radioactiviteit kijken.}
+        \choice[correct]{Een fusiereactor geeft ook radioactief afval, maar dat blijft veel minder lang gevaarlijk dan gebruikte splijtstof.}
+        \choice{Een fusiereactor kan ontploffen zoals een waterstofbom.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Tritium is radioactief en de wand van de reactor wordt het ook door de neutronen. Dat afval is veel minder gevaarlijk dan gebruikte splijtstof. Bij een storing stopt de fusie vanzelf.
+    \end{solution}
+\end{question}
+
+\begin{example}[expandable=true,title={Extra: kernongevallen in Tsjernobyl en Fukushima}]\nl
+    \textbf{Tsjernobyl (Oekraïne, toen Sovjet-Unie, 1986).} Bij een test liep het vermogen van een reactor uit de hand. Een explosie en een brand bliezen dagenlang radioactieve stoffen de lucht in. Er was geen stevig betonnen gebouw rond de reactor. Van de brandweerlieden en werknemers kregen er $134$ stralingsziekte en $28$ van hen stierven binnen enkele maanden. Later kregen duizenden kinderen schildklierkanker, vooral door melk die met jodium-131 besmet was. De meesten konden genezen worden.
+
+    \textbf{Fukushima (Japan, 2011).} Na een zware aardbeving stopten de reactoren automatisch. Een tsunami vernielde daarna de noodstroom, zodat de koeling uitviel. In drie reactoren smolt de splijtstof. Meer dan honderdduizend mensen moesten hun huis verlaten. Niemand kreeg stralingsziekte.
+
+    Wat leren we hieruit? In Tsjernobyl ontbrak een barrière tegen besmetting, in Fukushima viel de koeling uit. Daarna zijn kerncentrales in Europa opnieuw getest en kregen ze extra noodstroom en noodkoeling.
+\end{example}
+
+\end{document}

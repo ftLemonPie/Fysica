@@ -1,0 +1,122 @@
+\documentclass[nonewpage]{xourse}
+%geschreven 22/12/26
+
+% Start \part op een nieuwe pagina (Ximera doet dat niet per default)
+\xpretocmd{\part}{\clearpage}{}{}
+
+\newcommand{\richting}{6BCTE}%De klas/richting --> hoofding header
+\title{Fysica 6de jaar - BCTE}
+\author{Daan Lipkens}
+% titelblad (PDF): zie xmPreamble.tex, sectie Titelblad en QR-codes
+\schooljaar{2026-2027}
+% titelfoto: binnenkant van de fusiereactor JET; het onderdeel atoomkern_kernenergie_toekomst_6BCTE verwijst naar deze foto
+\titelfoto{pic5/elektromagnetisme.jpg}
+\titelfotobron{EUROfusion}{CC BY 4.0}{https://commons.wikimedia.org/wiki/File:JET_vessel_internal_view.jpg}
+\titelbijschrift{De binnenkant van de Joint European Torus (JET), tot eind 2023 een van de grootste kernfusie-experimenten ter wereld. Sterke magneten hielden er een extreem heet plasma op zijn plaats. Kernsplijting, kernfusie en veilig omgaan met straling zijn leerstof van dit jaar.}
+\cursuswebsite{https://xerxes.ximera.org/sui/6de/Cursus_6BCTE/6de/}
+\begin{document}
+\begin{abstract}
+    Cursus Fysica 6de jaar Biotechnologische en Chemische Technieken (BCTE), dubbele finaliteit.
+\end{abstract}
+\maketitle
+% \part voor delen
+% \chapterstyle voor hoofdstukken >> \activity{hoofdstuk ....}
+% \sectionstyle voor delen in het hoofdstuk >> \activity{met onderdelen}
+% Bestanden met _6BCTE zijn eigen versies voor deze richting. Bestanden zonder suffix zijn gedeeld.
+
+\inleidingstart % deel zonder nummer, hoofdstuk 0 (zie xmPreamble)
+\part{Inleiding}
+\inleidingstop
+\chapterstyle
+\activity{inleiding_stand_6BCTE.tex}
+\sectionstyle
+\activity{inleiding_hoe_fysica_te_studeren_6.tex}
+
+%--------GOLVEN----------------
+% gezien in het 1ste semester, wordt later geschreven (LPD 3 F)
+% \part{Golven}
+% \chapterstyle
+% \activity{golven_inleiding_6BCTE.tex}
+
+%--------KERNFYSICA----------------
+%blauwdruk: ../blauwdrukken/blauwdruk_kernfysica_6BCTE.md
+%elk hoofdstuk in een eigen \part (Daan, 22/12/26)
+
+%Hoofdstuk 1: kernsplijting en kernfusie (LPD 4 F)
+\part{Kernsplijting en kernfusie}
+\chapterstyle
+\activity{atoomkern_inleiding_6BCTE.tex}
+\sectionstyle
+\activity{atoomkern_bouw_6BCTE.tex}
+\activity{atoomkern_bindingsenergie_6BCTE.tex}
+\activity{atoomkern_fusie_splijting_6BCTE.tex}
+\activity{atoomkern_kernenergie_6BCTE.tex}
+\activity{atoomkern_kernenergie_toekomst_6BCTE.tex}
+\activity{atoomkern_samenvatting_6BCTE.tex}
+\chapterstyle
+\activity{atoomkernoef_inleiding_6BCTE.tex}
+\sectionstyle
+\activity{atoomkernoef_vragen_6BCTE.tex}
+\activity{atoomkernoef_basis_6BCTE.tex}
+
+%Hoofdstuk 2: radioactiviteit (LPD 5 F)
+\part{Radioactiviteit}
+\chapterstyle
+\activity{radioactiviteit_inleiding_6BCTE.tex}
+\sectionstyle
+\activity{radioactiviteit_verval_6BCTE.tex}
+\activity{radioactiviteit_straling_6BCTE.tex}
+\activity{radioactiviteit_eigenschappen_6BCTE.tex}
+\activity{radioactiviteit_vervalwet_6BCTE.tex}
+\activity{radioactiviteit_samenvatting_6BCTE.tex}
+\chapterstyle
+\activity{radioactiviteitoef_inleiding_6BCTE.tex}
+\sectionstyle
+\activity{radioactiviteitoef_vragen_6BCTE.tex}
+\activity{radioactiviteitoef_basis_6BCTE.tex}
+
+%Hoofdstuk 3: straling en veiligheid (LPD 5 F)
+\part{Straling en veiligheid}
+\chapterstyle
+\activity{dosis_inleiding_6BCTE.tex}
+\sectionstyle
+\activity{dosis_effecten_6BCTE.tex}
+\activity{dosis_grootheden_6BCTE.tex}
+\activity{dosis_bescherming_6BCTE.tex}
+\activity{dosis_toepassingen_6BCTE.tex}
+\activity{dosis_kernenergie_6BCTE.tex}
+\activity{dosis_samenvatting_6BCTE.tex}
+\chapterstyle
+\activity{dosisoef_inleiding_6BCTE.tex}
+\sectionstyle
+\activity{dosisoef_vragen_6BCTE.tex}
+\activity{dosisoef_basis_6BCTE.tex}
+
+%---------APPENDIX---------------
+%Gedeeld met de 5de: deze bestanden staan enkel in ../5de.
+\part{Appendix}
+
+\chapterstyle
+\activity{../5de/appendix_standaardvorm_inleiding.tex}
+\sectionstyle
+\activity{../5de/appendix_standaardvorm_si.tex}
+\activity{../5de/appendix_standaardvorm_omzetten_eenheden.tex}
+\activity{../5de/appendix_standaardvorm_bc.tex}
+\activity{../5de/appendix_standaardvorm_oefeningen.tex}
+
+\chapterstyle
+\activity{../5de/appendix_exponentieel_inleiding.tex} %gedeeld door alle cursussen van de 5de en de 6de
+
+\sectionstyle
+\activity{../5de/appendix_exponentieel_functies.tex}
+\activity{../5de/appendix_exponentieel_logaritmen.tex}
+\activity{../5de/appendix_exponentieel_oefeningen.tex}
+
+\chapterstyle
+\activity{../5de/appendix_gegevens_nucliden.tex}
+
+%---------Bibliografie
+\part{Bibliografie}
+\activity{bibliografie_6BCTE.tex}
+
+\end{document}

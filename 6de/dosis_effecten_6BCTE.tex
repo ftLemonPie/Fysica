@@ -1,0 +1,117 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (6 BCTE, vereenvoudigde versie van 5de/dosis_effecten, met effect op materialen)
+\title{Effecten van straling}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Wat ioniserende straling doet met cellen en materialen en waar de straling vandaan komt die je elk jaar oploopt.
+\end{abstract}
+\maketitle
+\label{ond:dosis_effecten_6BCTE}
+
+\section{Levende cellen}\label{sec:straling-cel_6BCTE}
+Ioniserende straling slaat elektronen uit atomen weg. Daardoor breken chemische bindingen. In een cel kan dat op twee manieren schade geven.
+\begin{itemize}
+    \item \textbf{Rechtstreeks}: de straling raakt het DNA en breekt het.
+    \item \textbf{Onrechtstreeks}: de straling ioniseert water in de cel. Er ontstaan zeer reactieve deeltjes (vrije radicalen) die daarna het DNA aantasten.
+\end{itemize}
+
+Een cel kan veel schade zelf herstellen. Lukt dat niet, dan sterft de cel of ze leeft verder met een fout in het DNA: een \textbf{mutatie}. Zo'n fout kan jaren later tot kanker leiden.
+
+\begin{proposition}[foldable=true,title={Wat bepaalt de schade?}]\nl
+    \begin{itemize}
+        \item \textbf{Hoeveel straling} je lichaam opneemt: de dosis. Een zeer grote dosis in korte tijd maakt je snel ziek (stralingsziekte). Een kleine dosis geeft een kleine extra kans op kanker.
+        \item \textbf{De soort straling}: alfastraling die in het lichaam vrijkomt, richt het meeste schade aan.
+        \item \textbf{Welk weefsel} bestraald wordt: cellen die vaak delen, zijn het gevoeligst. Voorbeelden zijn het beenmerg, de darmwand en een ongeboren kind.
+        \item \textbf{De tijd}: dezelfde dosis verspreid over een lange tijd is minder schadelijk, want de cellen kunnen zich dan herstellen.
+    \end{itemize}
+\end{proposition}
+
+Beschadigt straling het DNA van een eicel of een zaadcel, dan kan de fout doorgegeven worden aan de kinderen. Dat noemen we \textbf{genetische schade}. Schade bij de persoon zelf heet \textbf{lichamelijke schade}.
+
+\begin{question}
+    Waarom zijn de cellen van het beenmerg gevoeliger voor straling dan spiercellen?
+
+    \begin{multipleChoice}
+        \choice{Beenmerg zit dichter bij de huid.}
+        \choice[correct]{Beenmergcellen delen vaak, zodat een fout in het DNA snel doorgegeven wordt.}
+        \choice{Beenmerg bevat meer water dan spieren.}
+        \choice{Spiercellen hebben geen DNA.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Het beenmerg maakt voortdurend nieuwe bloedcellen. Cellen die vaak delen, hebben minder tijd om schade te herstellen en geven een fout snel door.
+    \end{solution}
+\end{question}
+
+\section{Materialen}\label{sec:straling-materialen_6BCTE}
+Ook in materialen breken er bindingen of raken atomen van hun plaats.
+\begin{itemize}
+    \item \textbf{Kunststoffen} en rubber kunnen verkleuren, hard worden en barsten. Wie een plastic verpakking met straling steriliseert, moet dus een kunststof kiezen die daartegen kan.
+    \item \textbf{Staal} in een kernreactor wordt na jaren broos doordat neutronen atomen uit het rooster stoten. Daarom controleert men het reactorvat regelmatig.
+    \item \textbf{Elektronica} kan storingen krijgen.
+\end{itemize}
+
+\begin{question}
+    Vul aan. Staal dat lang bestraald wordt met neutronen, wordt \wordChoice{\choice{soepeler}\choice[correct]{brozer}\choice{magnetisch}} en kan daardoor makkelijker \wordChoice{\choice[correct]{breken}\choice{roesten}\choice{smelten}}.
+
+    \begin{solution}\nl
+        De neutronen stoten atomen van hun plaats in het rooster. Het staal kan daardoor minder vervormen en breekt makkelijker.
+    \end{solution}
+\end{question}
+
+\section{Waar komt de straling vandaan?}\label{sec:bronnen-straling_6BCTE}
+Er is altijd straling rondom je, ook ver van een kerncentrale. Ze komt voor een groot deel van de natuur.
+
+\begin{definition}[foldable=true,title={Natuurlijke en kunstmatige bronnen}]\nl
+    \begin{itemize}
+        \item \textbf{Natuurlijke bronnen}: radongas uit de bodem, radioactieve stoffen in de bodem en in bouwmaterialen, straling uit de ruimte en radioactieve stoffen in voeding en in je eigen lichaam.
+        \item \textbf{Kunstmatige bronnen}: vooral medische onderzoeken en behandelingen. Industrie en kerncentrales dragen veel minder bij.
+    \end{itemize}
+\end{definition}
+
+% bron: FANC, Schatting van de gemiddelde blootstelling aan ioniserende straling in België in 2021, zelfde cijfers als 5de/dosis_effecten
+Tabel~\ref{tab:dosis_belg_6BCTE} toont hoeveel straling een Belg gemiddeld per jaar oploopt, uitgedrukt in millisievert (mSv). Wat een sievert is, leer je in het volgende onderdeel.
+
+\begin{table}[ht!]
+    \begin{center}
+        \begin{tabular}{l l c c}
+            \toprule
+            & bron & dosis per jaar & aandeel \\
+            \midrule
+            natuurlijk & radon (inademen) & $1{,}4\,\mathrm{mSv}$ & $33\,\%$ \\
+            & bodem en bouwmaterialen & $0{,}4\,\mathrm{mSv}$ & $9\,\%$ \\
+            & straling uit de ruimte & $0{,}3\,\mathrm{mSv}$ & $7\,\%$ \\
+            & voeding en drinkwater & $0{,}3\,\mathrm{mSv}$ & $7\,\%$ \\
+            kunstmatig & medische toepassingen & $1{,}9\,\mathrm{mSv}$ & $44\,\%$ \\
+            & andere (kerncentrales, industrie, \ldots) & $< 0{,}01\,\mathrm{mSv}$ & $< 1\,\%$ \\
+            \midrule
+            & totaal & $4{,}3\,\mathrm{mSv}$ & $100\,\%$ \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    \caption{Gemiddelde jaarlijkse dosis van een Belg, geschat voor het jaar 2021. Bron: FANC, rapport over de bevolkingsdosis (2025).}
+    \label{tab:dosis_belg_6BCTE}
+\end{table}
+
+\begin{remark}[title={Radon}]\nl
+    Radon is een radioactief edelgas dat uit de bodem komt. Het kan zich ophopen in kelders en woningen, vooral in het zuiden van België. Wie het inademt, krijgt alfastralers in de longen. Goed verluchten helpt.
+\end{remark}
+
+\begin{question}
+    Welke uitspraken volgen uit tabel~\ref{tab:dosis_belg_6BCTE}? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{Meer dan de helft van de dosis komt van natuurlijke bronnen.}
+        \choice{Kerncentrales zijn de grootste kunstmatige bron.}
+        \choice[correct]{Medische toepassingen zijn de grootste bron.}
+        \choice{Zonder kerncentrales zou de dosis gehalveerd zijn.}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        De natuurlijke bronnen zijn samen $33\,\% + 9\,\% + 7\,\% + 7\,\% = 56\,\%$. Medische toepassingen zijn met $44\,\%$ de grootste bron. Kerncentrales en industrie dragen minder dan een procent bij.
+    \end{solution}
+\end{question}
+
+\end{document}

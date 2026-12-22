@@ -1,0 +1,155 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Vraagstukken inductie: basisoefeningen}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Basisoefeningen op de magnetische flux en de gemiddelde inductiespanning met de wet van Faraday.
+\end{abstract}
+\maketitle
+
+\section{Magnetische flux}
+
+%———————————————————————————————————————
+% BASIS 1: flux loodrecht
+\begin{exercise}
+    Een vlakke winding met een oppervlakte van $50\,\mathrm{cm^2}$ staat loodrecht op een homogeen magnetisch veld van $20\,\mathrm{mT}$. Bereken de flux door de winding.
+
+    \[ \Phi = \answer[tolerance=0.025,onlineshowanswerbutton]{1.0} \cdot 10^{-4}\,\mathrm{Wb} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & A = 50\,\mathrm{cm^2} = 5{,}0 \cdot 10^{-3}\,\mathrm{m^2} & & B = 20\,\mathrm{mT} = 2{,}0 \cdot 10^{-2}\,\mathrm{T} & & \alpha = 0^\circ
+        \end{align*}
+
+        \underline{Gevraagd:} $\Phi$
+
+        \underline{Oplossing:} Het vlak staat loodrecht op het veld, dus de normaal is evenwijdig met het veld: $\alpha = 0^\circ$ en $\cos\alpha = 1$.
+        \begin{align*}
+            \Phi &= B \cdot A \cdot \cos\alpha = 2{,}0 \cdot 10^{-2}\,\mathrm{T} \cdot 5{,}0 \cdot 10^{-3}\,\mathrm{m^2} \cdot 1 = \boxed{1{,}0 \cdot 10^{-4}\,\mathrm{Wb}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 2: flux schuin
+\begin{exercise}
+    Een rechthoekige winding van $15\,\mathrm{cm}$ op $10\,\mathrm{cm}$ hangt in een homogeen magnetisch veld van $0{,}30\,\mathrm{T}$. De normaal op de winding maakt een hoek van $50^\circ$ met het veld. Bereken de flux door de winding.
+
+    \[ \Phi = \answer[tolerance=0.07,onlineshowanswerbutton]{2.9} \cdot 10^{-3}\,\mathrm{Wb} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & A = 0{,}15\,\mathrm{m} \cdot 0{,}10\,\mathrm{m} = 1{,}5 \cdot 10^{-2}\,\mathrm{m^2} & & B = 0{,}30\,\mathrm{T} & & \alpha = 50^\circ
+        \end{align*}
+
+        \underline{Gevraagd:} $\Phi$
+
+        \underline{Oplossing:}
+        \begin{align*}
+            \Phi &= B \cdot A \cdot \cos\alpha = 0{,}30\,\mathrm{T} \cdot 1{,}5 \cdot 10^{-2}\,\mathrm{m^2} \cdot \cos 50^\circ = \boxed{2{,}9 \cdot 10^{-3}\,\mathrm{Wb}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+\section{Gemiddelde inductiespanning}
+
+%———————————————————————————————————————
+% BASIS 3: U_i uit Delta Phi
+\begin{exercise}
+    De flux door een spoel met $500$ windingen daalt in $0{,}050\,\mathrm{s}$ van $4{,}0 \cdot 10^{-4}\,\mathrm{Wb}$ naar nul. Bereken de gemiddelde inductiespanning.
+
+    \[ |U_i| = \answer[tolerance=0.1,onlineshowanswerbutton]{4.0} \, \mathrm{V} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & N = 500 & & |\Delta\Phi| = 4{,}0 \cdot 10^{-4}\,\mathrm{Wb} & & \Delta t = 0{,}050\,\mathrm{s}
+        \end{align*}
+
+        \underline{Gevraagd:} $|U_i|$
+
+        \underline{Oplossing:}
+        \begin{align*}
+            |U_i| &= N \cdot \frac{|\Delta\Phi|}{\Delta t} = 500 \cdot \frac{4{,}0 \cdot 10^{-4}\,\mathrm{Wb}}{0{,}050\,\mathrm{s}} = \boxed{4{,}0\,\mathrm{V}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 4: U_i uit Delta B
+\begin{exercise}
+    Een spoel met $250$ windingen en een doorsnede van $20\,\mathrm{cm^2}$ staat met haar as evenwijdig met een magnetisch veld. Het veld stijgt in $0{,}30\,\mathrm{s}$ gelijkmatig van nul naar $0{,}60\,\mathrm{T}$. Bereken de gemiddelde inductiespanning.
+
+    \[ |U_i| = \answer[tolerance=0.025,onlineshowanswerbutton]{1.0} \, \mathrm{V} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & N = 250 & & A = 20\,\mathrm{cm^2} = 2{,}0 \cdot 10^{-3}\,\mathrm{m^2} & & \Delta B = 0{,}60\,\mathrm{T} & & \Delta t = 0{,}30\,\mathrm{s}
+        \end{align*}
+
+        \underline{Gevraagd:} $|U_i|$
+
+        \underline{Oplossing:} De as van de spoel is evenwijdig met het veld, dus $\alpha = 0^\circ$. Enkel $B$ verandert: $\Delta\Phi = \Delta B \cdot A$.
+        \begin{align*}
+            |\Delta\Phi| &= 0{,}60\,\mathrm{T} \cdot 2{,}0 \cdot 10^{-3}\,\mathrm{m^2} = 1{,}2 \cdot 10^{-3}\,\mathrm{Wb}\\
+            |U_i| &= N \cdot \frac{|\Delta\Phi|}{\Delta t} = 250 \cdot \frac{1{,}2 \cdot 10^{-3}\,\mathrm{Wb}}{0{,}30\,\mathrm{s}} = \boxed{1{,}0\,\mathrm{V}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 5: Delta t berekenen
+\begin{exercise}
+    In een spoel met $1000$ windingen verandert de flux met $2{,}5 \cdot 10^{-4}\,\mathrm{Wb}$. De gemiddelde inductiespanning is $5{,}0\,\mathrm{V}$. Hoelang duurde de verandering?
+
+    \[ \Delta t = \answer[tolerance=0.0013,onlineshowanswerbutton]{0.050} \, \mathrm{s} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & N = 1000 & & |\Delta\Phi| = 2{,}5 \cdot 10^{-4}\,\mathrm{Wb} & & |U_i| = 5{,}0\,\mathrm{V}
+        \end{align*}
+
+        \underline{Gevraagd:} $\Delta t$
+
+        \underline{Oplossing:} We vormen de wet van Faraday om naar $\Delta t$.
+        \begin{align*}
+            \Delta t &= N \cdot \frac{|\Delta\Phi|}{|U_i|} = 1000 \cdot \frac{2{,}5 \cdot 10^{-4}\,\mathrm{Wb}}{5{,}0\,\mathrm{V}} = \boxed{5{,}0 \cdot 10^{-2}\,\mathrm{s}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 6: N berekenen
+\begin{exercise}
+    Een ontwerper wil een spoel die een gemiddelde spanning van $12\,\mathrm{V}$ levert als de flux in $0{,}10\,\mathrm{s}$ met $3{,}0 \cdot 10^{-3}\,\mathrm{Wb}$ verandert. Hoeveel windingen heeft de spoel nodig?
+
+    \[ N = \answer[tolerance=10,onlineshowanswerbutton]{400} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & |U_i| = 12\,\mathrm{V} & & |\Delta\Phi| = 3{,}0 \cdot 10^{-3}\,\mathrm{Wb} & & \Delta t = 0{,}10\,\mathrm{s}
+        \end{align*}
+
+        \underline{Gevraagd:} $N$
+
+        \underline{Oplossing:}
+        \begin{align*}
+            N &= \frac{|U_i| \cdot \Delta t}{|\Delta\Phi|} = \frac{12\,\mathrm{V} \cdot 0{,}10\,\mathrm{s}}{3{,}0 \cdot 10^{-3}\,\mathrm{Wb}} = \boxed{400}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+\end{document}

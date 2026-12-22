@@ -1,0 +1,159 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Vraagstukken radioactiviteit: vervalwet en activiteit}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Oefeningen op de vervalwet, de activiteit en de energie die bij verval vrijkomt.
+\end{abstract}
+\maketitle
+
+\section{Vervalwet en activiteit}
+Gebruik de gegevens van de nucliden uit de appendix, zie~\verwijs[Tabel met nucliden]{app:gegevens_nucliden}{appendix_gegevens_nucliden}. Neem $1\,\mathrm{u} = 1{,}66054 \cdot 10^{-27}\,\mathrm{kg}$ en $1$ jaar $= 365{,}25$ dagen.
+
+%———————————————————————————————————————
+% GEV 1: vervalwet activiteit
+\begin{exercise}
+    Een patiënt krijgt jodium-131 met een activiteit van $4{,}0\,\mathrm{GBq}$. Bereken de activiteit na $14$ dagen. Hou alleen rekening met het radioactief verval.
+
+    \[ A = \answer[tolerance=0.03,onlineshowanswerbutton]{1.2} \cdot 10^{9}\,\mathrm{Bq} \]
+
+    \begin{solution}\nl
+        \textbf{Gegevens}: $A_0 = 4{,}0\,\mathrm{GBq}$, $t = 14\,\mathrm{d}$, $T_{1/2} = 8{,}0207\,\mathrm{d}$
+
+        \textbf{Gevraagd}: $A$
+
+        \textbf{Oplossing}:
+        \[ A = A_0 \cdot \left(\frac{1}{2}\right)^{t/T_{1/2}} = 4{,}0\,\mathrm{GBq} \cdot \left(\frac{1}{2}\right)^{14/8{,}0207} = 1{,}2\,\mathrm{GBq} = \boxed{1{,}2 \cdot 10^{9}\,\mathrm{Bq}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEV 2: fractie na 100 jaar
+\begin{exercise}
+    Welk percentage van het strontium-90 dat in 1986 bij het ongeval in Tsjernobyl vrijkwam, is in 2086 nog niet vervallen?
+
+    \[ \answer[tolerance=0.2,onlineshowanswerbutton]{9.0}\,\% \]
+
+    \begin{solution}\nl
+        \textbf{Gegevens}: $t = 100$ jaar, $T_{1/2} = 28{,}79$ jaar
+
+        \textbf{Gevraagd}: $\frac{N}{N_0}$
+
+        \textbf{Oplossing}:
+        \[ \frac{N}{N_0} = \left(\frac{1}{2}\right)^{100/28{,}79} = 0{,}090 = \boxed{9{,}0\,\%} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEV 3: tijd berekenen
+\begin{exercise}
+    Hoeveel jaar duurt het tot de activiteit van cesium-137 gedaald is tot $1{,}0\,\%$ van de beginwaarde?
+
+    \[ t = \answer[tolerance=5,onlineshowanswerbutton]{200}\,\text{jaar} \]
+
+    \begin{hint}
+        Neem van beide leden van de vervalwet het logaritme.
+    \end{hint}
+
+    \begin{solution}\nl
+        \textbf{Gegevens}: $\frac{A}{A_0} = 0{,}010$, $T_{1/2} = 30{,}1671$ jaar
+
+        \textbf{Gevraagd}: $t$
+
+        \textbf{Oplossing}:
+        \[ \left(\frac{1}{2}\right)^{t/T_{1/2}} = 0{,}010 \quad\Rightarrow\quad t = T_{1/2} \cdot \frac{\log 0{,}010}{\log 0{,}5} = 30{,}1671\,\text{jaar} \cdot 6{,}64 = \boxed{2{,}0 \cdot 10^{2}\,\text{jaar}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEV 4: aantal kernen uit activiteit
+\begin{exercise}
+    Een schildklier bevat jodium-131 met een activiteit van $5{,}0\,\mathrm{kBq}$. Hoeveel jodium-131-kernen zijn dat en wat is hun massa?
+
+    \[ N = \answer[tolerance=0.1,onlineshowanswerbutton]{5.0} \cdot 10^{9} \qquad m = \answer[tolerance=0.03,onlineshowanswerbutton]{1.1} \cdot 10^{-15}\,\mathrm{kg} \]
+
+    \begin{solution}\nl
+        \textbf{Gegevens}: $A = 5{,}0 \cdot 10^{3}\,\mathrm{Bq}$, $T_{1/2} = 8{,}0207\,\mathrm{d}$, $m_{\text{I}} = 130{,}906126\,\mathrm{u}$
+
+        \textbf{Gevraagd}: $N$ en $m$
+
+        \textbf{Oplossing}:
+        \begin{align*}
+            T_{1/2} &= 8{,}0207 \cdot 86\,400\,\mathrm{s} = 6{,}9299 \cdot 10^{5}\,\mathrm{s} \\
+            N &= \frac{A \cdot T_{1/2}}{\ln 2} = \frac{5{,}0 \cdot 10^{3}\,\mathrm{s}^{-1} \cdot 6{,}9299 \cdot 10^{5}\,\mathrm{s}}{0{,}693} = \boxed{5{,}0 \cdot 10^{9}} \\
+            m &= N \cdot m_{\text{I}} = 5{,}0 \cdot 10^{9} \cdot 130{,}906126 \cdot 1{,}66054 \cdot 10^{-27}\,\mathrm{kg} = \boxed{1{,}1 \cdot 10^{-15}\,\mathrm{kg}}
+        \end{align*}
+        Een activiteit die je makkelijk meet, komt dus van een onvoorstelbaar kleine massa.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEV 5: rookmelder
+\begin{exercise}
+    In sommige rookmelders zit een klein bronnetje americium-241 met een activiteit van $37\,\mathrm{kBq}$. Bereken de massa americium.
+
+    \[ m = \answer[tolerance=0.07,onlineshowanswerbutton]{2.9} \cdot 10^{-10}\,\mathrm{kg} \]
+
+    \begin{solution}\nl
+        \textbf{Gegevens}: $A = 3{,}7 \cdot 10^{4}\,\mathrm{Bq}$, $T_{1/2} = 432{,}2$ jaar, $m_{\text{Am}} = 241{,}056827\,\mathrm{u}$
+
+        \textbf{Gevraagd}: $m$
+
+        \textbf{Oplossing}:
+        \begin{align*}
+            T_{1/2} &= 432{,}2 \cdot 365{,}25 \cdot 86\,400\,\mathrm{s} = 1{,}3639 \cdot 10^{10}\,\mathrm{s} \\
+            N &= \frac{A \cdot T_{1/2}}{\ln 2} = \frac{3{,}7 \cdot 10^{4}\,\mathrm{s}^{-1} \cdot 1{,}3639 \cdot 10^{10}\,\mathrm{s}}{0{,}693} = 7{,}28 \cdot 10^{14} \\
+            m &= N \cdot m_{\text{Am}} = 7{,}28 \cdot 10^{14} \cdot 241{,}056827 \cdot 1{,}66054 \cdot 10^{-27}\,\mathrm{kg} = \boxed{2{,}9 \cdot 10^{-10}\,\mathrm{kg}}
+        \end{align*}
+        Dat is ongeveer $0{,}3\,\mathrm{\mu g}$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEV 6: C-14
+\begin{exercise}
+    Een houten werktuig heeft nog $60\,\%$ van de koolstof-14-activiteit van vers hout. Hoe oud is het werktuig?
+
+    \[ t = \answer[tolerance=100,onlineshowanswerbutton]{4200}\,\text{jaar} \]
+
+    \begin{solution}\nl
+        \textbf{Gegevens}: $\frac{A}{A_0} = 0{,}60$, $T_{1/2} = 5{,}7 \cdot 10^{3}$ jaar
+
+        \textbf{Gevraagd}: $t$
+
+        \textbf{Oplossing}:
+        \[ t = T_{1/2} \cdot \frac{\log 0{,}60}{\log 0{,}5} = 5{,}7 \cdot 10^{3}\,\text{jaar} \cdot 0{,}737 = \boxed{4{,}2 \cdot 10^{3}\,\text{jaar}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEV 7: energie alfaverval
+\begin{exercise}
+    Bereken de energie die vrijkomt bij het alfaverval van polonium-210. Gebruik de atoommassa's uit de appendix.
+    \[ \ce{^{210}_{84}Po} \rightarrow \ce{^{206}_{82}Pb} + \ce{^{4}_{2}He} \]
+
+    \[ E = \answer[tolerance=0.1,onlineshowanswerbutton]{5.41}\,\mathrm{MeV} \]
+
+    \begin{solution}\nl
+        \textbf{Gegevens}: $m_{\text{Po}} = 209{,}982874\,\mathrm{u}$, $m_{\text{Pb}} = 205{,}974465\,\mathrm{u}$, $m_{\text{He}} = 4{,}002603\,\mathrm{u}$
+
+        \textbf{Gevraagd}: $E$
+
+        \textbf{Oplossing}: met atoommassa's tellen de elektronen links ($84$) en rechts ($82 + 2$) even zwaar mee.
+        \begin{align*}
+            \Delta m &= 209{,}982874\,\mathrm{u} - \left(205{,}974465\,\mathrm{u} + 4{,}002603\,\mathrm{u}\right) = 0{,}005806\,\mathrm{u} \\
+            E &= 0{,}005806\,\mathrm{u} \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}} = \boxed{5{,}408\,\mathrm{MeV}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+\end{document}

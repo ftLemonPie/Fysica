@@ -1,0 +1,144 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (6 BCTE, vereenvoudigde versie van 5de/radioactiviteit_straling: zonder quarks en neutrino's, beta-plus Extra)
+\title{Soorten kernstraling}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Alfa-, bèta- en gammastraling: wat zijn het en wat gebeurt er met de kern?
+\end{abstract}
+\maketitle
+\label{ond:radioactiviteit_straling_6BCTE}
+
+\section{Alfa, bèta en gamma}\label{sec:soorten-straling_6BCTE}
+Radioactieve stoffen in de natuur zenden drie soorten straling uit: alfastraling ($\alpha$), bètastraling ($\beta$) en gammastraling ($\gamma$), zie figuur~\ref{fig:soorten_straling_6BCTE}. Alfa- en bètastraling bestaan uit deeltjes. Gammastraling is een elektromagnetische golf, net als licht en röntgenstraling, maar met veel meer energie.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[nn/.style={circle, thin, draw=black!50, top color=black!10, bottom color=black!40, minimum size=4mm, inner sep=0pt}, pp/.style={circle, thin, draw=black!50, top color=red!50, bottom color=red!90!black, minimum size=4mm, inner sep=0pt}]
+            \foreach \dx/\t in {0/{alfastraling}, 4.2/{bètastraling}, 8.4/{gammastraling}} {
+                \begin{scope}[xshift=\dx cm]
+                    \fill[black!10] (0,0) circle (0.75);
+                    \foreach \a in {0,60,...,300} {\node[pp] at (\a:0.38) {};}
+                    \foreach \a in {30,90,...,330} {\node[nn] at (\a:0.62) {};}
+                    \node[pp] at (0,0) {};
+                    \node[below] at (0.6,-0.95) {\t};
+                \end{scope}
+            }
+            \begin{scope}[shift={(1.6,0)}]
+                \node[pp] at (-0.17,0.17) {}; \node[nn] at (0.17,0.17) {}; \node[nn] at (-0.17,-0.17) {}; \node[pp] at (0.17,-0.17) {};
+                \draw[snelheid] (0.45,0) -- (1.2,0) node[above]{$\vec{v}$};
+                \node[above, font=\footnotesize] at (0,0.4) {$\ce{^{4}_{2}He}$};
+            \end{scope}
+            \begin{scope}[shift={(5.8,0)}]
+                \node[neglading, minimum size=3mm, font=\tiny] at (0,0) {$-$};
+                \draw[snelheid] (0.25,0) -- (1.2,0) node[above]{$\vec{v}$};
+                \node[above, font=\footnotesize] at (0,0.2) {$\ce{^{0}_{-1}e}$};
+            \end{scope}
+            % scheidingslijnen tussen de drie deelfiguren
+            \draw[dashed, black!40] (3.12,-1.4) -- (3.12,1.1);
+            \draw[dashed, black!40] (7.33,-1.4) -- (7.33,1.1);
+            % foton (golflijn, geen vector)
+            \begin{scope}[shift={(9.6,0)}]
+                \draw[orange!80!black, thick, domain=0:1.2, samples=80] plot ({\x},{0.15*sin(\x*1200)});
+                \draw[-{Latex[length=2.5mm]}, orange!80!black, thick] (1.2,0) -- (1.55,0);
+                \node[orange!80!black, above, font=\footnotesize] at (0.6,0.2) {$\gamma$};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{De drie soorten natuurlijke kernstraling. Bij alfastraling verlaat een heliumkern de kern, bij bètastraling een elektron. Gammastraling is een elektromagnetische golf (golflijn). De pijl $\vec{v}$ is de snelheid van het uitgezonden deeltje. Protonen zijn rood, neutronen grijs.}
+    \label{fig:soorten_straling_6BCTE}
+\end{figure}
+%---------------------------
+
+\begin{definition}[foldable=true,title={Alfa-, bèta- en gammastraling}]\nl
+    \begin{itemize}
+        \item \textbf{Alfastraling}: de kern stoot een heliumkern $\ce{^{4}_{2}He}$ uit (twee protonen en twee neutronen). Dat gebeurt vooral bij zeer zware kernen.
+        \item \textbf{Bètastraling}: in de kern verandert een neutron in een proton. Daarbij ontstaat een elektron $\ce{^{0}_{-1}e}$ dat de kern met een grote snelheid verlaat. Dat gebeurt bij kernen met te veel neutronen.
+        \item \textbf{Gammastraling}: de kern geeft overtollige energie af als elektromagnetische straling. Dat gebeurt vaak net na het uitzenden van alfa- of bètastraling.
+    \end{itemize}
+\end{definition}
+
+\section{Een vervalreactie opschrijven}\label{sec:vervalreactie_6BCTE}
+Net als bij kernsplijting en kernfusie blijven de som bovenaan en de som onderaan gelijk, zie~\verwijs[Kernsplijting en kernfusie]{ond:atoomkern_fusie_splijting_6BCTE}{atoomkern_fusie_splijting_6BCTE}. Zo vind je de dochterkern, zie tabel~\ref{tab:verval_regels_6BCTE}.
+
+\begin{table}[ht!]
+    \begin{center}
+        \begin{tabular}{l l l l}
+            \toprule
+            straling & massagetal $A$ & atoomnummer $Z$ & element \\
+            \midrule
+            alfa & daalt met $4$ & daalt met $2$ & verandert \\
+            bèta & blijft gelijk & stijgt met $1$ & verandert \\
+            gamma & blijft gelijk & blijft gelijk & verandert niet \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    \caption{Wat gebeurt er met de kern bij elke soort straling?}
+    \label{tab:verval_regels_6BCTE}
+\end{table}
+
+\begin{example}[foldable=true,title={Alfaverval van radium-226}]\nl
+    Radium-226 zit in kleine hoeveelheden in de bodem. Het vervalt door alfastraling uit te zenden. Welke stof ontstaat er?
+    \begin{itemize}
+        \item bovenaan: $226 = A + 4$, dus $A = 222$
+        \item onderaan: $88 = Z + 2$, dus $Z = 86$
+    \end{itemize}
+    Element $86$ is radon:
+    \[
+        \ce{^{226}_{88}Ra} \rightarrow \ce{^{222}_{86}Rn} + \ce{^{4}_{2}He}
+    \]
+    Radon is een radioactief edelgas. Het kan uit de bodem in kelders dringen.
+\end{example}
+
+\begin{example}[foldable=true,title={Bètaverval van kobalt-60}]\nl
+    Kobalt-60 zendt bètastraling uit. Welke stof ontstaat er?
+    \begin{itemize}
+        \item bovenaan: $60 = A + 0$, dus $A = 60$
+        \item onderaan: $27 = Z + (-1)$, dus $Z = 28$
+    \end{itemize}
+    Element $28$ is nikkel:
+    \[
+        \ce{^{60}_{27}Co} \rightarrow \ce{^{60}_{28}Ni} + \ce{^{0}_{-1}e}
+    \]
+    De nikkelkern heeft na het verval te veel energie. Ze zendt daarom meteen ook gammastraling uit. Met die gammastraling steriliseert men medisch materiaal.
+\end{example}
+
+\begin{remark}[title={Nog een deeltje}]\nl
+    Bij bètaverval ontstaat ook een antineutrino: een neutraal deeltje dat bijna nergens mee reageert. Het speelt geen rol voor de veiligheid. We laten het in deze cursus weg uit de reactie. In andere boeken of op websites kan je het wel zien staan als $\bar{\nu}_e$.
+\end{remark}
+
+\begin{question}
+    Cesium-137 ($Z = 55$) zendt bètastraling uit. Welke dochterkern ontstaat er?
+
+    \begin{multipleChoice}
+        \choice{$\ce{^{133}_{53}I}$}
+        \choice{$\ce{^{137}_{54}Xe}$}
+        \choice[correct]{$\ce{^{137}_{56}Ba}$}
+        \choice{$\ce{^{138}_{55}Cs}$}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Bij bètastraling blijft $A$ gelijk ($137$) en stijgt $Z$ met $1$, van $55$ naar $56$. Element $56$ is barium.
+    \end{solution}
+\end{question}
+
+\begin{question}
+    Vul aan. Bij alfastraling verliest de kern \wordChoice{\choice{één neutron}\choice[correct]{twee protonen en twee neutronen}\choice{vier protonen}}. Bij \wordChoice{\choice{alfastraling}\choice{bètastraling}\choice[correct]{gammastraling}} blijft het element hetzelfde.
+
+    \begin{solution}\nl
+        Een alfadeeltje is een heliumkern: twee protonen en twee neutronen. Bij gammastraling verliest de kern alleen energie en geen protonen.
+    \end{solution}
+\end{question}
+
+\begin{remark}[expandable=true,title={Extra: bèta-plusstraling}]\nl
+    Kernen met te veel protonen komen in de natuur bijna niet voor, maar je kan ze wel maken. In zo'n kern kan een proton veranderen in een neutron. Daarbij ontstaat een \textbf{positron}: een deeltje zoals een elektron, maar met een positieve lading. Ontmoet het een elektron, dan verdwijnen ze allebei en ontstaat er gammastraling. Een PET-scanner in het ziekenhuis gebruikt dat om een tumor te vinden, meestal met fluor-18:
+    \[
+        \ce{^{18}_{9}F} \rightarrow \ce{^{18}_{8}O} + \ce{^{0}_{+1}e}
+    \]
+    In de tabel met nucliden staat deze straling als $\beta^+$ en de gewone bètastraling als $\beta^-$.
+\end{remark}
+
+\end{document}

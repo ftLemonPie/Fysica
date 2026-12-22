@@ -1,0 +1,49 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+%versie voor 1 uur: zonder evenwijdige geleiders en toepassingen met vrije ladingen
+\title{Samenvatting: de lorentzkracht}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Samenvatting van de lorentzkracht op een stroomvoerende geleider en op een bewegende lading, met de elektromotor, de luidspreker en het noorderlicht.
+\end{abstract}
+
+\begin{onlineOnly}%voor bladindeling
+    \maketitle
+\end{onlineOnly}
+
+\newgeometry{left=3cm,bottom=0.1cm}
+\pagestyle{empty}
+
+\begin{conclusion}[title={Samenvatting}]\nl
+
+    % Geleider
+    \samenbox{Lorentzkracht op een stroomvoerende geleider}{
+        Een magnetisch veld oefent een kracht uit op een stroomvoerende geleider. $\vec{F}_L$ staat loodrecht op de stroom en op het veld. \textbf{Pistoolregel} (rechterhand): wijsvinger volgens $I$, middenvinger volgens $\vec{B}$, duim geeft $\vec{F}_L$. Zie vergelijking~\verwijs[voor een geleider]{eq:F_L_geleider}{lorentzkracht_geleider}:
+        \[ F_L = B \cdot I \cdot \ell \cdot \sin\alpha \qquad 1\,\mathrm{T} = 1\,\frac{\mathrm{N}}{\mathrm{A\cdot m}} \]
+        met $\alpha$ de hoek tussen de stroom en het veld. Loodrecht: maximale kracht. Evenwijdig: geen kracht.
+    }
+
+    % Lading
+    \samenbox{Lorentzkracht op een bewegende lading}{
+        De kracht op een geleider is de som van de krachten op de bewegende ladingen erin. Ook vrije ladingen ondervinden die kracht, zie vergelijking~\verwijs[voor een lading]{eq:F_L_lading}{lorentzkracht_lading}:
+        \[ F_L = |q| \cdot v \cdot B \cdot \sin\alpha \]
+        Positieve lading: pistoolregel met de wijsvinger volgens $\vec{v}$. Negatieve lading: omgekeerde zin. Een lading in rust of evenwijdig met het veld: geen kracht. $\vec{F}_L$ staat loodrecht op $\vec{v}$: de lorentzkracht verricht \textbf{geen arbeid}, de grootte van de snelheid blijft gelijk, enkel de richting verandert (cirkelbaan in een homogeen veld).
+    }
+
+    % Winding, motor, luidspreker
+    \samenbox{Winding, elektromotor en luidspreker}{
+        Op een stroomvoerende winding in een magnetisch veld werken twee tegengestelde krachten die de winding doen \textbf{draaien}, tot haar vlak loodrecht op het veld staat. Dat is het principe van de \textbf{elektromotor}. In een \textbf{luidspreker} duwt de lorentzkracht een spoeltje met het membraan heen en weer als de stroom van zin wisselt.
+    }
+
+    % Aarde
+    \samenbox{Schermwerking van de aarde en noorderlicht}{
+        Het magnetisch veld van de aarde buigt geladen deeltjes uit de ruimte af. Deeltjes die binnendringen, spiralen langs de veldlijnen naar de poolgebieden en doen daar de atmosfeer oplichten: het \textbf{noorderlicht}.
+    }
+
+\end{conclusion}
+
+\restoregeometry
+\pagestyle{plain}
+\end{document}

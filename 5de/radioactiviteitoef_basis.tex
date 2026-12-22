@@ -1,0 +1,135 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Vraagstukken radioactiviteit: basisoefeningen}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Basisoefeningen op vervalvergelijkingen, vervalreeksen en de halveringstijd.
+\end{abstract}
+\maketitle
+
+\section{Basisoefeningen radioactiviteit}
+Gebruik de gegevens van de nucliden uit de appendix, zie~\verwijs[Tabel met nucliden]{app:gegevens_nucliden}{appendix_gegevens_nucliden}.
+
+%———————————————————————————————————————
+% BASIS 1: alfaverval
+\begin{exercise}
+    Polonium-210 is een alfastraler. Vul de vervalvergelijking aan:
+    \[ \ce{^{210}_{84}Po} \rightarrow {}^{A}_{Z}\mathrm{X} + \ce{^{4}_{2}He} \]
+
+    \[ A = \answer[onlineshowanswerbutton]{206} \qquad Z = \answer[onlineshowanswerbutton]{82} \]
+
+    De dochterkern is een kern van \wordChoice{\choice{kwik}\choice{thallium}\choice[correct]{lood}\choice{bismut}}.
+
+    \begin{solution}\nl
+        Bovenaan: $210 = A + 4$, dus $A = 206$. Onderaan: $84 = Z + 2$, dus $Z = 82$: lood.
+        \[ \ce{^{210}_{84}Po} \rightarrow \ce{^{206}_{82}Pb} + \ce{^{4}_{2}He} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 2: beta-min
+\begin{exercise}
+    Strontium-90 vervalt door bèta-minverval. Vul de vervalvergelijking aan:
+    \[ \ce{^{90}_{38}Sr} \rightarrow {}^{A}_{Z}\mathrm{X} + \ce{^{0}_{-1}e} + \bar{\nu}_e \]
+
+    \[ A = \answer[onlineshowanswerbutton]{90} \qquad Z = \answer[onlineshowanswerbutton]{39} \]
+
+    \begin{solution}\nl
+        Bovenaan: $90 = A + 0$, dus $A = 90$. Onderaan: $38 = Z + (-1)$, dus $Z = 39$: yttrium-90.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 3: beta-plus
+\begin{exercise}
+    Koolstof-11 wordt gebruikt bij PET-scans en vervalt door bèta-plusverval. Vul de vervalvergelijking aan en benoem de dochterkern.
+    \[ \ce{^{11}_{6}C} \rightarrow {}^{A}_{Z}\mathrm{X} + \ce{^{0}_{+1}e} + \nu_e \]
+
+    \[ A = \answer[onlineshowanswerbutton]{11} \qquad Z = \answer[onlineshowanswerbutton]{5} \]
+
+    De dochterkern is \wordChoice{\choice[correct]{boor-11}\choice{stikstof-11}\choice{koolstof-10}\choice{beryllium-7}}.
+
+    \begin{solution}\nl
+        Onderaan: $6 = Z + 1$, dus $Z = 5$: boor. Het massagetal blijft $11$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 4: vervalreeks radon
+\begin{exercise}
+    Radon-222 vervalt via een reeks stappen naar lood-210. Hoeveel alfa- en hoeveel bèta-minvervallen zitten er in die reeks?
+
+    \[ \text{aantal } \alpha = \answer[onlineshowanswerbutton]{3} \qquad \text{aantal } \beta^- = \answer[onlineshowanswerbutton]{2} \]
+
+    \begin{hint}
+        Alleen alfaverval verandert het massagetal. Kijk daarna naar het atoomnummer.
+    \end{hint}
+
+    \begin{solution}\nl
+        Het massagetal daalt van $222$ naar $210$: dat is $12 = 3 \cdot 4$, dus $3$ alfavervallen. Daardoor zou $Z$ dalen met $3 \cdot 2 = 6$, van $86$ naar $80$. Lood heeft $Z = 82$: $2$ bèta-minvervallen verhogen $Z$ met $2$. Met de soort verval uit de tabel kan je de reeks stap voor stap volgen:
+        \[ \text{Rn-222} \xrightarrow{\alpha} \text{Po-218} \xrightarrow{\alpha} \text{Pb-214} \xrightarrow{\beta^-} \text{Bi-214} \xrightarrow{\beta^-} \text{Po-214} \xrightarrow{\alpha} \text{Pb-210} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 5: vervalreeks uranium
+\begin{exercise}
+    Uranium-238 vervalt via een lange reeks naar het stabiele lood-206. Hoeveel alfa- en bèta-minvervallen zijn er in totaal?
+
+    \[ \text{aantal } \alpha = \answer[onlineshowanswerbutton]{8} \qquad \text{aantal } \beta^- = \answer[onlineshowanswerbutton]{6} \]
+
+    \begin{solution}\nl
+        $A$ daalt van $238$ naar $206$: $32 = 8 \cdot 4$, dus $8$ alfavervallen. Die verlagen $Z$ met $16$, van $92$ naar $76$. Lood heeft $Z = 82$: er zijn $6$ bèta-minvervallen nodig.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 6: halveringstijd jodium
+\begin{exercise}
+    Na een behandeling met jodium-131 mag een patiënt pas naar huis als de hoeveelheid jodium-131 in het lichaam sterk gedaald is. Hoeveel dagen duurt het tot er nog $\frac{1}{8}$ van het jodium-131 over is? Hou alleen rekening met het radioactief verval.
+
+    \[ t = \answer[tolerance=0.6,onlineshowanswerbutton]{24.1}\,\mathrm{d} \]
+
+    \begin{solution}\nl
+        $\frac{1}{8} = \frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2}$: dat zijn $3$ halveringstijden. In de tabel staat $T_{1/2} = 8{,}0207\,\mathrm{d}$:
+        \[ t = 3 \cdot 8{,}0207\,\mathrm{d} = \boxed{24{,}1\,\mathrm{d}} \]
+        In werkelijkheid gaat het sneller, want het lichaam scheidt ook een deel van het jodium uit.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 7: technetium
+\begin{exercise}
+    Een ziekenhuis bereidt 's morgens een dosis technetium-99m met een activiteit van $800\,\mathrm{MBq}$. Bereken de activiteit na drie halveringstijden en hoe lang dat duurt.
+
+    \[ A = \answer[tolerance=0.03,onlineshowanswerbutton]{1.0} \cdot 10^{8}\,\mathrm{Bq} \qquad t = \answer[tolerance=0.5,onlineshowanswerbutton]{18}\,\mathrm{h} \]
+
+    \begin{solution}\nl
+        $800\,\mathrm{MBq} \rightarrow 400\,\mathrm{MBq} \rightarrow 200\,\mathrm{MBq} \rightarrow 100\,\mathrm{MBq} = \boxed{1{,}0 \cdot 10^{8}\,\mathrm{Bq}}$. Met $T_{1/2} = 6{,}015\,\mathrm{h}$ uit de tabel duurt dat $3 \cdot 6{,}015\,\mathrm{h} = \boxed{18\,\mathrm{h}}$. De volgende ochtend is de dosis dus al grotendeels vervallen.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 8: halveringstijd uit meting
+\begin{exercise}
+    Met een geigerteller meet je bij een onbekende bron $640$ tellen per seconde. Na $45$ minuten meet je nog $80$ tellen per seconde. Bepaal de halveringstijd.
+
+    \[ T_{1/2} = \answer[tolerance=0.4,onlineshowanswerbutton]{15}\,\mathrm{min} \]
+
+    \begin{solution}\nl
+        $640 \rightarrow 320 \rightarrow 160 \rightarrow 80$: de activiteit is $3$ keer gehalveerd in $45$ minuten.
+        \[ T_{1/2} = \frac{45\,\mathrm{min}}{3} = \boxed{15\,\mathrm{min}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+\end{document}

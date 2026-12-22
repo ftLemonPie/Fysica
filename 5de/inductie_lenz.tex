@@ -1,0 +1,149 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{De wet van Lenz}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    De zin van de inductiestroom en de polariteit van de inductiespanning: de natuur werkt de verandering tegen. Een stappenplan van gevolg naar oorzaak.
+\end{abstract}
+\maketitle
+\label{ond:inductie_lenz}
+
+\section{De natuur werkt de verandering tegen}\label{sec:lenz}
+In de proeven van Faraday wijkt de naald naar rechts uit als de noordpool nadert, en naar links als ze zich verwijdert, zie~\verwijs[De proeven van Faraday]{fig:proeven_faraday}{inductie_verschijnsel}. Welke zin heeft de inductiestroom precies? Het antwoord vond de Duits-Russische natuurkundige Heinrich Lenz in 1834.
+
+Een inductiestroom loopt door een spoel en maakt dus zelf een magnetisch veld: het \textbf{geïnduceerd magnetisch veld} $\vec{B}_i$. Lenz stelde vast dat dit veld zich altijd verzet tegen wat de stroom veroorzaakt.
+
+\begin{proposition}[foldable=true,title={Wet van Lenz}]\nl
+    De inductiestroom heeft een zin zodat zijn eigen magnetisch veld $\vec{B}_i$ de \textbf{verandering} van de flux die hem veroorzaakt, \textbf{tegenwerkt}. Kort: de natuur werkt de verandering tegen.
+\end{proposition}
+
+Let op: het geïnduceerd veld werkt de \textbf{verandering} tegen, niet het veld zelf. Neemt de flux toe, dan wijst $\vec{B}_i$ tegen het veld in. Neemt de flux af, dan wijst $\vec{B}_i$ mee met het veld, om de flux aan te vullen.
+
+\section{Het stappenplan: van gevolg naar oorzaak}\label{sec:stappenplan-lenz}
+Om de zin van de inductiestroom te vinden, redeneer je omgekeerd: je weet wat het \textbf{gevolg} moet zijn (de verandering tegenwerken) en je zoekt de \textbf{oorzaak} (de stroom die dat doet).
+
+\begin{proposition}[foldable=true,title={Stappenplan voor de wet van Lenz}]\nl
+    \begin{enumerate}
+        \item Bepaal de zin van het veld $\vec{B}$ door de kring. Stijgt of daalt de flux?
+        \item Hoe moet $\vec{B}_i$ staan om die verandering tegen te werken?
+        \begin{itemize}
+            \item De flux stijgt: $\vec{B}_i$ is \textbf{tegengesteld} aan $\vec{B}$.
+            \item De flux daalt: $\vec{B}_i$ heeft \textbf{dezelfde zin} als $\vec{B}$.
+        \end{itemize}
+        \item Welke stroom maakt dat veld $\vec{B}_i$? Gebruik de rechterhandregel voor een winding of een spoel, zie~\verwijs[Rechterhandregel voor een winding of een spoel]{sec:veld-winding}{magnetisme_spoel}: de duim volgens $\vec{B}_i$, de gekromde vingers geven de zin van $I_i$. Is de kring gesloten, dan loopt de inductiestroom in die zin.
+        \item De polariteit van $U_i$ volgt uit de zin van $I_i$. De spoel werkt als een bron: in de spoel loopt de stroom van de $-$pool naar de $+$pool. Het uiteinde waar $I_i$ de spoel verlaat, is de $+$pool.
+    \end{enumerate}
+\end{proposition}
+
+Figuur~\ref{fig:lenz_magneet} past het stappenplan toe op een noordpool die een spoel nadert en zich weer verwijdert.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.9\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \foreach \nr/\pijl/\bi/\pool/\draai [count=\i from 0] in {(a)/1/-1/N/1, (b)/-1/1/Z/-1}{
+                \begin{scope}[yshift=-\i*3.2cm]
+                    \staafmagneet[2]{M\i}{-2.0,0}{0}
+                    \ifnum\pijl=1 \draw[snelheid] (-2.4,0.6) -- ++(0.9,0); \fi
+                    \ifnum\pijl=-1 \draw[snelheid] (-1.5,0.6) -- ++(-0.9,0); \fi
+                    \foreach \x in {0,0.3,...,1.2}{\draw[line width=0.8pt, red!60!black] (\x,0) ellipse (0.1 and 0.65);}
+                    \draw[Mvector] (-0.1,0.25) -- (1.6,0.25) node[right]{$\vec{B}$};
+                    \ifnum\bi=-1 \draw[Mvectorcomponent, dashed] (1.6,-0.25) node[right]{$\vec{B}_i$} -- (-0.1,-0.25); \fi
+                    \ifnum\bi=1 \draw[Mvectorcomponent, dashed] (-0.1,-0.25) -- (1.6,-0.25) node[right]{$\vec{B}_i$}; \fi
+                    \node[font=\small, inner sep=1pt] at (0,0.95) {\textbf{\pool}};
+                    % vooraanzicht vanaf de magneet
+                    \draw[line width=1pt, red!60!black] (4.0,0) circle (0.6);
+                    \ifnum\bi=-1 \node[velduit] at (4.0,0) {}; \fi
+                    \ifnum\bi=1 \node[veldin] at (4.0,0) {}; \fi
+                    \ifnum\draai=1 \draw[-{Latex}, thick, red!60!black] (4.0,0) ++(20:0.85) arc (20:160:0.85) node[above left]{$I_i$}; \fi
+                    \ifnum\draai=-1 \draw[-{Latex}, thick, red!60!black] (4.0,0) ++(160:0.85) arc (160:20:0.85) node[above right]{$I_i$}; \fi
+                    \node[font=\small, align=center] at (4.0,-1.05) {gezien vanaf\\de magneet};
+                    \node at (-4.0,0) {\nr};
+                \end{scope}
+            }
+        \end{tikzpicture}
+    \end{center}
+    \caption{De wet van Lenz bij een staafmagneet en een spoel. (a) De noordpool nadert: de flux naar rechts stijgt, dus $\vec{B}_i$ wijst naar links. Gezien vanaf de magneet loopt $I_i$ in tegenwijzerzin. Het uiteinde van de spoel bij de magneet wordt een noordpool (N boven de spoel) die de magneet afstoot. (b) De noordpool verwijdert zich: de flux daalt, dus $\vec{B}_i$ wijst mee naar rechts. $I_i$ loopt in wijzerzin. Het uiteinde bij de magneet wordt een zuidpool (Z boven de spoel) die de magneet aantrekt.}
+    \label{fig:lenz_magneet}
+\end{figure}
+%---------------------------
+
+Je ziet in figuur~\ref{fig:lenz_magneet} dat de spoel zich altijd verzet tegen de beweging. Nadert de magneet, dan stoot de spoel hem af. Verwijdert de magneet zich, dan trekt de spoel hem terug.
+
+\begin{remark}[expandable=true,title={Waarom werkt de natuur de verandering tegen?}]\nl
+    Stel dat het omgekeerde waar was: een naderende noordpool maakt van het uiteinde van de spoel een zuidpool. Dan zou de spoel de magneet aantrekken, de magneet zou sneller gaan, de flux zou nog sneller veranderen, de stroom zou groter worden enzovoort. Je zou elektrische energie en bewegingsenergie uit het niets krijgen. Dat kan niet: de \textbf{wet van behoud van energie} verbiedt het. Wie een magneet in een spoel duwt, moet arbeid verrichten tegen de afstotende kracht in. Die arbeid wordt omgezet in elektrische energie.
+\end{remark}
+
+\begin{remark}[expandable=true,title={Het minteken in de wet van Faraday}]\nl
+    In veel boeken staat de wet van Faraday met een minteken: $U_i = -N \cdot \dfrac{\Delta\Phi}{\Delta t}$. Dat minteken drukt de wet van Lenz uit: de inductiespanning werkt de verandering van de flux tegen. In deze cursus berekenen we de grootte met de wet van Faraday en bepalen we de zin met het stappenplan.
+\end{remark}
+
+%---------------------------
+\begin{example}[foldable=true,title={Een springende ring}]\nl
+    Over de ijzeren kern van een verticale spoel ligt een losse aluminium ring. Als je de stroom in de spoel inschakelt, springt de ring omhoog. Verklaar dat met de wet van Lenz.
+
+    \begin{solution}\nl
+        We volgen het stappenplan.
+        \begin{enumerate}
+            \item Na het inschakelen ontstaat in de kern een magnetisch veld, bijvoorbeeld naar boven. De flux door de ring \textbf{stijgt} van nul naar een grote waarde.
+            \item Om die stijging tegen te werken, moet $\vec{B}_i$ in de ring \textbf{naar onder} wijzen, tegen $\vec{B}$ in.
+            \item Daarvoor moet $I_i$ in de ring in de \textbf{tegengestelde} zin lopen als de stroom in de spoel.
+            \item Het uiteinde van de ring dat naar de spoel gericht is, wordt daardoor een pool van dezelfde naam als de bovenkant van de spoel: de spoel stoot de ring af.
+        \end{enumerate}
+        De ring springt omhoog. Na het inschakelen is de stroom constant: de flux verandert niet meer, de inductiestroom valt weg en de ring valt terug.
+    \end{solution}
+\end{example}
+%---------------------------
+
+%---------------------------
+\begin{example}[foldable=true,title={Een magneet valt door een koperen buis}]\nl
+    Laat een sterke magneet vallen door een verticale koperen buis. Hij doet er veel langer over dan een even zwaar stukje ijzer dat geen magneet is. Koper is niet magnetisch. Hoe kan dat?
+
+    \begin{solution}\nl
+        Je kan de buis zien als een stapel ringen. Onder de vallende magneet \textbf{stijgt} de flux door de ringen: de inductiestromen maken een veld dat de magneet \textbf{afstoot}. Boven de magneet \textbf{daalt} de flux: de inductiestromen maken een veld dat de magneet \textbf{aantrekt}. Beide effecten remmen de val af. De bewegingsenergie van de magneet wordt omgezet in elektrische energie en uiteindelijk in warmte in de buis.
+    \end{solution}
+\end{example}
+%---------------------------
+
+\begin{question}
+    Een \textbf{zuidpool} nadert een ring. In welke zin loopt de inductiestroom in de ring, gezien vanaf de magneet?
+
+    \begin{multipleChoice}
+        \choice[correct]{in wijzerzin}
+        \choice{in tegenwijzerzin}
+        \choice{er loopt geen stroom, want een zuidpool trekt de ring aan}
+    \end{multipleChoice}
+
+    \begin{hint}
+        Veldlijnen lopen een zuidpool binnen. In welke zin wijst het veld van de magneet dan in de ring: naar de magneet toe of ervan weg?
+    \end{hint}
+
+    \begin{solution}\nl
+        \begin{enumerate}
+            \item Het veld van de zuidpool wijst in de ring naar de magneet toe. Die flux stijgt.
+            \item $\vec{B}_i$ wijst dus van de magneet weg.
+            \item Duim van de magneet weg: gezien vanaf de magneet krullen je vingers in wijzerzin.
+        \end{enumerate}
+        De inductiestroom loopt in wijzerzin. Het uiteinde van de ring bij de magneet wordt een zuidpool, die de naderende zuidpool afstoot.
+    \end{solution}
+\end{question}
+
+\begin{question}
+    Een magneet beweegt naar een ring die op één plaats doorgeknipt is. Wat gebeurt er?
+
+    \begin{multipleChoice}
+        \choice{Er ontstaat een inductiestroom, maar geen inductiespanning.}
+        \choice[correct]{Er ontstaat een inductiespanning, maar geen inductiestroom.}
+        \choice{Er ontstaat geen inductiespanning en geen inductiestroom.}
+        \choice{Er ontstaat een inductiespanning en een inductiestroom.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De flux door de ring verandert, dus er ontstaat een inductiespanning tussen de twee uiteinden. De kring is niet gesloten, dus kan er geen stroom lopen. De ring remt de magneet dan ook niet af.
+    \end{solution}
+\end{question}
+
+\end{document}

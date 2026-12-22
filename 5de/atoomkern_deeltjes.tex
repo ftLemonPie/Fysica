@@ -1,0 +1,253 @@
+\documentclass{ximera}
+%geschreven 21/12/26
+\title{Elementaire deeltjes en interacties}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    De bouwstenen van materie: fermionen (quarks en leptonen), bosonen, de vier fundamentele interacties en hadronen.
+\end{abstract}
+\maketitle
+\label{ond:atoomkern_deeltjes}
+
+\section{Op zoek naar de kleinste bouwstenen}\label{sec:bouwstenen}
+In de tweede graad leerde je dat materie bestaat uit atomen en dat een atoom bestaat uit een kern met daarrond elektronen. De kern zelf bestaat uit protonen en neutronen. Lange tijd dacht men dat protonen en neutronen de kleinste bouwstenen waren. Sinds de jaren 1960 weten we dat ze zelf opgebouwd zijn uit nog kleinere deeltjes: \textbf{quarks}, zie figuur~\ref{fig:bouwstenen}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            % atoom
+            \fill[blue!8] (0,0) circle (1.3);
+            \draw[blue!40, dashed] (0,0) circle (1.3);
+            \foreach \h in {20,140,260} {\node[neglading, minimum size=3mm, font=\tiny] at (\h:1.0) {$-$};}
+            \fill[black!70] (0,0) circle (0.08);
+            \node[below] at (0,-1.4) {atoom};
+            \node[below, font=\footnotesize] at (0,-1.85) {$\approx 10^{-10}\,\mathrm{m}$};
+            \draw[black!50] (0.08,0.06) -- (2.35,0.95);
+            \draw[black!50] (0.08,-0.06) -- (2.35,-0.95);
+            % kern
+            \begin{scope}[xshift=3.4cm]
+                \draw[black!30, dashed] (0,0) circle (1.05);
+                \foreach \x/\y in {0.3/0.3, -0.3/-0.3, 0/0.62, -0.62/0} {
+                    \node[circle, thin, draw=black!50, top color=black!10, bottom color=black!40, minimum size=6mm] at (\x,\y) {};}
+                \foreach \x/\y in {-0.3/0.3, 0.3/-0.3, 0/-0.62, 0.62/0} {
+                    \node[poslading] at (\x,\y) {$+$};}
+                \node[below] at (0,-1.4) {kern};
+                \node[below, font=\footnotesize] at (0,-1.85) {$\approx 10^{-14}\,\mathrm{m}$};
+                \draw[black!50] (0.62,0.3) -- (2.35,0.95);
+                \draw[black!50] (0.62,-0.3) -- (2.35,-0.95);
+            \end{scope}
+            % proton
+            \begin{scope}[xshift=6.8cm]
+                \fill[red!10] (0,0) circle (1.05);
+                \draw[red!60!black] (0,0) circle (1.05);
+                \foreach \hk/\q in {90/u, 210/u, 330/d} {
+                    \node[circle, draw=black!60, fill=white, minimum size=5mm, inner sep=0pt] at (\hk:0.5) {$\mathrm{\q}$};}
+                \node[below] at (0,-1.4) {proton};
+                \node[below, font=\footnotesize] at (0,-1.85) {$\approx 10^{-15}\,\mathrm{m}$};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{Inzoomen op de materie (niet op schaal). Een atoom bestaat uit elektronen rond een kern. De kern bestaat uit protonen (rood) en neutronen (grijs). Een proton bestaat uit twee up-quarks en een down-quark. De afmetingen zijn grootteordes van de diameter.}
+    \label{fig:bouwstenen}
+\end{figure}
+%---------------------------
+
+Een deeltje dat (voor zover we vandaag weten) niet uit kleinere deeltjes bestaat, noemen we een elementair deeltje. Alle elementaire deeltjes en de manier waarop ze op elkaar inwerken, worden beschreven door het \textbf{standaardmodel} van de deeltjesfysica. Het is een van de best geteste theorieën uit de fysica.
+
+\begin{definition}[foldable=true,title={Elementair deeltje}]\nl
+    Een \textbf{elementair deeltje} (of fundamenteel deeltje) is een deeltje dat niet opgebouwd is uit kleinere deeltjes. Het elektron en de quarks zijn elementaire deeltjes. Het proton en het neutron zijn \textbf{geen} elementaire deeltjes.
+\end{definition}
+
+Het standaardmodel deelt de elementaire deeltjes in twee grote groepen in: de \textbf{fermionen}, waaruit materie bestaat, en de \textbf{bosonen}, die de interacties tussen de deeltjes overbrengen.
+
+In de video hieronder passeren alle elementaire deeltjes in een liedje. Bekijk hem gerust nog eens na dit onderdeel: je zal elk deeltje herkennen.
+
+\begin{onlineOnly}
+    \youtube{U0kXkWXSXRA}
+\end{onlineOnly}
+\pdfOnly{
+    \begin{center}
+        \mylink{https://www.youtube.com/watch?v=U0kXkWXSXRA}{Link naar de quarksong: de elementaire deeltjes in een liedje.}
+    \end{center}
+}
+
+\section{Fermionen: de materiedeeltjes}\label{sec:fermionen}
+Er zijn twaalf fermionen, zie tabel~\ref{tab:fermionen}. Ze vormen twee families van zes: de \textbf{quarks} en de \textbf{leptonen}.
+
+\begin{definition}[foldable=true,title={Fermionen: quarks en leptonen}]\nl
+    \textbf{Fermionen} zijn de elementaire deeltjes waaruit materie bestaat. Er zijn twee soorten:
+    \begin{itemize}
+        \item \textbf{quarks}: ze komen nooit alleen voor, maar altijd in groepjes van twee of drie. Hun lading is een breuk van de elementaire lading: $+\frac{2}{3}e$ of $-\frac{1}{3}e$
+        \item \textbf{leptonen}: ze komen wel alleen voor. Het elektron is het bekendste lepton. Neutrino's zijn leptonen zonder lading en met een zeer kleine massa.
+    \end{itemize}
+\end{definition}
+
+\begin{table}[ht!]
+    \begin{center}
+        \small
+        \begin{tabular}{l l l l l}
+            \toprule
+            & generatie I & generatie II & generatie III & lading \\
+            \midrule
+            quarks & up (u) & charm (c) & top (t) & $+\frac{2}{3}e$ \\
+            & down (d) & strange (s) & bottom (b) & $-\frac{1}{3}e$ \\
+            \midrule
+            leptonen & elektron ($\mathrm{e}^-$) & muon ($\mu^-$) & tau ($\tau^-$) & $-e$ \\
+            & elektronneutrino ($\nu_e$) & muonneutrino ($\nu_\mu$) & tauneutrino ($\nu_\tau$) & $0$ \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    \caption{De twaalf fermionen van het standaardmodel. Van links naar rechts neemt de massa toe. Alle gewone materie rond ons bestaat uit deeltjes van de eerste generatie.}
+    \label{tab:fermionen}
+\end{table}
+
+De deeltjes van de tweede en de derde generatie lijken sterk op die van de eerste, maar ze zijn zwaarder en instabiel: na een fractie van een seconde vervallen ze tot deeltjes van de eerste generatie. Je vindt ze in kosmische straling en in deeltjesversnellers zoals die van CERN in Genève.
+
+\begin{proposition}[foldable=true,title={Gewone materie}]\nl
+    Alle gewone materie bestaat uit slechts drie elementaire deeltjes van de eerste generatie: het \textbf{up-quark}, het \textbf{down-quark} en het \textbf{elektron}.
+\end{proposition}
+
+\begin{question}
+    Welke deeltjes zijn elementaire deeltjes? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{het elektron}
+        \choice{het proton}
+        \choice[correct]{het up-quark}
+        \choice{het neutron}
+        \choice[correct]{het elektronneutrino}
+        \choice{het heliumatoom}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        Het elektron en het neutrino zijn leptonen, het up-quark is een quark: dat zijn fermionen, dus elementaire deeltjes. Het proton en het neutron bestaan uit quarks en een heliumatoom bestaat uit protonen, neutronen en elektronen.
+    \end{solution}
+\end{question}
+
+\section{Bosonen en de fundamentele interacties}\label{sec:interacties}
+Waarom blijven quarks samen in een proton? Waarom draait een elektron rond een kern? Tussen deeltjes werken krachten, of beter: \textbf{interacties}. In de natuur bestaan er maar vier fundamentele interacties. Alle krachten die je kent, zijn daarvan afgeleid. Zo is een wrijvingskracht of een normaalkracht in feite een elektromagnetische interactie tussen de atomen van twee oppervlakken.
+
+Volgens het standaardmodel wordt een interactie overgebracht doordat de deeltjes een ander deeltje uitwisselen, een \textbf{boson}. Je kan het vergelijken met twee schaatsers die een bal naar elkaar gooien: door het gooien en vangen duwen ze elkaar uit elkaar, zonder elkaar aan te raken.
+
+\begin{definition}[foldable=true,title={Boson}]\nl
+    Een \textbf{boson} is een elementair deeltje dat een interactie overbrengt tussen andere deeltjes. Het wordt ook een krachtdrager genoemd.
+\end{definition}
+
+Tabel~\ref{tab:interacties} vat de vier interacties samen.
+
+\begin{table}[ht!]
+    \begin{center}
+        \small
+        \begin{tabular}{l l l l l}
+            \toprule
+            interactie & werkt op & boson & sterkte & bereik \\
+            \midrule
+            sterke & quarks & gluon (g) & $1$ & $\approx 10^{-15}\,\mathrm{m}$ \\
+            elektromagnetische & geladen deeltjes & foton ($\gamma$) & $\approx 10^{-2}$ & oneindig \\
+            zwakke & quarks en leptonen & $\mathrm{W}^+$, $\mathrm{W}^-$, $\mathrm{Z}$ & $\approx 10^{-6}$ & $\approx 10^{-18}\,\mathrm{m}$ \\
+            gravitatie & massa's & (graviton?) & $\approx 10^{-38}$ & oneindig \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    \caption{De vier fundamentele interacties. De sterkte is een grootteorde, relatief ten opzichte van de sterke interactie, voor twee deeltjes op de afstand van een atoomkern. Het graviton is nog nooit waargenomen.}
+    \label{tab:interacties}
+\end{table}
+
+\begin{proposition}[foldable=true,title={De vier fundamentele interacties}]\nl
+    \begin{itemize}
+        \item De \textbf{sterke interactie} houdt de quarks samen in protonen en neutronen. Een uitloper ervan, de residuele sterke interactie, houdt de protonen en neutronen samen in de kern. Ze is de sterkste interactie, maar werkt enkel op zeer korte afstand.
+        \item De \textbf{elektromagnetische interactie} werkt tussen geladen deeltjes. Ze houdt de elektronen bij de kern en de atomen samen in moleculen. De elektrische kracht van Coulomb en de magnetische kracht zijn er twee vormen van.
+        \item De \textbf{zwakke interactie} kan een quark of een lepton omzetten in een ander quark of lepton. Ze zorgt voor sommige vormen van radioactief verval en speelt een rol bij de kernfusie in de zon.
+        \item De \textbf{gravitatie} werkt tussen alle massa's. Voor elementaire deeltjes is ze verwaarloosbaar klein, maar omdat ze altijd aantrekt, bepaalt ze de beweging van planeten, sterren en sterrenstelsels.
+    \end{itemize}
+\end{proposition}
+
+Een bijzonder boson is het \textbf{higgsboson}. Het brengt geen interactie over, maar het hoort bij een veld dat de elementaire deeltjes hun massa geeft.
+
+\begin{remark}[foldable=true,title={Belgische inbreng: het higgsboson}]\nl
+    In 1964 voorspelden de Belgen Robert Brout en François Englert (ULB) en, los van hen, de Brit Peter Higgs het mechanisme dat elementaire deeltjes massa geeft. Het bijbehorende deeltje, het higgsboson, werd pas in 2012 gevonden in de deeltjesversneller LHC van CERN. In 2013 kregen Englert en Higgs daarvoor de Nobelprijs voor de fysica. Brout was toen al overleden.
+\end{remark}
+
+\begin{question}
+    Welke interactie houdt de protonen en neutronen samen in een atoomkern?
+
+    \begin{multipleChoice}
+        \choice[correct]{de (residuele) sterke interactie}
+        \choice{de elektromagnetische interactie}
+        \choice{de zwakke interactie}
+        \choice{de gravitatie}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De elektromagnetische interactie duwt de protonen juist uit elkaar. Enkel de sterke interactie is op korte afstand sterk genoeg om de kern samen te houden.
+    \end{solution}
+\end{question}
+
+\section{Hadronen: deeltjes uit quarks}\label{sec:hadronen}
+Quarks komen nooit alleen voor. Ze zitten altijd samen in een groter deeltje, een \textbf{hadron}. De sterke interactie houdt ze bij elkaar.
+
+\begin{definition}[foldable=true,title={Hadronen: baryonen en mesonen}]\nl
+    Een \textbf{hadron} is een deeltje dat opgebouwd is uit quarks. Er zijn twee soorten:
+    \begin{itemize}
+        \item een \textbf{baryon} bestaat uit drie quarks. Het proton ($\mathrm{uud}$) en het neutron ($\mathrm{udd}$) zijn baryonen
+        \item een \textbf{meson} bestaat uit een quark en een antiquark, zie~\verwijs[Antimaterie]{ond:atoomkern_antimaterie}{atoomkern_antimaterie}. Mesonen zijn instabiel.
+    \end{itemize}
+\end{definition}
+
+De lading van een hadron is de som van de ladingen van zijn quarks. Voor het proton en het neutron geldt:
+\begin{align*}
+    q_{\mathrm{p}} &= q_{\mathrm{u}} + q_{\mathrm{u}} + q_{\mathrm{d}} = +\tfrac{2}{3}e + \tfrac{2}{3}e - \tfrac{1}{3}e = +e\\
+    q_{\mathrm{n}} &= q_{\mathrm{u}} + q_{\mathrm{d}} + q_{\mathrm{d}} = +\tfrac{2}{3}e - \tfrac{1}{3}e - \tfrac{1}{3}e = 0
+\end{align*}
+Zo verklaren de quarks waarom het proton precies de elementaire lading heeft en waarom het neutron neutraal is.
+
+%---------------------------
+\begin{example}[foldable=true,title={Lading van een omega-min-deeltje}]\nl
+    In een deeltjesversneller ontstaat een $\Omega^-$-deeltje. Het bestaat uit drie strange-quarks. Bereken de lading van het deeltje in coulomb.
+
+    \begin{remark}[title={Denkstap}]\nl
+        Zoek in tabel~\ref{tab:fermionen} de lading van een strange-quark. De naam $\Omega^-$ verraadt al het teken van het antwoord.
+    \end{remark}
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & \Omega^- = \mathrm{sss} & & q_{\mathrm{s}} = -\tfrac{1}{3}e & & e = 1{,}60 \cdot 10^{-19}\,\mathrm{C}
+        \end{align*}
+
+        \underline{Gevraagd:} $q_{\Omega^-}$
+
+        \underline{Oplossing:} De lading van een hadron is de som van de ladingen van zijn quarks.
+        \begin{align*}
+            q_{\Omega^-} &= 3 \cdot q_{\mathrm{s}} = 3 \cdot \left(-\tfrac{1}{3}e\right) = -e = \boxed{-1{,}60 \cdot 10^{-19}\,\mathrm{C}}
+        \end{align*}
+        Het deeltje heeft dezelfde lading als een elektron.
+    \end{solution}
+\end{example}
+%---------------------------
+
+\begin{remark}[expandable=true,title={Extra: kleurlading en waarom quarks nooit alleen voorkomen}]\nl
+    Naast een elektrische lading heeft elk quark een \textbf{kleurlading}. Die heeft niets met echte kleuren te maken: het is een naam voor de lading van de sterke interactie. Er zijn drie kleuren (rood, groen en blauw) en de quarks in een hadron vormen samen altijd een kleurneutraal geheel, zoals de drie kleuren van licht samen wit geven.
+
+    De sterke interactie tussen quarks wordt niet zwakker als je ze uit elkaar trekt, maar blijft even groot, zoals bij een elastiek. De energie die je in het uit elkaar trekken steekt, wordt op een bepaald moment zo groot dat er een nieuw quark-antiquarkpaar ontstaat. Je krijgt dan twee hadronen in plaats van een los quark. Dat noemen we \textbf{opsluiting} (confinement).
+\end{remark}
+
+\begin{question}
+    Een hadron bestaat uit twee up-quarks en een strange-quark. Wat is de lading van dat hadron?
+
+    \begin{multipleChoice}
+        \choice{$-e$}
+        \choice{$0$}
+        \choice[correct]{$+e$}
+        \choice{$+2e$}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        $q = \tfrac{2}{3}e + \tfrac{2}{3}e - \tfrac{1}{3}e = +e$. Het strange-quark heeft dezelfde lading als het down-quark. Dit deeltje heet $\Sigma^+$.
+    \end{solution}
+\end{question}
+
+\end{document}

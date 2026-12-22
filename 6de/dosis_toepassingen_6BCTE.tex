@@ -1,0 +1,132 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (6 BCTE: leerstof volgens LPD 5 F, in de 5de is dit Extra)
+\title{Toepassingen van straling}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Hoe radioactieve stoffen en ioniserende straling gebruikt worden in de geneeskunde, de voeding, het labo en de industrie.
+\end{abstract}
+\maketitle
+\label{ond:dosis_toepassingen_6BCTE}
+
+Bij elke toepassing weeg je het voordeel af tegen het risico. De keuze van de stof hangt af van de soort straling en van de halveringstijd.
+
+\section{Geneeskunde}\label{sec:toepassingen-geneeskunde_6BCTE}
+\begin{definition}[foldable=true,title={Diagnose en therapie}]\nl
+    \begin{itemize}
+        \item Bij een \textbf{diagnose} zoekt men wat er scheelt. De patiënt krijgt een kleine hoeveelheid van een radioactieve stof, een \textbf{tracer}. Een camera buiten het lichaam ziet waar de stof naartoe gaat.
+        \item Bij \textbf{radiotherapie} doodt men kankercellen met een grote dosis straling op één plaats.
+    \end{itemize}
+\end{definition}
+
+\begin{example}[foldable=true,title={Technetium-99m als tracer}]\nl
+    Technetium-99m wordt in ziekenhuizen het meest gebruikt om bijvoorbeeld het skelet of het hart te onderzoeken. Waarom is deze stof zo geschikt?
+    \begin{itemize}
+        \item Ze zendt gammastraling uit. Die geraakt uit het lichaam tot bij de camera.
+        \item De halveringstijd is $6$ uur. Dat is lang genoeg voor het onderzoek en kort genoeg om de dosis klein te houden.
+        \item Je kan ze binden aan verschillende stoffen die elk naar een ander orgaan gaan.
+    \end{itemize}
+\end{example}
+
+\begin{example}[foldable=true,title={Radiotherapie}]\nl
+    Een toestel stuurt straling vanuit verschillende richtingen naar de tumor. De bundels kruisen elkaar in de tumor. Daar is de dosis groot en in het gezonde weefsel errond veel kleiner. De behandeling wordt verdeeld over veel beurten, zodat gezonde cellen zich ondertussen kunnen herstellen.
+
+    Het kan ook van binnenuit. De schildklier slaat jodium op. Een patiënt met schildklierkanker krijgt daarom jodium-131, dat de zieke cellen ter plaatse bestraalt met bètastraling.
+\end{example}
+
+\begin{question}
+    Een ziekenhuis zoekt een tracer voor een onderzoek van enkele uren. Welke stof kies je?
+
+    \begin{multipleChoice}
+        \choice{een alfastraler met een halveringstijd van $6$ uur}
+        \choice[correct]{een gammastraler met een halveringstijd van $6$ uur}
+        \choice{een gammastraler met een halveringstijd van $30$ jaar}
+        \choice{een gammastraler met een halveringstijd van $2$ seconden}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De straling moet uit het lichaam geraken: gamma. De stof moet lang genoeg stralen voor het onderzoek en daarna snel verdwijnen: een halveringstijd van enkele uren.
+    \end{solution}
+\end{question}
+
+\section{Voeding en steriliseren}\label{sec:toepassingen-voeding_6BCTE}
+Straling breekt het DNA van bacteriën, schimmels en insecten. Daarmee kan je producten kiemvrij maken zonder ze te verwarmen.
+\begin{itemize}
+    \item \textbf{Medisch materiaal}: spuiten, handschoenen en petrischalen worden in hun gesloten verpakking bestraald, vaak met de gammastraling van kobalt-60.
+    \item \textbf{Voeding}: sommige voedingsmiddelen, zoals gedroogde kruiden en specerijen, kunnen doorstraald worden om ze langer te bewaren. In de Europese Unie moet dat op het etiket staan.
+\end{itemize}
+
+\begin{proposition}[foldable=true,title={Wordt doorstraald voedsel radioactief?}]\nl
+    Nee. Het voedsel wordt \textbf{bestraald} en niet \textbf{besmet}. Er komt geen radioactieve stof bij en gammastraling van kobalt-60 heeft te weinig energie om de kernen in het voedsel te veranderen. Na de behandeling is er dus geen straling meer.
+\end{proposition}
+
+\begin{question}
+    Een doos met petrischalen werd gesteriliseerd met gammastraling. Welke voorzorg moet je nemen als je de doos opent?
+
+    \begin{multipleChoice}
+        \choice{Je draagt een loden schort.}
+        \choice{Je wacht eerst een halveringstijd van kobalt-60.}
+        \choice{Je meet eerst de activiteit.}
+        \choice[correct]{Geen bijzondere voorzorg tegen straling, je werkt alleen steriel.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De petrischalen werden bestraald, maar niet besmet. Ze zijn niet radioactief.
+    \end{solution}
+\end{question}
+
+\section{Labo en industrie}\label{sec:toepassingen-industrie_6BCTE}
+\begin{example}[foldable=true,title={Niveaumeting in een gesloten tank}]\nl
+    In de chemische industrie wil een operator weten hoe vol een tank is, ook als de vloeistof zeer heet of bijtend is. Dat kan zonder de tank te openen, zie figuur~\ref{fig:niveaumeting_6BCTE}. Aan de ene kant hangt een gesloten gammabron, bijvoorbeeld cesium-137. Aan de andere kant hangt een detector. Staat de vloeistof tussen de bron en de detector, dan houdt ze een deel van de straling tegen en meet de detector minder.
+
+    %---------------------------
+    \begin{center}
+        \begin{tikzpicture}
+            \foreach \dx/\h/\t/\o in {0/1.2/{laag peil: veel straling}/1, 6.4/2.5/{hoog peil: weinig straling}/0.3} {
+                \begin{scope}[xshift=\dx cm]
+                    \fill[cyan!30] (0,0) rectangle (2.4,\h);
+                    \draw[thick, black!70] (0,0) rectangle (2.4,3);
+                    \fill[black!60] (-0.95,1.6) rectangle (-0.35,2.2);
+                    \fill[red!80!black] (-0.5,1.9) circle (0.09);
+                    \fill[green!40!black!60] (2.75,1.6) rectangle (3.15,2.2);
+                    \draw[orange!80!black, very thick] (-0.35,1.9) -- (0.5,1.9);
+                    \draw[-{Latex[length=2.5mm]}, orange!80!black, very thick, opacity=\o] (0.5,1.9) -- (2.75,1.9);
+                    \node[below, font=\footnotesize] at (-0.65,1.55) {bron};
+                    \node[below, font=\footnotesize] at (3.1,1.55) {detector};
+                    \node[below, font=\footnotesize] at (1.2,-0.1) {\t};
+                \end{scope}
+            }
+        \end{tikzpicture}
+        \captionof{figure}{Niveaumeting met een gammabron. Hoe minder straling de detector meet, hoe meer vloeistof er tussen staat.}
+        \label{fig:niveaumeting_6BCTE}
+    \end{center}
+    %---------------------------
+
+    De detector kan een pomp of een klep sturen. Zo wordt hij de sensor in een regelkring die het peil constant houdt.
+\end{example}
+
+\begin{example}[foldable=true,title={Andere toepassingen}]\nl
+    \begin{itemize}
+        \item \textbf{Diktemeting}: bij de productie van papier of folie meet een detector hoeveel bètastraling er door de laag gaat. Komt er minder door, dan is de laag te dik en past de machine zich aan.
+        \item \textbf{Lasnaden controleren}: een gammabron, vaak iridium-192, maakt een soort röntgenfoto van een las. Zo zie je barsten zonder de buis open te zagen.
+        \item \textbf{Merken in de biotechnologie}: een molecuul met fosfor-32 of koolstof-14 gedraagt zich chemisch zoals het gewone molecuul. Door de straling te meten, volg je waar het in een cel of een proef terechtkomt.
+        \item \textbf{Lekken opsporen}: met een kortlevende radioactieve stof in een leiding vind je de plaats waar vloeistof ontsnapt.
+    \end{itemize}
+\end{example}
+
+\begin{question}
+    Voor de diktemeting van papier gebruikt men een bètastraler. Waarom geen alfastraler of gammastraler?
+
+    \begin{multipleChoice}
+        \choice{Alfastraling en gammastraling kan je niet meten.}
+        \choice{Bètastraling is als enige niet schadelijk.}
+        \choice[correct]{Alfastraling geraakt niet door het papier en gammastraling gaat er bijna ongehinderd door. Alleen bij bètastraling zie je het verschil in dikte.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Je hebt straling nodig die voor een deel tegengehouden wordt. Dan verandert het signaal als de dikte verandert.
+    \end{solution}
+\end{question}
+
+\end{document}

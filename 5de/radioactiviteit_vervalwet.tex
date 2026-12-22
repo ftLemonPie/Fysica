@@ -1,0 +1,233 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{De vervalwet en de activiteit}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    De halveringstijd als statistisch effect, de vervalwet, de activiteit van een radioactieve stof en de raaklijn aan de vervalkromme.
+\end{abstract}
+\maketitle
+\label{ond:radioactiviteit_vervalwet}
+
+\section{Toeval en halveringstijd}\label{sec:halveringstijd}
+Wanneer vervalt één bepaalde radioactieve kern? Dat kan niemand voorspellen. Een kern heeft geen geheugen en wordt niet ouder: een kern die al duizend jaar bestaat, heeft evenveel kans om in de volgende seconde te vervallen als een kern die net ontstaan is. Toch gedraagt een grote hoeveelheid kernen zich zeer voorspelbaar. Dat kan je nabootsen met muntstukken.
+
+\begin{example}[foldable=true,title={Proef: vervallen met muntstukken}]\nl
+    Je gooit $200$ muntstukken op tafel. Elk muntstuk met munt boven is \emph{vervallen} en leg je opzij. Met de overige muntstukken gooi je opnieuw. Je herhaalt dat tot er geen muntstukken meer over zijn. Een computersimulatie van die proef gaf de volgende resultaten:
+    \begin{center}
+        \begin{tabular}{l c c c c c c c c c}
+            \toprule
+            aantal worpen & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ \\
+            overgebleven muntstukken & $200$ & $110$ & $49$ & $26$ & $18$ & $10$ & $7$ & $3$ & $3$ \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    Bij elke worp blijft ongeveer de helft over, zie figuur~\ref{fig:muntstukken}. Welk muntstuk vervalt, weet je op voorhand niet. Hoeveel muntstukken er ongeveer vervallen, weet je wel. Hoe meer muntstukken, hoe beter de punten op de kromme liggen. Met ICT, bijvoorbeeld een rekenblad, kan je een exponentiële trendlijn door de punten tekenen. Je vindt dan ongeveer $N = 200 \cdot \left(\frac{1}{2}\right)^{n}$ met $n$ het aantal worpen.
+\end{example}
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[x=0.8cm, y=0.022cm]
+            \draw[black!10] (0,0) grid[xstep=1, ystep=25] (8,200);
+            \draw[thick, blue!70!black, domain=0:8, samples=100] plot (\x,{200*0.5^\x});
+            \foreach \x/\y in {0/200,1/110,2/49,3/26,4/18,5/10,6/7,7/3,8/3} {\fill[red!80!black] (\x,\y) circle (2pt);}
+            \draw[dashed, black!60] (0,100) -- (1,100) -- (1,0);
+            \draw[dashed, black!60] (0,50) -- (2,50) -- (2,0);
+            \draw[dashed, black!60] (0,25) -- (3,25) -- (3,0);
+            \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (8.6,0) node[right]{$n$ (worpen)};
+            \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (0,215) node[above]{$N$};
+            \foreach \x in {0,...,8} {\node[below, font=\footnotesize] at (\x,0) {$\x$};}
+            \foreach \y in {0,50,100,150,200} {\node[left, font=\footnotesize] at (0,\y) {$\y$};}
+        \end{tikzpicture}
+    \end{center}
+    \caption{Het aantal overgebleven muntstukken (punten) en de kromme $N = 200 \cdot \left(\frac{1}{2}\right)^{n}$. Na elke worp is er ongeveer de helft over.}
+    \label{fig:muntstukken}
+\end{figure}
+%---------------------------
+
+Bij radioactieve kernen werkt het net zo, maar de kans om te vervallen hangt af van de soort kern. Er zijn ook zoveel kernen dat de kromme perfect klopt: in één milligram stof zitten al meer dan $10^{18}$ kernen.
+
+\begin{definition}[foldable=true,title={Halveringstijd}]\nl
+    De \textbf{halveringstijd} $T_{1/2}$ van een radioactieve nuclide is de tijd waarin de helft van een hoeveelheid van die kernen vervalt. De halveringstijd hangt alleen af van de soort kern, niet van de hoeveelheid, de temperatuur of de druk.
+\end{definition}
+
+De halveringstijden lopen enorm uiteen: van een fractie van een seconde tot miljarden jaren, zie de tabel met nucliden in de appendix~\verwijs[Tabel met nucliden]{sec:tabel-nucliden}{appendix_gegevens_nucliden}.
+
+\section{De vervalwet}\label{sec:vervalwet}
+Na één halveringstijd is de helft van de kernen over, na twee halveringstijden de helft van de helft, dus een kwart. Na $n$ halveringstijden is nog $\left(\frac{1}{2}\right)^n$ van de kernen over. Het aantal halveringstijden in een tijd $t$ is $n = \frac{t}{T_{1/2}}$. Zo vind je de vervalwet.
+
+\begin{proposition}[foldable=true,title={De vervalwet}]\nl
+    Het aantal radioactieve kernen dat na een tijd $t$ nog niet vervallen is, is
+    \begin{equation}
+        N = N_0 \cdot \left(\frac{1}{2}\right)^{t/T_{1/2}}
+        \label{eq:vervalwet}
+    \end{equation}
+    met $N_0$ het aantal kernen op $t = 0$ en $T_{1/2}$ de halveringstijd. Voor de massa van de radioactieve stof geldt dezelfde formule: $m = m_0 \cdot \left(\frac{1}{2}\right)^{t/T_{1/2}}$. De tijd $t$ en de halveringstijd $T_{1/2}$ moeten in dezelfde eenheid staan.
+\end{proposition}
+
+\begin{example}[foldable=true,title={Jodium-131 in een ziekenhuis}]\nl
+    Een ziekenhuis ontvangt $20\,\mathrm{mg}$ jodium-131. Hoeveel jodium-131 is er na twee weken nog over?
+
+    \textbf{Gegevens}: $m_0 = 20\,\mathrm{mg}$, $t = 14\,\mathrm{d}$, $T_{1/2} = 8{,}0207\,\mathrm{d}$ (tabel in de appendix)
+
+    \textbf{Gevraagd}: $m$
+
+    \textbf{Oplossing}:
+    \[
+        m = m_0 \cdot \left(\frac{1}{2}\right)^{t/T_{1/2}} = 20\,\mathrm{mg} \cdot \left(\frac{1}{2}\right)^{14\,\mathrm{d}/8{,}0207\,\mathrm{d}} = 6{,}0\,\mathrm{mg} = \boxed{6{,}0 \cdot 10^{-6}\,\mathrm{kg}}
+    \]
+    Twee weken is iets minder dan twee halveringstijden. Er blijft dus iets meer dan een kwart over: dat klopt.
+\end{example}
+
+\begin{example}[foldable=true,title={Hoe lang duurt het?}]\nl
+    Na het kernongeval in Tsjernobyl kwam cesium-137 in de bodem terecht. Na hoeveel tijd is daarvan nog $10\,\%$ over?
+
+    \textbf{Gegevens}: $\frac{N}{N_0} = 0{,}10$, $T_{1/2} = 30{,}17$ jaar
+
+    \textbf{Gevraagd}: $t$
+
+    \textbf{Oplossing}: uit de vervalwet volgt $\left(\frac{1}{2}\right)^{t/T_{1/2}} = 0{,}10$. Neem van beide leden de logaritme, zie~\verwijs[Logaritmen]{sec:onbekende-exponent}{appendix_exponentieel_logaritmen}:
+    \[
+        \frac{t}{T_{1/2}} \cdot \log\frac{1}{2} = \log 0{,}10
+        \quad\Rightarrow\quad
+        t = T_{1/2} \cdot \frac{\log 0{,}10}{\log 0{,}5} = 30{,}17\,\text{jaar} \cdot 3{,}32 = \boxed{1{,}0 \cdot 10^{2}\,\text{jaar}}
+    \]
+    Na een eeuw is er nog altijd een tiende van het cesium over.
+\end{example}
+
+\begin{question}
+    Een radioactieve stof heeft een halveringstijd van $3$ dagen. Welk deel van de kernen is na $12$ dagen nog niet vervallen?
+
+    \begin{multipleChoice}
+        \choice{$\frac{1}{4}$}
+        \choice{$\frac{1}{8}$}
+        \choice[correct]{$\frac{1}{16}$}
+        \choice{$0$, alles is vervallen}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        $12$ dagen zijn $4$ halveringstijden: $\left(\frac{1}{2}\right)^4 = \frac{1}{16}$. Een radioactieve stof is nooit helemaal vervallen: er blijft telkens de helft over.
+    \end{solution}
+\end{question}
+
+\section{Activiteit}\label{sec:activiteit}
+Een geigerteller telt niet hoeveel kernen er in een stof zitten, maar hoeveel er per seconde vervallen. Dat getal noemen we de activiteit.
+
+\begin{definition}[foldable=true,title={Activiteit}]\nl
+    De \textbf{activiteit} $A$ van een radioactieve stof is het aantal kernen dat per seconde vervalt. De eenheid is de \textbf{becquerel} (Bq):
+    \[
+        1\,\mathrm{Bq} = 1\,\text{verval per seconde} = 1\,\mathrm{s}^{-1}
+    \]
+\end{definition}
+
+Hoe meer kernen er zijn, hoe meer er per seconde vervallen. Hoe korter de halveringstijd, hoe sneller ze vervallen. Beide samen geven de formule voor de activiteit.
+
+\begin{proposition}[foldable=true,title={Activiteit en aantal kernen}]\nl
+    \begin{equation}
+        A = \frac{\ln 2}{T_{1/2}} \cdot N
+        \label{eq:activiteit}
+    \end{equation}
+    met $T_{1/2}$ in seconden en $\ln 2 \approx 0{,}693$. Omdat $A$ evenredig is met $N$, daalt ook de activiteit volgens de vervalwet:
+    \begin{equation}
+        A = A_0 \cdot \left(\frac{1}{2}\right)^{t/T_{1/2}}
+        \label{eq:activiteit_tijd}
+    \end{equation}
+\end{proposition}
+
+\begin{remark}[title={Activiteit en de raaklijn}]\nl
+    De activiteit is het aantal kernen dat per seconde verdwijnt. Op de grafiek van $N$ in functie van $t$ is dat de steilheid van de kromme: de activiteit is de \textbf{helling van de raaklijn}, zonder minteken, zie figuur~\ref{fig:raaklijn_activiteit}. In het begin is de kromme steil en de activiteit groot. Later wordt de kromme vlakker en daalt de activiteit.
+\end{remark}
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[x=0.6cm, y=0.035cm]
+            \draw[black!10] (0,0) grid[xstep=2, ystep=20] (20,100);
+            \draw[thick, blue!70!black, domain=0:20, samples=100] plot (\x,{100*0.5^(\x/5)});
+            \draw[red!80!black, thick] (0,84.66) -- (12.21,0);
+            \fill[red!80!black] (5,50) circle (2pt);
+            \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (21,0) node[right]{$t$ (dagen)};
+            \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (0,110) node[above]{$N$ ($10^{12}$)};
+            \foreach \x in {0,5,10,15,20} {\node[below, font=\footnotesize] at (\x,0) {$\x$};}
+            \foreach \y in {0,20,...,100} {\node[left, font=\footnotesize] at (0,\y) {$\y$};}
+        \end{tikzpicture}
+    \end{center}
+    \caption{Vervalkromme van een stof met een halveringstijd van $5{,}0$ dagen. De raaklijn in $t = 5{,}0$ dagen snijdt de assen in $85 \cdot 10^{12}$ kernen en $12{,}2$ dagen.}
+    \label{fig:raaklijn_activiteit}
+\end{figure}
+%---------------------------
+
+\begin{example}[foldable=true,title={Activiteit uit de raaklijn}]\nl
+    Bepaal met de raaklijn in figuur~\ref{fig:raaklijn_activiteit} de activiteit op $t = 5{,}0$ dagen en controleer met formule~\eqref{eq:activiteit}.
+
+    \textbf{Grafisch}: de raaklijn daalt $85 \cdot 10^{12}$ kernen in $12{,}2$ dagen:
+    \[
+        A = \frac{85 \cdot 10^{12}}{12{,}2 \cdot 86\,400\,\mathrm{s}} = \boxed{8{,}1 \cdot 10^{7}\,\mathrm{Bq}}
+    \]
+    \textbf{Met de formule}: op $t = 5{,}0$ dagen is $N = 50 \cdot 10^{12}$:
+    \[
+        A = \frac{\ln 2}{5{,}0 \cdot 86\,400\,\mathrm{s}} \cdot 50 \cdot 10^{12} = \boxed{8{,}0 \cdot 10^{7}\,\mathrm{Bq}}
+    \]
+    Het verschil komt van het aflezen op de grafiek.
+\end{example}
+
+\begin{example}[foldable=true,title={Activiteit van een kobaltbron}]\nl
+    Bereken de activiteit van $1{,}0\,\mathrm{\mu g}$ kobalt-60.
+
+    \textbf{Gegevens}: $m = 1{,}0\,\mathrm{\mu g} = 1{,}0 \cdot 10^{-9}\,\mathrm{kg}$, $m_{\text{Co}} = 59{,}933816\,\mathrm{u}$, $T_{1/2} = 5{,}2713$ jaar
+
+    \textbf{Gevraagd}: $A$
+
+    \textbf{Oplossing}: eerst het aantal kernen, dan de activiteit.
+    \begin{align*}
+        N &= \frac{m}{m_{\text{Co}}} = \frac{1{,}0 \cdot 10^{-9}\,\mathrm{kg}}{59{,}933816 \cdot 1{,}66054 \cdot 10^{-27}\,\mathrm{kg}} = 1{,}0 \cdot 10^{16} \\
+        T_{1/2} &= 5{,}2713 \cdot 365{,}25 \cdot 86\,400\,\mathrm{s} = 1{,}6635 \cdot 10^{8}\,\mathrm{s} \\
+        A &= \frac{\ln 2}{T_{1/2}} \cdot N = \frac{0{,}693}{1{,}6635 \cdot 10^{8}\,\mathrm{s}} \cdot 1{,}0 \cdot 10^{16} = \boxed{4{,}2 \cdot 10^{7}\,\mathrm{Bq}}
+    \end{align*}
+    Een stofje van een miljoenste gram geeft dus elke seconde meer dan veertig miljoen vervallen.
+\end{example}
+
+\begin{question}
+    Twee bronnen bevatten evenveel kernen. Bron P heeft een halveringstijd van $1$ uur, bron Q van $1$ jaar. Welke bron heeft nu de grootste activiteit?
+
+    \begin{multipleChoice}
+        \choice[correct]{bron P}
+        \choice{bron Q}
+        \choice{ze hebben dezelfde activiteit}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Bij hetzelfde aantal kernen is de activiteit omgekeerd evenredig met de halveringstijd. De kernen van P vervallen veel sneller, dus P heeft de grootste activiteit. Na enkele uren is bron P wel bijna helemaal vervallen.
+    \end{solution}
+\end{question}
+
+\begin{remark}[expandable=true,title={Extra: de vervalconstante}]\nl
+    Met $\left(\frac{1}{2}\right)^{t/T_{1/2}} = \mathrm{e}^{-\lambda t}$ en $\lambda = \frac{\ln 2}{T_{1/2}}$ kan je de vervalwet ook schrijven als $N = N_0 \cdot \mathrm{e}^{-\lambda t}$. De constante $\lambda$ heet de \textbf{vervalconstante}. Het aantal kernen dat per seconde verdwijnt, is de afgeleide van $N$ naar de tijd, met een minteken:
+    \[
+        A = -\frac{\mathrm{d}N}{\mathrm{d}t} = -N_0 \cdot (-\lambda) \cdot \mathrm{e}^{-\lambda t} = \lambda \cdot N
+    \]
+    Voor jodium-131 is $\lambda = \frac{0{,}693}{8{,}0207 \cdot 86\,400\,\mathrm{s}} = 1{,}0 \cdot 10^{-6}\,\mathrm{s}^{-1}$: elke seconde vervalt ongeveer één op een miljoen kernen.
+\end{remark}
+
+\section{Ouderdomsbepaling en radioactief afval}\label{sec:koolstofdatering}
+\begin{example}[expandable=true,title={Extra: ouderdomsbepaling met koolstof-14}]\nl
+    In de atmosfeer ontstaat voortdurend koolstof-14 door kosmische straling. Zolang een plant of dier leeft, neemt het koolstof op en blijft de verhouding tussen C-14 en C-12 gelijk aan die in de lucht. Na de dood komt er geen nieuwe koolstof meer bij en vervalt het C-14 met een halveringstijd van $5{,}7 \cdot 10^{3}$ jaar. Uit de activiteit van het C-14 kan je dus afleiden hoe lang geleden het organisme stierf.
+
+    Een stuk houtskool uit een grot heeft nog $30\,\%$ van de C-14-activiteit van vers hout. Hoe oud is het?
+    \[
+        \left(\frac{1}{2}\right)^{t/T_{1/2}} = 0{,}30
+        \quad\Rightarrow\quad
+        t = 5{,}7 \cdot 10^{3}\,\text{jaar} \cdot \frac{\log 0{,}30}{\log 0{,}5} = \boxed{9{,}9 \cdot 10^{3}\,\text{jaar}}
+    \]
+    De methode werkt tot ongeveer $50\,000$ jaar. Daarna is er te weinig C-14 over om nauwkeurig te meten.
+\end{example}
+
+\begin{remark}[title={Kortlevend en langlevend afval}]\nl
+    Na tien halveringstijden is de activiteit gedaald tot ongeveer een duizendste ($\left(\frac{1}{2}\right)^{10} \approx 0{,}001$). Afval met een korte halveringstijd, zoals jodium-131, is na enkele maanden bijna niet meer radioactief. Langlevend afval, met plutonium-239 ($2{,}4 \cdot 10^{4}$ jaar) als bekend voorbeeld, blijft honderdduizenden jaren gevaarlijk. Daarom moet hoogradioactief afval zeer lang veilig opgeborgen worden, zie~\verwijs[Kernenergie]{ond:atoomkern_kernenergie}{atoomkern_kernenergie}.
+\end{remark}
+
+\end{document}

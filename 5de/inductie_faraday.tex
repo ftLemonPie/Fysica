@@ -1,0 +1,183 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{De wet van Faraday}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    De grootte van de inductiespanning: de wet van Faraday, grafieken van flux en inductiespanning en de spanning over een geleider die door een magnetisch veld beweegt.
+\end{abstract}
+\maketitle
+\label{ond:inductie_faraday}
+
+\section{De wet van Faraday}\label{sec:faraday}
+De inductiespanning is groter als de flux sneller verandert, als de flux meer verandert en als de spoel meer windingen heeft, zie~\verwijs[Waarvan hangt de inductiespanning af?]{sec:grootte-inductie}{inductie_verschijnsel}. Nauwkeurige metingen tonen dat de inductiespanning recht evenredig is met elk van die drie factoren.
+
+\begin{proposition}[foldable=true,title={Wet van Faraday}]\nl
+    Verandert de flux door elke winding van een spoel met $N$ windingen over een tijd $\Delta t$ met $\Delta\Phi$, dan is de grootte van de \textbf{gemiddelde inductiespanning} in die tijd
+    \begin{equation}\label{eq:faraday}
+        |U_i| = N \cdot \frac{|\Delta\Phi|}{\Delta t}
+    \end{equation}
+    Het quotiënt $\dfrac{\Delta\Phi}{\Delta t}$ is de snelheid waarmee de flux verandert, uitgedrukt in $\mathrm{Wb/s}$. Daarbij is $1\,\mathrm{Wb/s} = 1\,\mathrm{V}$.
+\end{proposition}
+
+Je herkent de drie factoren: een grotere $|\Delta\Phi|$, een kortere $\Delta t$ en een grotere $N$ geven een grotere inductiespanning. Het teken van de spanning (de polariteit) volgt uit de wet van Lenz, zie~\verwijs[De wet van Lenz]{ond:inductie_lenz}{inductie_lenz}.
+
+%---------------------------
+\begin{example}[foldable=true,title={Een spoel uit een magnetisch veld trekken}]\nl
+    Een spoel met $200$ windingen en een doorsnede van $12\,\mathrm{cm^2}$ zit tussen de polen van een elektromagneet. Het veld is homogeen en $0{,}25\,\mathrm{T}$ groot. Het staat loodrecht op de windingen. Je trekt de spoel in $0{,}10\,\mathrm{s}$ volledig uit het veld. Bereken de gemiddelde inductiespanning.
+
+    \begin{remark}[title={Denkstap}]\nl
+        Hoe groot is de flux door één winding vóór en na het wegtrekken? De verandering van de flux gebeurt in elke winding. De spanningen van alle windingen tellen op.
+    \end{remark}
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & N = 200 & & A = 12\,\mathrm{cm^2} = 1{,}2 \cdot 10^{-3}\,\mathrm{m^2} & & B = 0{,}25\,\mathrm{T} & & \Delta t = 0{,}10\,\mathrm{s}
+        \end{align*}
+
+        \underline{Gevraagd:} $|U_i|$
+
+        \underline{Oplossing:} Vóór het wegtrekken is de flux door één winding maximaal ($\alpha = 0^\circ$), erna is ze nul.
+        \begin{align*}
+            \Phi_{\text{begin}} &= B \cdot A = 0{,}25\,\mathrm{T} \cdot 1{,}2 \cdot 10^{-3}\,\mathrm{m^2} = 3{,}0 \cdot 10^{-4}\,\mathrm{Wb} \\
+            |\Delta\Phi| &= |0 - 3{,}0 \cdot 10^{-4}\,\mathrm{Wb}| = 3{,}0 \cdot 10^{-4}\,\mathrm{Wb}
+        \end{align*}
+        Met de wet van Faraday, vergelijking~\eqref{eq:faraday}:
+        \begin{align*}
+            |U_i| &= N \cdot \frac{|\Delta\Phi|}{\Delta t} = 200 \cdot \frac{3{,}0 \cdot 10^{-4}\,\mathrm{Wb}}{0{,}10\,\mathrm{s}} = \boxed{6{,}0 \cdot 10^{-1}\,\mathrm{V}}
+        \end{align*}
+    \end{solution}
+\end{example}
+%---------------------------
+
+\begin{question}
+    Je trekt de spoel uit het voorbeeld twee keer zo snel uit het veld. Hoe groot is de gemiddelde inductiespanning nu?
+
+    \begin{multipleChoice}
+        \choice{$0{,}30\,\mathrm{V}$}
+        \choice{$0{,}60\,\mathrm{V}$}
+        \choice[correct]{$1{,}2\,\mathrm{V}$}
+        \choice{$2{,}4\,\mathrm{V}$}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De fluxverandering is dezelfde, maar ze gebeurt in de helft van de tijd. Omdat $\Delta t$ in de noemer staat, wordt de spanning twee keer zo groot: $1{,}2\,\mathrm{V}$.
+    \end{solution}
+\end{question}
+
+\begin{remark}[expandable=true,title={Extra: de ogenblikkelijke inductiespanning}]\nl
+    De wet van Faraday geeft de gemiddelde spanning over een tijd $\Delta t$. Maak je $\Delta t$ heel klein, dan krijg je de spanning op één ogenblik. In de wiskunde heet dat de afgeleide van de flux naar de tijd: $U_i(t) = -N \cdot \dfrac{\mathrm{d}\Phi}{\mathrm{d}t}$. Afgeleiden zie je later in de wiskundeles.
+\end{remark}
+
+\section{Grafieken van flux en inductiespanning}\label{sec:grafieken-flux}
+Verandert de flux telkens gelijkmatig, dan is de inductiespanning op elk tijdsinterval constant. Je leest $\dfrac{\Delta\Phi}{\Delta t}$ dan af als de \textbf{helling} van de grafiek $\Phi(t)$, zie figuur~\ref{fig:grafiek_flux_spanning}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.9\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[xscale=1.3]
+            % flux
+            \draw[-{Latex[length=2mm]}, black!50] (0,0) -- (6.6,0) node[right, black]{$t\ (\mathrm{s})$};
+            \draw[-{Latex[length=2mm]}, black!50] (0,0) -- (0,2.3) node[above, black]{$\Phi\ (\mathrm{mWb})$};
+            \foreach \t in {1,...,6}{\draw[black!50] (\t,0.05) -- (\t,-0.05) node[below, black, font=\small]{\t};}
+            \draw[black!50] (0.05,1.8) -- (-0.05,1.8) node[left, black, font=\small]{$6{,}0$};
+            \draw[line width=1.2pt, orange!80!black] (0,0) -- (2,1.8) -- (5,1.8) -- (6,0);
+            % spanning
+            \begin{scope}[yshift=-3.4cm]
+                \draw[-{Latex[length=2mm]}, black!50] (0,0) -- (6.6,0) node[right, black]{$t\ (\mathrm{s})$};
+                \draw[-{Latex[length=2mm]}, black!50] (0,-1.6) -- (0,1.4) node[above, black]{$U_i\ (\mathrm{V})$};
+                \foreach \t in {1,...,6}{\draw[black!50] (\t,0.05) -- (\t,-0.05) node[below, black, font=\small]{\t};}
+                \draw[black!50] (0.05,0.6) -- (-0.05,0.6) node[left, black, font=\small]{$0{,}30$};
+                \draw[black!50] (0.05,-1.2) -- (-0.05,-1.2) node[left, black, font=\small]{$-0{,}60$};
+                \draw[line width=1.2pt, red!70!black] (0,0.6) -- (2,0.6) (2,0) -- (5,0) (5,-1.2) -- (6,-1.2);
+                \draw[red!70!black, dashed] (2,0.6) -- (2,0) (5,0) -- (5,-1.2) (6,-1.2) -- (6,0);
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{Boven: de flux door elke winding van een spoel met $100$ windingen. Onder: de inductiespanning. Stijgt de flux, dan is er een spanning. Is de flux constant, dan is er geen spanning, ook al is de flux groot. Daalt de flux, dan keert de spanning om. Hoe steiler de grafiek, hoe groter de spanning.}
+    \label{fig:grafiek_flux_spanning}
+\end{figure}
+%---------------------------
+
+In figuur~\ref{fig:grafiek_flux_spanning} stijgt de flux van $0$ tot $6{,}0\,\mathrm{mWb}$ in $2{,}0\,\mathrm{s}$: $|U_i| = 100 \cdot \dfrac{6{,}0 \cdot 10^{-3}\,\mathrm{Wb}}{2{,}0\,\mathrm{s}} = 0{,}30\,\mathrm{V}$. Tussen $5{,}0\,\mathrm{s}$ en $6{,}0\,\mathrm{s}$ daalt de flux even veel, maar in de helft van de tijd: de spanning is twee keer zo groot en heeft het andere teken.
+
+\begin{question}
+    Wanneer is de inductiespanning in figuur~\ref{fig:grafiek_flux_spanning} nul?
+
+    \begin{multipleChoice}
+        \choice{op $t = 0$, omdat de flux dan nul is}
+        \choice[correct]{tussen $t = 2\,\mathrm{s}$ en $t = 5\,\mathrm{s}$, omdat de flux dan constant is}
+        \choice{op $t = 6\,\mathrm{s}$, omdat de flux dan weer nul is}
+        \choice{nooit}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De inductiespanning hangt niet af van de grootte van de flux, maar van hoe snel de flux verandert. Tussen $2\,\mathrm{s}$ en $5\,\mathrm{s}$ is de flux groot maar constant: geen spanning. Op $t = 0$ is de flux nul, maar ze stijgt wel: dan is er een spanning.
+    \end{solution}
+\end{question}
+
+\section{Een geleider die door een magnetisch veld beweegt}\label{sec:bewegingsspanning}
+Leg twee evenwijdige metalen rails in een homogeen magnetisch veld en verbind ze aan één kant. Over de rails schuift een metalen staaf met lengte $\ell$ aan een constante snelheid $v$, zie figuur~\ref{fig:rails}. Staaf, rails en verbinding vormen samen een gesloten kring. Omdat de staaf beweegt, wordt het oppervlak van de kring groter: de flux verandert en er ontstaat een inductiespanning.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \fill[orange!15] (0,0) rectangle (3.0,2.0);
+            \veldraster{in}{0.3}{0.3}{5.1}{1.7}
+            \draw[line width=1.5pt, gray!70!black] (0,0) -- (5.6,0) (0,2.0) -- (5.6,2.0) (0,0) -- (0,2.0);
+            \draw[line width=3pt, gray!50!black] (3.0,-0.25) -- (3.0,2.25);
+            \draw[snelheid] (3.15,1.2) -- ++(1.2,0) node[above right=1pt, fill=white, inner sep=1pt]{$\vec{v}$};
+            \draw[|-|, black!60] (-0.45,0) -- (-0.45,2.0) node[midway, left]{$\ell$};
+            \draw[dashed, black!60] (3.0,-0.25) -- (3.0,-0.6) (4.2,-0.25) -- (4.2,-0.6);
+            \draw[{Latex[length=2mm]}-{Latex[length=2mm]}, black!60] (3.0,-0.5) -- (4.2,-0.5) node[midway, below]{$v \cdot \Delta t$};
+        \end{tikzpicture}
+    \end{center}
+    \caption{Een staaf schuift met snelheid $v$ over twee rails in een magnetisch veld in het blad. Het oppervlak van de kring (lichtoranje) wordt in een tijd $\Delta t$ groter met $\ell \cdot v \cdot \Delta t$.}
+    \label{fig:rails}
+\end{figure}
+%---------------------------
+
+In een tijd $\Delta t$ legt de staaf een afstand $v \cdot \Delta t$ af. Het oppervlak van de kring groeit met $\Delta A = \ell \cdot v \cdot \Delta t$. De flux groeit met $\Delta\Phi = B \cdot \ell \cdot v \cdot \Delta t$. De kring heeft één winding ($N = 1$). Met de wet van Faraday:
+\[ |U_i| = \frac{|\Delta\Phi|}{\Delta t} = \frac{B \cdot \ell \cdot v \cdot \Delta t}{\Delta t} = B \cdot \ell \cdot v \]
+
+\begin{proposition}[foldable=true,title={Spanning over een bewegende staaf}]\nl
+    Een rechte staaf met lengte $\ell$ die met snelheid $v$ loodrecht op een homogeen magnetisch veld $B$ beweegt, krijgt een inductiespanning
+    \begin{equation}\label{eq:bewegingsspanning}
+        |U_i| = B \cdot \ell \cdot v
+    \end{equation}
+    Dat is geen nieuwe wet, maar een gevolg van de wet van Faraday.
+\end{proposition}
+
+%---------------------------
+\begin{example}[foldable=true,title={Staaf over rails}]\nl
+    De staaf in figuur~\ref{fig:rails} is $20\,\mathrm{cm}$ lang en beweegt met $3{,}0\,\mathrm{m/s}$ in een veld van $0{,}50\,\mathrm{T}$. De kring heeft een weerstand van $2{,}0\,\mathrm{\Omega}$. Bereken de inductiespanning en de inductiestroom.
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & \ell = 20\,\mathrm{cm} = 0{,}20\,\mathrm{m} & & v = 3{,}0\,\mathrm{m/s} & & B = 0{,}50\,\mathrm{T} & & R = 2{,}0\,\mathrm{\Omega}
+        \end{align*}
+
+        \underline{Gevraagd:} $|U_i|$ en $I_i$
+
+        \underline{Oplossing:} De spanning volgt uit vergelijking~\eqref{eq:bewegingsspanning}, de stroom uit de wet van Ohm.
+        \begin{align*}
+            |U_i| &= B \cdot \ell \cdot v = 0{,}50\,\mathrm{T} \cdot 0{,}20\,\mathrm{m} \cdot 3{,}0\,\mathrm{m/s} = \boxed{3{,}0 \cdot 10^{-1}\,\mathrm{V}} \\
+            I_i &= \frac{|U_i|}{R} = \frac{0{,}30\,\mathrm{V}}{2{,}0\,\mathrm{\Omega}} = \boxed{1{,}5 \cdot 10^{-1}\,\mathrm{A}}
+        \end{align*}
+    \end{solution}
+\end{example}
+%---------------------------
+
+\begin{remark}[expandable=true,title={Extra: dezelfde spanning verklaard met de lorentzkracht}]\nl
+    Je kan de spanning over de staaf ook verklaren met een ander stuk fysica: de lorentzkracht, zie~\verwijs[De lorentzkracht op een bewegende lading]{eq:F_L_lading}{lorentzkracht_lading}. De staaf beweegt met snelheid $v$ naar rechts. Alle ladingen in de staaf bewegen mee. Op elke lading werkt een lorentzkracht $F_L = |q| \cdot v \cdot B$, langs de staaf. In figuur~\ref{fig:rails} duwt die kracht positieve ladingen naar boven en elektronen naar onder (controleer met de pistoolregel). De bovenkant van de staaf wordt positief, de onderkant negatief: er ontstaat een spanning.
+
+    De ladingen blijven zich ophopen tot het elektrisch veld in de staaf de lorentzkracht opheft: $|q| \cdot E = |q| \cdot v \cdot B$. Voor een homogeen veld over de lengte $\ell$ is $E = U/\ell$, dus $U = B \cdot \ell \cdot v$. Dat is precies hetzelfde resultaat als met de wet van Faraday. Twee verschillende verklaringen voor hetzelfde verschijnsel geven hetzelfde antwoord: zo weet je dat de fysica klopt.
+\end{remark}
+
+\end{document}

@@ -1,0 +1,128 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (enkel 2 uur: dosisgrootheden zijn Extra voor 1 uur)
+\title{Vraagstukken dosis: basisoefeningen}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Basisoefeningen op de geabsorbeerde dosis, het dosisequivalent, de effectieve dosis en het dosistempo.
+\end{abstract}
+\maketitle
+
+\section{Basisoefeningen dosis}
+Gebruik de stralingsweegfactoren en weefselweegfactoren uit de theorie, zie~\verwijs[Dosis en dosisequivalent]{ond:dosis_grootheden}{dosis_grootheden}. Neem $1\,\mathrm{MeV} = 1{,}60 \cdot 10^{-13}\,\mathrm{J}$.
+
+%———————————————————————————————————————
+% BASIS 1: D en H bij beta
+\begin{exercise}
+    De hand van een laborant ($0{,}50\,\mathrm{kg}$) neemt $2{,}0\,\mathrm{mJ}$ bètastraling op. Bereken de geabsorbeerde dosis en het dosisequivalent.
+
+    \[ D = \answer[tolerance=0.1,onlineshowanswerbutton]{4.0} \cdot 10^{-3}\,\mathrm{Gy} \qquad H = \answer[tolerance=0.1,onlineshowanswerbutton]{4.0} \cdot 10^{-3}\,\mathrm{Sv} \]
+
+    \begin{solution}\nl
+        \textbf{Gegevens}: $E = 2{,}0 \cdot 10^{-3}\,\mathrm{J}$, $m = 0{,}50\,\mathrm{kg}$, $w_R = 1$
+
+        \textbf{Gevraagd}: $D$ en $H$
+
+        \textbf{Oplossing}:
+        \begin{align*}
+            D &= \frac{E}{m} = \frac{2{,}0 \cdot 10^{-3}\,\mathrm{J}}{0{,}50\,\mathrm{kg}} = \boxed{4{,}0 \cdot 10^{-3}\,\mathrm{Gy}} \\
+            H &= w_R \cdot D = 1 \cdot 4{,}0 \cdot 10^{-3}\,\mathrm{Gy} = \boxed{4{,}0 \cdot 10^{-3}\,\mathrm{Sv}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 2: alfadeeltjes
+\begin{exercise}
+    In een stukje weefsel van $0{,}50\,\mathrm{kg}$ worden $1{,}0 \cdot 10^{6}$ alfadeeltjes van elk $5{,}5\,\mathrm{MeV}$ volledig afgeremd. Bereken het dosisequivalent.
+
+    \[ H = \answer[tolerance=0.09,onlineshowanswerbutton]{3.5} \cdot 10^{-5}\,\mathrm{Sv} \]
+
+    \begin{solution}\nl
+        \textbf{Gegevens}: $N = 1{,}0 \cdot 10^{6}$, $E_\alpha = 5{,}5\,\mathrm{MeV}$, $m = 0{,}50\,\mathrm{kg}$, $w_R = 20$
+
+        \textbf{Gevraagd}: $H$
+
+        \textbf{Oplossing}: eerst de totale energie in joule, dan de geabsorbeerde dosis.
+        \begin{align*}
+            E &= N \cdot E_\alpha = 1{,}0 \cdot 10^{6} \cdot 5{,}5 \cdot 1{,}60 \cdot 10^{-13}\,\mathrm{J} = 8{,}8 \cdot 10^{-7}\,\mathrm{J} \\
+            D &= \frac{E}{m} = \frac{8{,}8 \cdot 10^{-7}\,\mathrm{J}}{0{,}50\,\mathrm{kg}} = 1{,}76 \cdot 10^{-6}\,\mathrm{Gy} \\
+            H &= w_R \cdot D = 20 \cdot 1{,}76 \cdot 10^{-6}\,\mathrm{Gy} = \boxed{3{,}5 \cdot 10^{-5}\,\mathrm{Sv}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 3: omgekeerd
+\begin{exercise}
+    Een orgaan krijgt door alfastraling een dosisequivalent van $6{,}0\,\mathrm{mSv}$. Hoe groot is de geabsorbeerde dosis?
+
+    \[ D = \answer[tolerance=0.08,onlineshowanswerbutton]{3.0} \cdot 10^{-4}\,\mathrm{Gy} \]
+
+    \begin{solution}\nl
+        \textbf{Gegevens}: $H = 6{,}0 \cdot 10^{-3}\,\mathrm{Sv}$, $w_R = 20$
+
+        \textbf{Gevraagd}: $D$
+
+        \textbf{Oplossing}:
+        \[ D = \frac{H}{w_R} = \frac{6{,}0 \cdot 10^{-3}\,\mathrm{Sv}}{20} = \boxed{3{,}0 \cdot 10^{-4}\,\mathrm{Gy}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 4: effectieve dosis schildklier
+\begin{exercise}
+    Bij een onderzoek met jodium-131 krijgt de schildklier een dosisequivalent van $50\,\mathrm{mSv}$. De rest van het lichaam krijgt bijna niets. Bereken de effectieve dosis.
+
+    \[ E = \answer[tolerance=0.05,onlineshowanswerbutton]{2.0} \cdot 10^{-3}\,\mathrm{Sv} \]
+
+    \begin{solution}\nl
+        \textbf{Gegevens}: $H_{\text{schildklier}} = 50 \cdot 10^{-3}\,\mathrm{Sv}$, $w_{T,\text{schildklier}} = 0{,}04$
+
+        \textbf{Gevraagd}: $E$
+
+        \textbf{Oplossing}:
+        \[ E = w_T \cdot H_T = 0{,}04 \cdot 50 \cdot 10^{-3}\,\mathrm{Sv} = \boxed{2{,}0 \cdot 10^{-3}\,\mathrm{Sv}} \]
+        Het risico is even groot als bij $2{,}0\,\mathrm{mSv}$ over het hele lichaam.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 5: dosistempo piloot
+\begin{exercise}
+    Op kruishoogte is het dosistempo door kosmische straling ongeveer $5{,}0\,\mathrm{\mu Sv/h}$. Een piloot vliegt $600$ uur per jaar. Bereken de jaarlijkse dosis door het vliegen en vergelijk met de limiet voor de bevolking.
+
+    \[ H = \answer[tolerance=0.08,onlineshowanswerbutton]{3.0} \cdot 10^{-3}\,\mathrm{Sv} \]
+
+    \begin{solution}\nl
+        \textbf{Gegevens}: dosistempo $= 5{,}0 \cdot 10^{-6}\,\mathrm{Sv/h}$, $t = 600\,\mathrm{h}$
+
+        \textbf{Gevraagd}: $H$
+
+        \textbf{Oplossing}:
+        \[ H = \text{dosistempo} \cdot t = 5{,}0 \cdot 10^{-6}\,\mathrm{Sv/h} \cdot 600\,\mathrm{h} = \boxed{3{,}0 \cdot 10^{-3}\,\mathrm{Sv}} \]
+        Dat is drie keer de limiet voor de bevolking. Daarom wordt bij piloten en cabinepersoneel de dosis door kosmische straling opgevolgd.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 6: risico
+\begin{exercise}
+    Een werknemer bereikt een jaar lang precies de limiet van $20\,\mathrm{mSv}$. Met hoeveel procent stijgt de kans op een dodelijke kanker? Gebruik de vuistregel van $5\,\%$ per sievert.
+
+    \[ \answer[tolerance=0.003,onlineshowanswerbutton]{0.10}\,\% \]
+
+    \begin{solution}\nl
+        \[ 20 \cdot 10^{-3}\,\mathrm{Sv} \cdot 5\,\frac{\%}{\mathrm{Sv}} = \boxed{0{,}10\,\%} \]
+        Dat is een kans van één op duizend.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+\end{document}

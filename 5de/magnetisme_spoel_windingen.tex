@@ -1,0 +1,277 @@
+\documentclass{ximera}
+%geschreven 21/12/26
+%enkel 2 uur (staat enkel in Cursus_DDO_5.tex)
+\title{Het aantal windingen van een spoel}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Het aantal windingen van een spoel berekenen uit de lengte van de draad en de afmetingen van de buis: een eenvoudige benadering en een nauwkeurige afleiding met de uitgerolde cilindermantel.
+\end{abstract}
+\maketitle
+\label{ond:magnetisme_spoel_windingen}
+
+\section{Aantal windingen uit de draadlengte}\label{sec:windingen-draadlengte}
+Om het veld in een spoel te berekenen met vergelijking~\verwijs[voor het veld in een spoel]{eq:B_spoel}{magnetisme_spoel}, heb je het aantal windingen $N$ nodig. Wie zelf een spoel wikkelt, telt de windingen meestal niet. Je weet wel hoeveel draad je gebruikt: op een rol gelakte koperdraad staat bijvoorbeeld $50\,\mathrm{m}$. De buis kan je opmeten. Daaruit kan je $N$ berekenen.
+
+We wikkelen de draad in één laag, winding naast winding, rond een buis met diameter $d$. De wikkeling is $\ell$ lang, zie figuur~\ref{fig:windingen_benadering}(a).
+
+\subsection{Eenvoudige benadering}
+Elke winding is bijna een cirkel rond de buis. Rol je één winding open, dan krijg je een stuk draad dat even lang is als de omtrek van de buis: $\pi \cdot d$, zie figuur~\ref{fig:windingen_benadering}(b). Het aantal windingen is dan het aantal keer dat die omtrek in de totale lengte van de draad past.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \def\R{0.8}\def\p{0.5}
+            % (a) spoel met een gemarkeerde winding
+            \begin{scope}
+                \draw[gray, line width=0.6pt] (-0.25,-\R) rectangle ({6*\p+0.25},\R);
+                \foreach \k in {0,...,5}{
+                    \draw[red!60!black, line width=0.8pt, dashed, domain={\k*360+180}:{\k*360+360}, samples=25, smooth, variable=\t] plot ({\p*\t/360+0.25*\R*sin(\t)},{\R*cos(\t)});
+                }
+                \foreach \k in {0,...,5}{
+                    \draw[red!60!black, line width=1.2pt, domain={\k*360}:{\k*360+180}, samples=25, smooth, variable=\t] plot ({\p*\t/360+0.25*\R*sin(\t)},{\R*cos(\t)});
+                }
+                \draw[orange, line width=2pt, opacity=0.6, domain={2*360}:{3*360}, samples=50, smooth, variable=\t] plot ({\p*\t/360+0.25*\R*sin(\t)},{\R*cos(\t)});
+                \draw[|-|] (-0.25,-\R-0.35) -- ({6*\p+0.25},-\R-0.35) node[midway, below]{$\ell$};
+                \draw[|-|] (-0.6,-\R) -- (-0.6,\R) node[midway, left]{$d$};
+                \node at (1.5,-2.3) {(a)};
+            \end{scope}
+            % (b) een winding uitrollen
+            \begin{scope}[xshift=5.2cm]
+                \draw[orange, line width=2pt, opacity=0.6] (0,0) circle (\R);
+                \draw[red!60!black, line width=1.2pt] (0,0) circle (\R);
+                \draw[|-|] (-\R,0) -- (\R,0) node[midway, above]{$d$};
+                \draw[-{Latex[length=2.5mm]}, thick] (1.2,0) -- (2.0,0) node[midway, above]{\small uitrollen};
+                \draw[orange, line width=2pt, opacity=0.6] (2.4,0) -- ({2.4+pi*\R},0);
+                \draw[red!60!black, line width=1.2pt] (2.4,0) -- ({2.4+pi*\R},0);
+                \draw[|-|] (2.4,-0.4) -- ({2.4+pi*\R},-0.4) node[midway, below]{$\pi \cdot d$};
+                \node at (3.0,-2.3) {(b)};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{(a) Een spoel: draad in één laag rond een buis met diameter $d$, over een lengte $\ell$. Eén winding is oranje gemarkeerd. (b) Rol je één winding open, dan is ze ongeveer even lang als de omtrek van de buis.}
+    \label{fig:windingen_benadering}
+\end{figure}
+%---------------------------
+
+\begin{proposition}[foldable=true,title={Aantal windingen uit de draadlengte (benadering)}]\nl
+    Wikkel je een draad met lengte $L_{\text{draad}}$ in één laag rond een buis met diameter $d$, dan is het aantal windingen:
+    \begin{equation}\label{eq:N_benadering}
+        N \approx \frac{L_{\text{draad}}}{\pi \cdot d}
+    \end{equation}
+\end{proposition}
+
+\begin{remark}[expandable=true,title={Welke diameter gebruik je?}]\nl
+    Het midden van de draad ligt een halve draaddikte boven het oppervlak van de buis. Wie heel nauwkeurig wil rekenen, neemt daarom voor $d$ de diameter van de buis plus één keer de dikte van de draad. Bij een draad van enkele tienden van een millimeter op een buis van enkele centimeter is dat verschil verwaarloosbaar.
+\end{remark}
+
+\subsection{Hoe goed is die benadering?}\label{sec:windingen-uitgerolde-cilinder}
+Een winding is geen gesloten cirkel. Terwijl de draad één keer rond de buis gaat, schuift hij ook een stukje op langs de as. Elke winding is dus iets langer dan $\pi \cdot d$. Hoeveel langer, zie je als je de buis openknipt en plat legt.
+
+Knip de buis open langs een rechte evenwijdig met de as (de blauwe stippellijn in figuur~\ref{fig:windingen_uitgerold}) en rol de mantel uit. Je krijgt een rechthoek: de ene zijde is de lengte $\ell$ van de wikkeling, de andere zijde is de omtrek $\pi \cdot d$. Elk stuk draad dat één keer rond de buis loopt, wordt op die rechthoek een rechte lijn van onder naar boven.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \def\R{0.55}\def\L{2.4}\def\O{1.73}% straal, lengte wikkeling en omtrek op de tekening
+            \foreach \N/\xs in {1/0, 2/4.0, 3/8.0}{
+                \begin{scope}[xshift=\xs cm]
+                    % buis met N windingen
+                    \begin{scope}[yshift=2.45cm]
+                        \draw[gray, line width=0.6pt] (0,\R) -- (\L,\R) (0,-\R) -- (\L,-\R);
+                        \draw[gray, line width=0.6pt] (0,0) ellipse ({0.25*\R} and \R);
+                        \draw[gray, line width=0.6pt] (\L,\R) arc (90:-90:{0.25*\R} and \R);
+                        \draw[gray, dashed, line width=0.6pt] (\L,\R) arc (90:270:{0.25*\R} and \R);
+                        \draw[red!60!black, line width=0.8pt, dashed, domain=0:{360*\N}, samples={40*\N}, smooth, variable=\t] plot ({\L*\t/(360*\N)+0.25*\R*sin(\t)},{\R*cos(\t)});
+                        \foreach \k in {1,...,\N}{
+                            \draw[red!60!black, line width=1.2pt, domain={(\k-1)*360}:{(\k-1)*360+180}, samples=30, smooth, variable=\t] plot ({\L*\t/(360*\N)+0.25*\R*sin(\t)},{\R*cos(\t)});
+                        }
+                        \draw[blue!70!black, dashed] (0,\R) -- (\L,\R);
+                        \node at ({\L/2},1.15) {$N = \N$};
+                    \end{scope}
+                    % uitgerolde mantel
+                    \draw[gray, line width=0.6pt, fill=gray!8] (0,0) rectangle (\L,\O);
+                    \foreach \k in {1,...,\N}{
+                        \draw[red!60!black, line width=1.2pt] ({(\k-1)*\L/\N},0) -- ({\k*\L/\N},\O);
+                    }
+                    \draw[|-|] (0,-0.9) -- (\L,-0.9) node[midway, below]{$\ell$};
+                    \draw[|-|] (-0.3,0) -- (-0.3,\O) node[midway, left]{$\pi d$};
+                    \ifnum\N>1
+                        \draw[|-|] (0,-0.3) -- ({\L/\N},-0.3) node[midway, below]{\small $\ell/\N$};
+                    \fi
+                \end{scope}
+            }
+        \end{tikzpicture}
+    \end{center}
+    \caption{Boven: een buis met $1$, $2$ en $3$ windingen over dezelfde lengte $\ell$. Onder: de uitgerolde mantel van de buis, opengeknipt langs de blauwe stippellijn. Elke winding wordt een schuine rechte die één keer de volledige omtrek $\pi d$ overbrugt.}
+    \label{fig:windingen_uitgerold}
+\end{figure}
+%---------------------------
+
+We bouwen het verband stap voor stap op met de stelling van Pythagoras.
+\begin{itemize}
+    \item \textbf{$N = 1$.} De draad gaat één keer rond de buis en schuift intussen de volledige lengte $\ell$ op. Op de rechthoek is dat één diagonaal:
+    \begin{equation*}
+        L_{\text{draad}} = \sqrt{(\pi \cdot d)^2 + \ell^2}
+    \end{equation*}
+    \item \textbf{$N = 2$.} Elke winding schuift maar $\ell/2$ op. Op de rechthoek krijg je twee evenwijdige schuine lijnen, die elk over de halve breedte lopen:
+    \begin{equation*}
+        L_{\text{draad}} = 2 \cdot \sqrt{(\pi \cdot d)^2 + \left(\frac{\ell}{2}\right)^2}
+    \end{equation*}
+    \item \textbf{$N = 3$.} Drie schuine lijnen, die elk $\ell/3$ opschuiven:
+    \begin{equation*}
+        L_{\text{draad}} = 3 \cdot \sqrt{(\pi \cdot d)^2 + \left(\frac{\ell}{3}\right)^2}
+    \end{equation*}
+    \item \textbf{$N$ windingen.} Hetzelfde patroon geeft:
+    \begin{equation}\label{eq:L_draad_N}
+        L_{\text{draad}} = N \cdot \sqrt{(\pi \cdot d)^2 + \left(\frac{\ell}{N}\right)^2}
+    \end{equation}
+\end{itemize}
+
+Je kan vergelijking~\eqref{eq:L_draad_N} ook in één keer zien, zie figuur~\ref{fig:windingen_driehoek}. Leg de uitgerolde mantel $N$ keer boven elkaar, zodat elke winding verderloopt waar de vorige stopt. Alle stukken draad liggen dan samen op één rechte lijn: de schuine zijde van een rechthoekige driehoek met rechthoekszijden $\ell$ en $N \cdot \pi d$.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \def\L{2.4}\def\O{1.2}
+            \foreach \k in {0,1,2}{
+                \draw[gray, line width=0.6pt, fill=gray!8] (0,{\k*\O}) rectangle (\L,{(\k+1)*\O});
+                \foreach \j in {0,1,2}{
+                    \draw[red!60!black, line width=0.8pt, opacity=0.25] ({\j*\L/3},{\k*\O}) -- ({(\j+1)*\L/3},{(\k+1)*\O});
+                }
+                \draw[red!60!black, line width=1.4pt] ({\k*\L/3},{\k*\O}) -- ({(\k+1)*\L/3},{(\k+1)*\O});
+                \node[right] at (\L,{(\k+0.5)*\O}) {\small winding \pgfmathparse{int(\k+1)}\pgfmathresult};
+            }
+            \draw[|-|] (0,-0.3) -- (\L,-0.3) node[midway, below]{$\ell$};
+            \draw[|-|] (-0.3,0) -- (-0.3,{3*\O}) node[midway, left]{$N \cdot \pi d$};
+            % rechthoekige driehoek
+            \begin{scope}[xshift=6cm]
+                \draw[line width=0.6pt] (0,0) -- (\L,0) -- (\L,{3*\O});
+                \draw[red!60!black, line width=1.4pt] (0,0) -- (\L,{3*\O}) node[midway, above left]{$L_{\text{draad}}$};
+                \draw (\L-0.25,0) |- (\L,0.25);
+                \node[below] at ({\L/2},0) {$\ell$};
+                \node[right] at (\L,{1.5*\O}) {$N \cdot \pi d$};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{Links: de uitgerolde mantel van een spoel met $N = 3$ windingen, drie keer boven elkaar gelegd. Per strook is één winding vet getekend: samen vormen ze één rechte lijn. Rechts: die lijn is de schuine zijde van een rechthoekige driehoek.}
+    \label{fig:windingen_driehoek}
+\end{figure}
+%---------------------------
+
+Met de stelling van Pythagoras in die driehoek vind je $L_{\text{draad}}^2 = (N \cdot \pi d)^2 + \ell^2$. Dat is precies vergelijking~\eqref{eq:L_draad_N}: breng de factor $N$ onder het wortelteken.
+
+\begin{proposition}[foldable=true,title={Aantal windingen uit de draadlengte (nauwkeurig)}]\nl
+    Wikkel je een draad met lengte $L_{\text{draad}}$ in één laag over een lengte $\ell$ rond een buis met diameter $d$, dan geldt:
+    \begin{equation}\label{eq:N_nauwkeurig}
+        L_{\text{draad}}^2 = (N \cdot \pi d)^2 + \ell^2 \qquad \Rightarrow \qquad N = \frac{\sqrt{L_{\text{draad}}^2 - \ell^2}}{\pi \cdot d}
+    \end{equation}
+\end{proposition}
+
+Hoe groot is het verschil met de benadering? Tabel~\ref{tab:windingen_verhouding} toont voor een buis met diameter $4{,}0\,\mathrm{cm}$ (omtrek $12{,}6\,\mathrm{cm}$) en een wikkeling van $10\,\mathrm{cm}$ hoe lang de draad is, en hoeveel keer langer dan $N$ keer de omtrek.
+
+\begin{table}[ht!]
+    \begin{center}
+        \begin{tabular}{r r r}
+            \toprule
+            $N$ & $L_{\text{draad}}$ & $\dfrac{L_{\text{draad}}}{N \cdot \pi d}$ \\
+            \midrule
+            $1$ & $16{,}1\,\mathrm{cm}$ & $1{,}28$ \\
+            $2$ & $27{,}0\,\mathrm{cm}$ & $1{,}08$ \\
+            $3$ & $39{,}0\,\mathrm{cm}$ & $1{,}03$ \\
+            $10$ & $126\,\mathrm{cm}$ & $1{,}003$ \\
+            $100$ & $12{,}6\,\mathrm{m}$ & $1{,}00003$ \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    \caption{Lengte van de draad op een buis met diameter $4{,}0\,\mathrm{cm}$ en een wikkeling van $10\,\mathrm{cm}$, en de verhouding tot $N$ keer de omtrek.}
+    \label{tab:windingen_verhouding}
+\end{table}
+
+Hoe meer windingen, hoe kleiner $\ell/N$, het stuk dat één winding opschuift. De verhouding nadert dan snel tot $1$.
+
+\begin{proposition}[foldable=true,title={Wanneer mag je de benadering gebruiken?}]\nl
+    Liggen de windingen tegen elkaar, dan schuift elke winding één draaddikte op. Dat is veel kleiner dan de omtrek $\pi d$ van de buis. Dan is $\ell$ verwaarloosbaar ten opzichte van $L_{\text{draad}}$, en geeft vergelijking~\eqref{eq:N_benadering} hetzelfde resultaat als vergelijking~\eqref{eq:N_nauwkeurig}. Voor een gewone spoel gebruik je dus altijd de benadering $N \approx L_{\text{draad}}/(\pi \cdot d)$.
+\end{proposition}
+
+%---------------------------
+\begin{example}[foldable=true,title={Een spoel wikkelen met een rol koperdraad}]\nl
+    Je wikkelt $30\,\mathrm{m}$ gelakte koperdraad in één laag rond een buis met een diameter van $2{,}5\,\mathrm{cm}$. De wikkeling is $12\,\mathrm{cm}$ lang. Er loopt een stroom van $1{,}5\,\mathrm{A}$ door de spoel.
+    \begin{enumerate}
+        \item Bereken het aantal windingen met de benadering en met de nauwkeurige formule.
+        \item Bereken het magnetisch veld in de spoel.
+    \end{enumerate}
+
+    \begin{remark}[title={Denkstap}]\nl
+        Op een rol van $30\,\mathrm{m}$ en een buis met een omtrek van ongeveer $8\,\mathrm{cm}$ verwacht je enkele honderden windingen. Elke winding schuift dan minder dan een millimeter op: de benadering zal uitstekend zijn.
+    \end{remark}
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & L_{\text{draad}} = 30\,\mathrm{m} & & d = 2{,}5\,\mathrm{cm} = 2{,}5 \cdot 10^{-2}\,\mathrm{m} & & \ell = 12\,\mathrm{cm} = 0{,}12\,\mathrm{m} & & I = 1{,}5\,\mathrm{A}
+        \end{align*}
+
+        \underline{Gevraagd:} $N$ en $B$
+
+        \underline{Oplossing:}
+        \begin{enumerate}
+            \item Met de benadering, vergelijking~\eqref{eq:N_benadering}:
+            \begin{align*}
+                N &\approx \frac{L_{\text{draad}}}{\pi \cdot d} = \frac{30\,\mathrm{m}}{\pi \cdot 2{,}5 \cdot 10^{-2}\,\mathrm{m}} = 381{,}97 \approx \boxed{3{,}8 \cdot 10^{2}}
+            \end{align*}
+            Met de nauwkeurige formule, vergelijking~\eqref{eq:N_nauwkeurig}:
+            \begin{align*}
+                N &= \frac{\sqrt{L_{\text{draad}}^2 - \ell^2}}{\pi \cdot d} = \frac{\sqrt{(30\,\mathrm{m})^2 - (0{,}12\,\mathrm{m})^2}}{\pi \cdot 2{,}5 \cdot 10^{-2}\,\mathrm{m}} = 381{,}97 \approx \boxed{3{,}8 \cdot 10^{2}}
+            \end{align*}
+            Het verschil is pas zichtbaar in het derde cijfer na de komma: kleiner dan een honderdste van een winding.
+            \item We rekenen verder met de niet-afgeronde waarde van $N$ en gebruiken het veld in een spoel, vergelijking~\verwijs[voor het veld in een spoel]{eq:B_spoel}{magnetisme_spoel}:
+            \begin{align*}
+                B &= \frac{\mu_0 \cdot N \cdot I}{\ell} = \frac{4\pi \cdot 10^{-7}\,\mathrm{T\cdot m/A} \cdot 381{,}97 \cdot 1{,}5\,\mathrm{A}}{0{,}12\,\mathrm{m}} = \boxed{6{,}0 \cdot 10^{-3}\,\mathrm{T}}
+            \end{align*}
+        \end{enumerate}
+    \end{solution}
+\end{example}
+%---------------------------
+
+\begin{question}
+    Je wikkelt dezelfde lengte draad in één laag op een buis met een twee keer grotere diameter. Hoe verandert het aantal windingen?
+
+    \begin{multipleChoice}
+        \choice{Het blijft gelijk.}
+        \choice{Het wordt twee keer zo groot.}
+        \choice[correct]{Het wordt twee keer zo klein.}
+        \choice{Het wordt vier keer zo klein.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Eén winding is ongeveer even lang als de omtrek $\pi \cdot d$. Bij een twee keer grotere diameter is elke winding twee keer zo lang, dus passen er met dezelfde draad half zoveel windingen op de buis.
+    \end{solution}
+\end{question}
+
+\begin{question}
+    Bij welke spoel wijkt de benadering $N \approx L_{\text{draad}}/(\pi \cdot d)$ het sterkst af van het werkelijke aantal windingen?
+
+    \begin{multipleChoice}
+        \choice{$500$ windingen tegen elkaar op een buis met een diameter van $3\,\mathrm{cm}$}
+        \choice{$200$ windingen tegen elkaar op een buis met een diameter van $5\,\mathrm{cm}$}
+        \choice[correct]{$5$ windingen ver uit elkaar, over $20\,\mathrm{cm}$, op een buis met een diameter van $1\,\mathrm{cm}$}
+    \end{multipleChoice}
+
+    \begin{hint}
+        Vergelijk het stuk dat één winding opschuift, $\ell/N$, met de omtrek $\pi \cdot d$ van de buis.
+    \end{hint}
+
+    \begin{solution}\nl
+        De benadering is goed als $\ell/N$ veel kleiner is dan $\pi \cdot d$. Bij de derde spoel schuift elke winding $20\,\mathrm{cm}/5 = 4\,\mathrm{cm}$ op, terwijl de omtrek maar ongeveer $3\,\mathrm{cm}$ is. Op de uitgerolde mantel zijn de schuine lijnen dan heel steil en veel langer dan de omtrek. Bij de andere spoelen liggen de windingen tegen elkaar en schuift elke winding maar één draaddikte op.
+    \end{solution}
+\end{question}
+
+\end{document}

@@ -1,0 +1,107 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (6 BCTE: leerstof volgens LPD 5 F, in tegenstelling tot 1 uur)
+\title{Ioniserend en doordringend vermogen}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Hoe sterk ioniseren alfa-, bèta- en gammastraling, hoe ver geraken ze en wat houdt ze tegen?
+\end{abstract}
+\maketitle
+\label{ond:radioactiviteit_eigenschappen_6BCTE}
+
+\section{Ioniserend vermogen}\label{sec:ioniserend-vermogen_6BCTE}
+Gaat straling door materie, dan slaat ze onderweg elektronen uit atomen. Zo maakt ze ionen. Niet elke soort straling doet dat even sterk.
+
+\begin{definition}[foldable=true,title={Ioniserend vermogen}]\nl
+    Het \textbf{ioniserend vermogen} geeft aan hoeveel ionen de straling maakt per afgelegde afstand.
+    \begin{itemize}
+        \item \textbf{Alfa}: zeer groot. Het deeltje is zwaar, traag en heeft een grote lading. Het rukt bij bijna elk atoom elektronen los.
+        \item \textbf{Bèta}: middelmatig. Het deeltje is licht, snel en heeft een kleinere lading.
+        \item \textbf{Gamma}: klein. De straling heeft geen lading en raakt maar af en toe een elektron.
+    \end{itemize}
+\end{definition}
+
+\section{Doordringend vermogen}\label{sec:doordringend-vermogen_6BCTE}
+Elke ionisatie kost energie. Straling die veel ionen maakt, is haar energie dus snel kwijt en komt niet ver.
+
+\begin{definition}[foldable=true,title={Doordringend vermogen}]\nl
+    Het \textbf{doordringend vermogen} geeft aan hoe ver de straling in materie geraakt. Hoe groter het ioniserend vermogen, hoe kleiner het doordringend vermogen.
+\end{definition}
+
+Figuur~\ref{fig:afscherming_6BCTE} toont wat je nodig hebt om elke soort straling tegen te houden. Tabel~\ref{tab:eigenschappen_straling_6BCTE} vat de eigenschappen samen.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \fill[black!60] (0,-0.3) rectangle (0.5,2.3); \node[below, font=\footnotesize] at (0.25,-0.35) {bron};
+            \fill[yellow!30, draw=black!40] (2,-0.3) rectangle (2.08,2.3); \node[below, font=\footnotesize] at (2.04,-0.35) {papier};
+            \fill[cyan!15, draw=black!40] (3.9,-0.3) rectangle (4.3,2.3); \node[below, font=\footnotesize, align=center] at (4.1,-0.35) {plexiglas\\($1\,\mathrm{cm}$)};
+            \fill[black!55] (6.2,-0.3) rectangle (7.0,2.3); \node[below, font=\footnotesize, align=center] at (6.6,-0.35) {lood\\(enkele cm)};
+            \draw[-{Latex[length=2.5mm]}, thick, red!75!black] (0.5,2) -- (2,2); \node[above, font=\footnotesize] at (1.2,2) {$\alpha$};
+            \draw[-{Latex[length=2.5mm]}, thick, blue!70!black] (0.5,1.1) -- (3.9,1.1); \node[above, font=\footnotesize] at (1.2,1.1) {$\beta$};
+            \draw[orange!80!black, thick, domain=0:5.7, samples=220] plot ({0.5+\x},{0.2+0.12*sin(\x*1100)});
+            \draw[orange!80!black, thick, domain=0:1, samples=60, opacity=0.5] plot ({7.0+\x},{0.2+0.04*sin(\x*1100)});
+            \draw[-{Latex[length=2.5mm]}, orange!80!black, thick, opacity=0.5] (8,0.2) -- (8.4,0.2);
+            \node[above, font=\footnotesize] at (1.2,0.35) {$\gamma$};
+        \end{tikzpicture}
+    \end{center}
+    \caption{Alfastraling wordt tegengehouden door een blad papier, bètastraling door een plaat plexiglas of enkele millimeter aluminium. Gammastraling wordt door lood sterk verzwakt, maar nooit volledig tegengehouden.}
+    \label{fig:afscherming_6BCTE}
+\end{figure}
+%---------------------------
+
+\begin{table}[ht!]
+    \begin{center}
+        \small
+        \begin{tabular}{l c c c}
+            \toprule
+            & alfa ($\alpha$) & bèta ($\beta$) & gamma ($\gamma$) \\
+            \midrule
+            wat is het? & heliumkern & elektron & elektromagnetische golf \\
+            lading & $+2$ & $-1$ & $0$ \\
+            ioniserend vermogen & zeer groot & middelmatig & klein \\
+            afstand in lucht & enkele cm & tot enkele m & zeer groot \\
+            tegengehouden door & papier, huid & plexiglas, aluminium & dik lood of beton \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    \caption{De drie soorten kernstraling vergeleken.}
+    \label{tab:eigenschappen_straling_6BCTE}
+\end{table}
+
+\begin{remark}[title={Buiten of binnen het lichaam?}]\nl
+    Een alfabron op een tafel is weinig gevaarlijk: de straling geraakt niet door je huid. Komt de stof in je lichaam, door ze in te ademen of in te slikken, dan is alfastraling net het gevaarlijkst. Alle energie komt dan terecht in een klein stukje levend weefsel. Daarom eet, drink of rook je nooit in een labo.
+\end{remark}
+
+\begin{example}[foldable=true,title={Een scherm kiezen in het labo}]\nl
+    Een laborant pipetteert een oplossing met fosfor-32. In de tabel met nucliden lees je dat P-32 een bètastraler is. De laborant werkt daarom achter een scherm van plexiglas. Zo ziet die ook wat er gebeurt.
+
+    Lood lijkt een betere keuze, maar dat is het hier niet. Worden snelle elektronen plots afgeremd in een zwaar materiaal, dan ontstaat er röntgenstraling. Die dringt verder door dan de bètastraling zelf.
+\end{example}
+
+\begin{question}
+    Je houdt een blad papier voor een radioactieve bron. De teller achter het papier meet bijna niets meer. Welke straling zendt de bron uit?
+
+    \begin{multipleChoice}
+        \choice[correct]{alfastraling}
+        \choice{bètastraling}
+        \choice{gammastraling}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Alleen alfastraling wordt door een blad papier tegengehouden.
+    \end{solution}
+\end{question}
+
+\begin{question}
+    Vul aan. Van de drie soorten kernstraling ioniseert \wordChoice{\choice[correct]{alfastraling}\choice{bètastraling}\choice{gammastraling}} het sterkst en dringt \wordChoice{\choice{alfastraling}\choice{bètastraling}\choice[correct]{gammastraling}} het verst door.
+
+    \begin{solution}\nl
+        Hoe sterker straling ioniseert, hoe sneller ze haar energie verliest en hoe minder ver ze komt. Alfa ioniseert het sterkst, gamma komt het verst.
+    \end{solution}
+\end{question}
+
+\end{document}

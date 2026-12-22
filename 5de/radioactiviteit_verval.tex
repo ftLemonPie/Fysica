@@ -1,0 +1,240 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Stabiele en instabiele kernen}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Waarom sommige kernen spontaan vervallen, de nuclidekaart, de stabiliteitsvallei en het opzoeken van gegevens van een nuclide.
+\end{abstract}
+\maketitle
+\label{ond:radioactiviteit_verval}
+
+\section{Spontaan verval}\label{sec:spontaan-verval}
+De meeste kernen rondom ons zijn stabiel: een koolstof-12-kern blijft voor altijd een koolstof-12-kern. Andere kernen veranderen na een tijd vanzelf in een andere kern. Daarbij zenden ze straling uit. Dat gebeurt zonder dat iemand er iets voor moet doen: het verval is \textbf{spontaan}. Je kan het ook niet versnellen of vertragen door de stof te verwarmen, samen te drukken of chemisch te laten reageren.
+
+\begin{definition}[foldable=true,title={Radioactief verval}]\nl
+    Een \textbf{instabiele} of \textbf{radioactieve} kern gaat spontaan over in een andere kern en zendt daarbij \textbf{ioniserende straling} uit. Dat heet \textbf{radioactief verval}. De oorspronkelijke kern noemen we de \textbf{moederkern}, de nieuwe kern de \textbf{dochterkern}.
+\end{definition}
+
+Waarom vervalt een kern? In het vorige hoofdstuk zag je dat een kern lichter is dan haar losse nucleonen en dat de specifieke bindingsenergie aangeeft hoe sterk de nucleonen gebonden zijn, zie~\verwijs[Massa en energie]{ond:atoomkern_bindingsenergie}{atoomkern_bindingsenergie}. Een instabiele kern kan door te vervallen naar een toestand met een lagere rustenergie gaan. Het verschil in rustenergie komt vrij als energie van de uitgezonden straling. Net zoals een bal vanzelf van een helling rolt, valt een kern vanzelf naar een toestand met een lagere energie.
+
+\begin{remark}[title={Ioniserende straling}]\nl
+    De straling die bij radioactief verval vrijkomt, heeft zoveel energie dat ze elektronen uit atomen kan wegslaan. Zo maakt ze ionen: daarom heet ze \textbf{ioniserend}. Daardoor kan ze ook chemische bindingen in levende cellen breken. Wat dat betekent voor de mens, zie je in het volgende hoofdstuk.
+\end{remark}
+
+\section{De nuclidekaart}\label{sec:nuclidekaart-verval}
+Scheikundigen ordenen de elementen in het periodiek systeem. Kernfysici ordenen alle nucliden op een \textbf{nuclidekaart}. Elk vakje is één nuclide. Horizontaal staat het aantal neutronen $N$, verticaal het aantal protonen $Z$. Een horizontale rij bevat dus alle isotopen van één element. De kleur van het vakje geeft aan of de kern stabiel is en, als ze niet stabiel is, hoe ze vervalt, zie figuur~\ref{fig:nuclidekaart}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[x=0.065cm, y=0.065cm]
+            \fill[red!70]
+                (3,4) rectangle ++(1,1) (4,6) rectangle ++(1,1) (5,6) rectangle ++(1,1) (6,7) rectangle ++(1,1) (6,8) rectangle ++(1,1) (7,8) rectangle ++(1,1) (8,9) rectangle ++(1,1) (9,9) rectangle ++(1,1) (9,10) rectangle ++(1,1) (11,11) rectangle ++(1,1) (13,13) rectangle ++(1,1) (15,15) rectangle ++(1,1)
+                (17,17) rectangle ++(1,1) (19,18) rectangle ++(1,1) (19,19) rectangle ++(1,1) (21,20) rectangle ++(1,1) (22,21) rectangle ++(1,1) (22,22) rectangle ++(1,1) (23,21) rectangle ++(1,1) (23,22) rectangle ++(1,1) (24,23) rectangle ++(1,1) (24,24) rectangle ++(1,1) (25,23) rectangle ++(1,1) (25,24) rectangle ++(1,1)
+                (26,23) rectangle ++(1,1) (26,25) rectangle ++(1,1) (26,26) rectangle ++(1,1) (27,23) rectangle ++(1,1) (27,24) rectangle ++(1,1) (27,25) rectangle ++(1,1) (27,26) rectangle ++(1,1) (28,25) rectangle ++(1,1) (28,27) rectangle ++(1,1) (28,28) rectangle ++(1,1) (28,29) rectangle ++(1,1) (29,25) rectangle ++(1,1)
+                (29,26) rectangle ++(1,1) (29,27) rectangle ++(1,1) (29,28) rectangle ++(1,1) (30,27) rectangle ++(1,1) (30,29) rectangle ++(1,1) (30,30) rectangle ++(1,1) (31,27) rectangle ++(1,1) (31,28) rectangle ++(1,1) (31,29) rectangle ++(1,1) (31,30) rectangle ++(1,1) (32,29) rectangle ++(1,1) (32,30) rectangle ++(1,1)
+                (33,29) rectangle ++(1,1) (33,30) rectangle ++(1,1) (33,31) rectangle ++(1,1) (34,31) rectangle ++(1,1) (34,32) rectangle ++(1,1) (35,29) rectangle ++(1,1) (35,30) rectangle ++(1,1) (35,31) rectangle ++(1,1) (35,32) rectangle ++(1,1) (35,33) rectangle ++(1,1) (36,31) rectangle ++(1,1) (36,32) rectangle ++(1,1)
+                (36,33) rectangle ++(1,1) (36,34) rectangle ++(1,1) (37,31) rectangle ++(1,1) (37,32) rectangle ++(1,1) (37,33) rectangle ++(1,1) (37,34) rectangle ++(1,1) (37,35) rectangle ++(1,1) (38,33) rectangle ++(1,1) (38,34) rectangle ++(1,1) (38,35) rectangle ++(1,1) (38,36) rectangle ++(1,1) (39,32) rectangle ++(1,1)
+                (39,33) rectangle ++(1,1) (39,34) rectangle ++(1,1) (39,35) rectangle ++(1,1) (39,36) rectangle ++(1,1) (40,33) rectangle ++(1,1) (40,35) rectangle ++(1,1) (40,36) rectangle ++(1,1) (40,37) rectangle ++(1,1) (41,33) rectangle ++(1,1) (41,34) rectangle ++(1,1) (41,35) rectangle ++(1,1) (41,36) rectangle ++(1,1)
+                (41,37) rectangle ++(1,1) (41,38) rectangle ++(1,1) (42,35) rectangle ++(1,1) (42,37) rectangle ++(1,1) (42,38) rectangle ++(1,1) (42,39) rectangle ++(1,1) (43,35) rectangle ++(1,1) (43,36) rectangle ++(1,1) (43,37) rectangle ++(1,1) (43,38) rectangle ++(1,1) (44,37) rectangle ++(1,1) (44,38) rectangle ++(1,1)
+                (44,39) rectangle ++(1,1) (45,36) rectangle ++(1,1) (45,37) rectangle ++(1,1) (45,38) rectangle ++(1,1) (45,40) rectangle ++(1,1) (46,37) rectangle ++(1,1) (46,39) rectangle ++(1,1) (46,40) rectangle ++(1,1) (46,41) rectangle ++(1,1) (47,37) rectangle ++(1,1) (47,38) rectangle ++(1,1) (47,39) rectangle ++(1,1)
+                (47,40) rectangle ++(1,1) (47,41) rectangle ++(1,1) (47,42) rectangle ++(1,1) (48,39) rectangle ++(1,1) (48,40) rectangle ++(1,1) (48,41) rectangle ++(1,1) (48,42) rectangle ++(1,1) (48,43) rectangle ++(1,1) (48,44) rectangle ++(1,1) (49,39) rectangle ++(1,1) (49,40) rectangle ++(1,1) (49,41) rectangle ++(1,1)
+                (49,42) rectangle ++(1,1) (49,43) rectangle ++(1,1) (49,45) rectangle ++(1,1) (50,41) rectangle ++(1,1) (50,43) rectangle ++(1,1) (50,44) rectangle ++(1,1) (50,45) rectangle ++(1,1) (50,46) rectangle ++(1,1) (51,41) rectangle ++(1,1) (51,42) rectangle ++(1,1) (51,43) rectangle ++(1,1) (51,44) rectangle ++(1,1)
+                (51,45) rectangle ++(1,1) (51,46) rectangle ++(1,1) (52,43) rectangle ++(1,1) (52,45) rectangle ++(1,1) (52,46) rectangle ++(1,1) (52,47) rectangle ++(1,1) (53,43) rectangle ++(1,1) (53,44) rectangle ++(1,1) (53,45) rectangle ++(1,1) (53,46) rectangle ++(1,1) (53,48) rectangle ++(1,1) (54,43) rectangle ++(1,1)
+                (54,45) rectangle ++(1,1) (54,46) rectangle ++(1,1) (54,47) rectangle ++(1,1) (54,48) rectangle ++(1,1) (54,49) rectangle ++(1,1) (55,45) rectangle ++(1,1) (55,46) rectangle ++(1,1) (55,47) rectangle ++(1,1) (55,48) rectangle ++(1,1) (56,45) rectangle ++(1,1) (56,47) rectangle ++(1,1) (56,48) rectangle ++(1,1)
+                (56,49) rectangle ++(1,1) (56,50) rectangle ++(1,1) (57,45) rectangle ++(1,1) (57,46) rectangle ++(1,1) (57,47) rectangle ++(1,1) (57,48) rectangle ++(1,1) (57,49) rectangle ++(1,1) (58,47) rectangle ++(1,1) (58,49) rectangle ++(1,1) (58,50) rectangle ++(1,1) (59,47) rectangle ++(1,1) (59,48) rectangle ++(1,1)
+                (59,49) rectangle ++(1,1) (59,50) rectangle ++(1,1) (60,49) rectangle ++(1,1) (60,50) rectangle ++(1,1) (60,51) rectangle ++(1,1) (61,48) rectangle ++(1,1) (61,49) rectangle ++(1,1) (61,50) rectangle ++(1,1) (61,52) rectangle ++(1,1) (62,49) rectangle ++(1,1) (62,51) rectangle ++(1,1) (62,52) rectangle ++(1,1)
+                (63,49) rectangle ++(1,1) (63,50) rectangle ++(1,1) (63,51) rectangle ++(1,1) (63,52) rectangle ++(1,1) (64,51) rectangle ++(1,1) (64,52) rectangle ++(1,1) (65,51) rectangle ++(1,1) (65,52) rectangle ++(1,1) (65,53) rectangle ++(1,1) (66,51) rectangle ++(1,1) (66,52) rectangle ++(1,1) (66,53) rectangle ++(1,1)
+                (66,54) rectangle ++(1,1) (66,55) rectangle ++(1,1) (67,51) rectangle ++(1,1) (67,52) rectangle ++(1,1) (67,53) rectangle ++(1,1) (67,54) rectangle ++(1,1) (68,51) rectangle ++(1,1) (68,53) rectangle ++(1,1) (68,54) rectangle ++(1,1) (68,55) rectangle ++(1,1) (68,56) rectangle ++(1,1) (69,51) rectangle ++(1,1)
+                (69,52) rectangle ++(1,1) (69,53) rectangle ++(1,1) (69,54) rectangle ++(1,1) (69,55) rectangle ++(1,1) (70,53) rectangle ++(1,1) (70,55) rectangle ++(1,1) (70,56) rectangle ++(1,1) (71,52) rectangle ++(1,1) (71,53) rectangle ++(1,1) (71,54) rectangle ++(1,1) (71,55) rectangle ++(1,1) (71,56) rectangle ++(1,1)
+                (71,57) rectangle ++(1,1) (72,53) rectangle ++(1,1) (72,55) rectangle ++(1,1) (72,56) rectangle ++(1,1) (72,57) rectangle ++(1,1) (72,58) rectangle ++(1,1) (73,53) rectangle ++(1,1) (73,54) rectangle ++(1,1) (73,55) rectangle ++(1,1) (73,56) rectangle ++(1,1) (73,57) rectangle ++(1,1) (73,58) rectangle ++(1,1)
+                (74,55) rectangle ++(1,1) (74,57) rectangle ++(1,1) (74,58) rectangle ++(1,1) (74,60) rectangle ++(1,1) (75,55) rectangle ++(1,1) (75,56) rectangle ++(1,1) (75,57) rectangle ++(1,1) (75,58) rectangle ++(1,1) (75,59) rectangle ++(1,1) (75,60) rectangle ++(1,1) (75,61) rectangle ++(1,1) (76,55) rectangle ++(1,1)
+                (76,57) rectangle ++(1,1) (76,58) rectangle ++(1,1) (76,59) rectangle ++(1,1) (76,60) rectangle ++(1,1) (77,55) rectangle ++(1,1) (77,56) rectangle ++(1,1) (77,57) rectangle ++(1,1) (77,58) rectangle ++(1,1) (77,59) rectangle ++(1,1) (77,60) rectangle ++(1,1) (77,62) rectangle ++(1,1) (78,57) rectangle ++(1,1)
+                (78,59) rectangle ++(1,1) (78,60) rectangle ++(1,1) (78,61) rectangle ++(1,1) (78,62) rectangle ++(1,1) (78,64) rectangle ++(1,1) (79,57) rectangle ++(1,1) (79,58) rectangle ++(1,1) (79,59) rectangle ++(1,1) (79,60) rectangle ++(1,1) (79,61) rectangle ++(1,1) (79,62) rectangle ++(1,1) (79,63) rectangle ++(1,1)
+                (80,57) rectangle ++(1,1) (80,59) rectangle ++(1,1) (80,60) rectangle ++(1,1) (80,61) rectangle ++(1,1) (80,62) rectangle ++(1,1) (80,63) rectangle ++(1,1) (80,64) rectangle ++(1,1) (81,57) rectangle ++(1,1) (81,58) rectangle ++(1,1) (81,59) rectangle ++(1,1) (81,60) rectangle ++(1,1) (81,61) rectangle ++(1,1)
+                (81,62) rectangle ++(1,1) (81,63) rectangle ++(1,1) (81,64) rectangle ++(1,1) (81,65) rectangle ++(1,1) (82,61) rectangle ++(1,1) (82,63) rectangle ++(1,1) (82,64) rectangle ++(1,1) (82,65) rectangle ++(1,1) (82,66) rectangle ++(1,1) (83,61) rectangle ++(1,1) (83,62) rectangle ++(1,1) (83,63) rectangle ++(1,1)
+                (83,64) rectangle ++(1,1) (83,65) rectangle ++(1,1) (83,66) rectangle ++(1,1) (83,67) rectangle ++(1,1) (84,61) rectangle ++(1,1) (84,63) rectangle ++(1,1) (84,65) rectangle ++(1,1) (84,66) rectangle ++(1,1) (85,61) rectangle ++(1,1) (85,63) rectangle ++(1,1) (85,64) rectangle ++(1,1) (85,65) rectangle ++(1,1)
+                (85,66) rectangle ++(1,1) (86,63) rectangle ++(1,1) (86,65) rectangle ++(1,1) (86,66) rectangle ++(1,1) (86,67) rectangle ++(1,1) (86,68) rectangle ++(1,1) (87,63) rectangle ++(1,1) (87,64) rectangle ++(1,1) (87,65) rectangle ++(1,1) (87,66) rectangle ++(1,1) (87,67) rectangle ++(1,1) (88,65) rectangle ++(1,1)
+                (88,67) rectangle ++(1,1) (88,68) rectangle ++(1,1) (89,63) rectangle ++(1,1) (89,64) rectangle ++(1,1) (89,65) rectangle ++(1,1) (89,66) rectangle ++(1,1) (89,67) rectangle ++(1,1) (90,65) rectangle ++(1,1) (90,67) rectangle ++(1,1) (91,65) rectangle ++(1,1) (91,66) rectangle ++(1,1) (91,68) rectangle ++(1,1)
+                (92,65) rectangle ++(1,1) (92,67) rectangle ++(1,1) (92,69) rectangle ++(1,1) (92,70) rectangle ++(1,1) (93,65) rectangle ++(1,1) (93,66) rectangle ++(1,1) (93,67) rectangle ++(1,1) (93,68) rectangle ++(1,1) (93,69) rectangle ++(1,1) (93,70) rectangle ++(1,1) (94,67) rectangle ++(1,1) (94,69) rectangle ++(1,1)
+                (94,70) rectangle ++(1,1) (94,71) rectangle ++(1,1) (95,67) rectangle ++(1,1) (95,68) rectangle ++(1,1) (95,69) rectangle ++(1,1) (95,70) rectangle ++(1,1) (95,72) rectangle ++(1,1) (96,67) rectangle ++(1,1) (96,69) rectangle ++(1,1) (96,70) rectangle ++(1,1) (96,71) rectangle ++(1,1) (97,67) rectangle ++(1,1)
+                (97,68) rectangle ++(1,1) (97,69) rectangle ++(1,1) (97,70) rectangle ++(1,1) (97,72) rectangle ++(1,1) (97,73) rectangle ++(1,1) (98,69) rectangle ++(1,1) (98,71) rectangle ++(1,1) (98,72) rectangle ++(1,1) (99,69) rectangle ++(1,1) (99,70) rectangle ++(1,1) (99,71) rectangle ++(1,1) (99,73) rectangle ++(1,1)
+                (100,71) rectangle ++(1,1) (100,72) rectangle ++(1,1) (100,73) rectangle ++(1,1) (101,71) rectangle ++(1,1) (101,72) rectangle ++(1,1) (101,73) rectangle ++(1,1) (102,71) rectangle ++(1,1) (102,73) rectangle ++(1,1) (103,71) rectangle ++(1,1) (103,72) rectangle ++(1,1) (103,73) rectangle ++(1,1) (103,74) rectangle ++(1,1)
+                (103,75) rectangle ++(1,1) (103,77) rectangle ++(1,1) (104,73) rectangle ++(1,1) (104,74) rectangle ++(1,1) (104,75) rectangle ++(1,1) (104,76) rectangle ++(1,1) (105,73) rectangle ++(1,1) (105,74) rectangle ++(1,1) (105,75) rectangle ++(1,1) (105,76) rectangle ++(1,1) (105,77) rectangle ++(1,1) (106,73) rectangle ++(1,1)
+                (106,75) rectangle ++(1,1) (106,76) rectangle ++(1,1) (106,77) rectangle ++(1,1) (106,78) rectangle ++(1,1) (107,73) rectangle ++(1,1) (107,74) rectangle ++(1,1) (107,75) rectangle ++(1,1) (107,76) rectangle ++(1,1) (107,77) rectangle ++(1,1) (107,79) rectangle ++(1,1) (108,75) rectangle ++(1,1) (108,77) rectangle ++(1,1)
+                (108,78) rectangle ++(1,1) (108,79) rectangle ++(1,1) (109,75) rectangle ++(1,1) (109,76) rectangle ++(1,1) (109,77) rectangle ++(1,1) (109,78) rectangle ++(1,1) (109,81) rectangle ++(1,1) (110,77) rectangle ++(1,1) (110,78) rectangle ++(1,1) (110,80) rectangle ++(1,1) (111,77) rectangle ++(1,1) (111,78) rectangle ++(1,1)
+                (111,79) rectangle ++(1,1) (112,77) rectangle ++(1,1) (112,79) rectangle ++(1,1) (112,80) rectangle ++(1,1) (112,82) rectangle ++(1,1) (113,77) rectangle ++(1,1) (113,78) rectangle ++(1,1) (113,79) rectangle ++(1,1) (113,80) rectangle ++(1,1) (113,81) rectangle ++(1,1) (114,79) rectangle ++(1,1) (114,80) rectangle ++(1,1)
+                (114,81) rectangle ++(1,1) (114,82) rectangle ++(1,1) (114,83) rectangle ++(1,1) (115,78) rectangle ++(1,1) (115,79) rectangle ++(1,1) (115,80) rectangle ++(1,1) (115,81) rectangle ++(1,1) (115,82) rectangle ++(1,1) (116,79) rectangle ++(1,1) (116,81) rectangle ++(1,1) (116,82) rectangle ++(1,1) (117,79) rectangle ++(1,1)
+                (117,80) rectangle ++(1,1) (117,81) rectangle ++(1,1) (117,82) rectangle ++(1,1) (117,83) rectangle ++(1,1) (118,81) rectangle ++(1,1) (118,82) rectangle ++(1,1) (118,83) rectangle ++(1,1) (119,81) rectangle ++(1,1) (119,82) rectangle ++(1,1) (119,83) rectangle ++(1,1) (119,84) rectangle ++(1,1) (119,85) rectangle ++(1,1)
+                (120,81) rectangle ++(1,1) (120,82) rectangle ++(1,1) (120,83) rectangle ++(1,1) (120,84) rectangle ++(1,1) (120,85) rectangle ++(1,1) (121,81) rectangle ++(1,1) (121,82) rectangle ++(1,1) (121,83) rectangle ++(1,1) (121,84) rectangle ++(1,1) (121,85) rectangle ++(1,1) (121,86) rectangle ++(1,1) (122,83) rectangle ++(1,1)
+                (122,84) rectangle ++(1,1) (122,85) rectangle ++(1,1) (123,82) rectangle ++(1,1) (123,83) rectangle ++(1,1) (123,84) rectangle ++(1,1) (123,85) rectangle ++(1,1) (123,86) rectangle ++(1,1) (124,83) rectangle ++(1,1) (124,85) rectangle ++(1,1) (125,83) rectangle ++(1,1) (125,85) rectangle ++(1,1) (125,86) rectangle ++(1,1)
+                (125,87) rectangle ++(1,1) (126,85) rectangle ++(1,1) (135,89) rectangle ++(1,1) (137,91) rectangle ++(1,1) (138,91) rectangle ++(1,1) (138,94) rectangle ++(1,1) (139,91) rectangle ++(1,1) (139,92) rectangle ++(1,1) (139,93) rectangle ++(1,1) (140,93) rectangle ++(1,1) (140,94) rectangle ++(1,1) (141,93) rectangle ++(1,1)
+                (141,94) rectangle ++(1,1) (142,93) rectangle ++(1,1) (142,95) rectangle ++(1,1) (142,96) rectangle ++(1,1) (143,93) rectangle ++(1,1) (143,94) rectangle ++(1,1) (143,95) rectangle ++(1,1) (143,96) rectangle ++(1,1) (144,95) rectangle ++(1,1) (145,95) rectangle ++(1,1) (145,96) rectangle ++(1,1) (148,97) rectangle ++(1,1)
+                (149,97) rectangle ++(1,1) (149,98) rectangle ++(1,1) (150,99) rectangle ++(1,1) (151,99) rectangle ++(1,1) (151,100) rectangle ++(1,1) (152,99) rectangle ++(1,1) (153,100) rectangle ++(1,1);
+            \fill[blue!70]
+                (2,1) rectangle ++(1,1) (6,4) rectangle ++(1,1) (8,6) rectangle ++(1,1) (9,7) rectangle ++(1,1) (11,8) rectangle ++(1,1) (13,11) rectangle ++(1,1) (14,10) rectangle ++(1,1) (15,12) rectangle ++(1,1) (15,13) rectangle ++(1,1) (16,12) rectangle ++(1,1) (16,13) rectangle ++(1,1) (17,14) rectangle ++(1,1)
+                (17,15) rectangle ++(1,1) (18,14) rectangle ++(1,1) (18,15) rectangle ++(1,1) (19,16) rectangle ++(1,1) (19,17) rectangle ++(1,1) (21,16) rectangle ++(1,1) (21,17) rectangle ++(1,1) (21,18) rectangle ++(1,1) (21,19) rectangle ++(1,1) (22,16) rectangle ++(1,1) (22,17) rectangle ++(1,1) (23,17) rectangle ++(1,1)
+                (23,18) rectangle ++(1,1) (23,19) rectangle ++(1,1) (24,18) rectangle ++(1,1) (24,19) rectangle ++(1,1) (25,18) rectangle ++(1,1) (25,19) rectangle ++(1,1) (25,20) rectangle ++(1,1) (25,21) rectangle ++(1,1) (26,18) rectangle ++(1,1) (26,19) rectangle ++(1,1) (26,21) rectangle ++(1,1) (27,19) rectangle ++(1,1)
+                (27,20) rectangle ++(1,1) (27,21) rectangle ++(1,1) (28,21) rectangle ++(1,1) (29,20) rectangle ++(1,1) (29,21) rectangle ++(1,1) (29,22) rectangle ++(1,1) (29,23) rectangle ++(1,1) (30,22) rectangle ++(1,1) (30,23) rectangle ++(1,1) (31,24) rectangle ++(1,1) (31,25) rectangle ++(1,1) (32,24) rectangle ++(1,1)
+                (32,25) rectangle ++(1,1) (33,26) rectangle ++(1,1) (33,27) rectangle ++(1,1) (34,26) rectangle ++(1,1) (34,27) rectangle ++(1,1) (35,26) rectangle ++(1,1) (35,27) rectangle ++(1,1) (35,28) rectangle ++(1,1) (36,26) rectangle ++(1,1) (37,28) rectangle ++(1,1) (37,29) rectangle ++(1,1) (38,28) rectangle ++(1,1)
+                (38,29) rectangle ++(1,1) (39,30) rectangle ++(1,1) (39,31) rectangle ++(1,1) (40,29) rectangle ++(1,1) (41,30) rectangle ++(1,1) (41,31) rectangle ++(1,1) (42,30) rectangle ++(1,1) (42,31) rectangle ++(1,1) (43,31) rectangle ++(1,1) (43,32) rectangle ++(1,1) (43,33) rectangle ++(1,1) (44,33) rectangle ++(1,1)
+                (45,32) rectangle ++(1,1) (45,33) rectangle ++(1,1) (45,34) rectangle ++(1,1) (45,35) rectangle ++(1,1) (46,32) rectangle ++(1,1) (46,33) rectangle ++(1,1) (47,34) rectangle ++(1,1) (47,35) rectangle ++(1,1) (48,35) rectangle ++(1,1) (49,34) rectangle ++(1,1) (49,35) rectangle ++(1,1) (49,36) rectangle ++(1,1)
+                (49,37) rectangle ++(1,1) (50,34) rectangle ++(1,1) (50,35) rectangle ++(1,1) (50,37) rectangle ++(1,1) (51,36) rectangle ++(1,1) (51,37) rectangle ++(1,1) (51,38) rectangle ++(1,1) (51,39) rectangle ++(1,1) (52,36) rectangle ++(1,1) (52,37) rectangle ++(1,1) (52,38) rectangle ++(1,1) (52,39) rectangle ++(1,1)
+                (53,36) rectangle ++(1,1) (53,37) rectangle ++(1,1) (53,38) rectangle ++(1,1) (53,39) rectangle ++(1,1) (53,40) rectangle ++(1,1) (53,41) rectangle ++(1,1) (54,38) rectangle ++(1,1) (54,39) rectangle ++(1,1) (54,41) rectangle ++(1,1) (55,38) rectangle ++(1,1) (55,39) rectangle ++(1,1) (55,40) rectangle ++(1,1)
+                (55,41) rectangle ++(1,1) (55,43) rectangle ++(1,1) (56,38) rectangle ++(1,1) (56,39) rectangle ++(1,1) (56,41) rectangle ++(1,1) (56,43) rectangle ++(1,1) (57,40) rectangle ++(1,1) (57,42) rectangle ++(1,1) (58,41) rectangle ++(1,1) (58,43) rectangle ++(1,1) (59,42) rectangle ++(1,1) (59,43) rectangle ++(1,1)
+                (59,44) rectangle ++(1,1) (59,45) rectangle ++(1,1) (60,42) rectangle ++(1,1) (60,45) rectangle ++(1,1) (61,43) rectangle ++(1,1) (61,44) rectangle ++(1,1) (61,45) rectangle ++(1,1) (61,46) rectangle ++(1,1) (61,47) rectangle ++(1,1) (62,43) rectangle ++(1,1) (62,44) rectangle ++(1,1) (62,45) rectangle ++(1,1)
+                (63,44) rectangle ++(1,1) (63,45) rectangle ++(1,1) (63,46) rectangle ++(1,1) (63,47) rectangle ++(1,1) (64,44) rectangle ++(1,1) (64,45) rectangle ++(1,1) (64,47) rectangle ++(1,1) (65,46) rectangle ++(1,1) (65,47) rectangle ++(1,1) (65,48) rectangle ++(1,1) (65,49) rectangle ++(1,1) (66,46) rectangle ++(1,1)
+                (66,47) rectangle ++(1,1) (66,49) rectangle ++(1,1) (67,47) rectangle ++(1,1) (67,48) rectangle ++(1,1) (68,46) rectangle ++(1,1) (68,47) rectangle ++(1,1) (68,49) rectangle ++(1,1) (69,47) rectangle ++(1,1) (69,48) rectangle ++(1,1) (69,49) rectangle ++(1,1) (70,47) rectangle ++(1,1) (70,48) rectangle ++(1,1)
+                (70,49) rectangle ++(1,1) (71,48) rectangle ++(1,1) (71,50) rectangle ++(1,1) (71,51) rectangle ++(1,1) (72,49) rectangle ++(1,1) (73,50) rectangle ++(1,1) (73,51) rectangle ++(1,1) (74,51) rectangle ++(1,1) (75,50) rectangle ++(1,1) (75,51) rectangle ++(1,1) (75,52) rectangle ++(1,1) (75,53) rectangle ++(1,1)
+                (76,50) rectangle ++(1,1) (76,51) rectangle ++(1,1) (76,53) rectangle ++(1,1) (77,50) rectangle ++(1,1) (77,51) rectangle ++(1,1) (77,52) rectangle ++(1,1) (77,53) rectangle ++(1,1) (78,50) rectangle ++(1,1) (78,51) rectangle ++(1,1) (78,53) rectangle ++(1,1) (79,50) rectangle ++(1,1) (79,51) rectangle ++(1,1)
+                (79,52) rectangle ++(1,1) (79,53) rectangle ++(1,1) (79,54) rectangle ++(1,1) (79,55) rectangle ++(1,1) (80,50) rectangle ++(1,1) (80,51) rectangle ++(1,1) (80,52) rectangle ++(1,1) (80,53) rectangle ++(1,1) (80,55) rectangle ++(1,1) (81,52) rectangle ++(1,1) (81,53) rectangle ++(1,1) (81,54) rectangle ++(1,1)
+                (81,55) rectangle ++(1,1) (82,51) rectangle ++(1,1) (82,52) rectangle ++(1,1) (82,53) rectangle ++(1,1) (82,55) rectangle ++(1,1) (83,54) rectangle ++(1,1) (83,55) rectangle ++(1,1) (83,56) rectangle ++(1,1) (83,57) rectangle ++(1,1) (83,58) rectangle ++(1,1) (83,59) rectangle ++(1,1) (84,54) rectangle ++(1,1)
+                (84,55) rectangle ++(1,1) (84,56) rectangle ++(1,1) (84,57) rectangle ++(1,1) (84,59) rectangle ++(1,1) (85,55) rectangle ++(1,1) (85,56) rectangle ++(1,1) (85,57) rectangle ++(1,1) (85,58) rectangle ++(1,1) (85,59) rectangle ++(1,1) (86,56) rectangle ++(1,1) (86,57) rectangle ++(1,1) (86,58) rectangle ++(1,1)
+                (86,59) rectangle ++(1,1) (86,61) rectangle ++(1,1) (87,58) rectangle ++(1,1) (87,59) rectangle ++(1,1) (87,60) rectangle ++(1,1) (87,61) rectangle ++(1,1) (88,59) rectangle ++(1,1) (88,61) rectangle ++(1,1) (89,59) rectangle ++(1,1) (89,60) rectangle ++(1,1) (89,61) rectangle ++(1,1) (89,62) rectangle ++(1,1)
+                (90,61) rectangle ++(1,1) (91,60) rectangle ++(1,1) (91,61) rectangle ++(1,1) (91,62) rectangle ++(1,1) (91,63) rectangle ++(1,1) (92,60) rectangle ++(1,1) (92,61) rectangle ++(1,1) (92,63) rectangle ++(1,1) (93,61) rectangle ++(1,1) (93,62) rectangle ++(1,1) (93,63) rectangle ++(1,1) (94,62) rectangle ++(1,1)
+                (94,63) rectangle ++(1,1) (95,62) rectangle ++(1,1) (95,63) rectangle ++(1,1) (95,64) rectangle ++(1,1) (95,65) rectangle ++(1,1) (96,63) rectangle ++(1,1) (96,65) rectangle ++(1,1) (97,65) rectangle ++(1,1) (98,64) rectangle ++(1,1) (98,65) rectangle ++(1,1) (99,65) rectangle ++(1,1) (99,66) rectangle ++(1,1)
+                (99,67) rectangle ++(1,1) (100,65) rectangle ++(1,1) (100,66) rectangle ++(1,1) (100,67) rectangle ++(1,1) (101,66) rectangle ++(1,1) (101,67) rectangle ++(1,1) (101,68) rectangle ++(1,1) (101,69) rectangle ++(1,1) (102,66) rectangle ++(1,1) (102,69) rectangle ++(1,1) (103,67) rectangle ++(1,1) (103,68) rectangle ++(1,1)
+                (103,69) rectangle ++(1,1) (104,68) rectangle ++(1,1) (104,69) rectangle ++(1,1) (105,68) rectangle ++(1,1) (105,69) rectangle ++(1,1) (105,70) rectangle ++(1,1) (105,71) rectangle ++(1,1) (106,69) rectangle ++(1,1) (106,71) rectangle ++(1,1) (107,69) rectangle ++(1,1) (107,70) rectangle ++(1,1) (107,71) rectangle ++(1,1)
+                (108,70) rectangle ++(1,1) (108,71) rectangle ++(1,1) (109,70) rectangle ++(1,1) (109,71) rectangle ++(1,1) (109,72) rectangle ++(1,1) (109,73) rectangle ++(1,1) (110,71) rectangle ++(1,1) (110,72) rectangle ++(1,1) (110,73) rectangle ++(1,1) (111,72) rectangle ++(1,1) (111,73) rectangle ++(1,1) (111,74) rectangle ++(1,1)
+                (111,75) rectangle ++(1,1) (112,72) rectangle ++(1,1) (112,73) rectangle ++(1,1) (112,75) rectangle ++(1,1) (113,73) rectangle ++(1,1) (113,74) rectangle ++(1,1) (113,75) rectangle ++(1,1) (114,74) rectangle ++(1,1) (114,75) rectangle ++(1,1) (115,75) rectangle ++(1,1) (115,76) rectangle ++(1,1) (115,77) rectangle ++(1,1)
+                (116,74) rectangle ++(1,1) (117,76) rectangle ++(1,1) (117,77) rectangle ++(1,1) (118,76) rectangle ++(1,1) (118,77) rectangle ++(1,1) (119,77) rectangle ++(1,1) (119,78) rectangle ++(1,1) (119,79) rectangle ++(1,1) (120,76) rectangle ++(1,1) (120,79) rectangle ++(1,1) (121,78) rectangle ++(1,1) (121,79) rectangle ++(1,1)
+                (122,78) rectangle ++(1,1) (122,79) rectangle ++(1,1) (123,79) rectangle ++(1,1) (123,80) rectangle ++(1,1) (123,81) rectangle ++(1,1) (124,78) rectangle ++(1,1) (125,80) rectangle ++(1,1) (125,81) rectangle ++(1,1) (126,80) rectangle ++(1,1) (126,81) rectangle ++(1,1) (127,80) rectangle ++(1,1) (127,81) rectangle ++(1,1)
+                (127,82) rectangle ++(1,1) (127,83) rectangle ++(1,1) (128,81) rectangle ++(1,1) (128,82) rectangle ++(1,1) (129,81) rectangle ++(1,1) (129,82) rectangle ++(1,1) (129,83) rectangle ++(1,1) (130,82) rectangle ++(1,1) (130,83) rectangle ++(1,1) (131,83) rectangle ++(1,1) (132,82) rectangle ++(1,1) (132,83) rectangle ++(1,1)
+                (133,83) rectangle ++(1,1) (135,85) rectangle ++(1,1) (135,87) rectangle ++(1,1) (136,87) rectangle ++(1,1) (137,86) rectangle ++(1,1) (137,87) rectangle ++(1,1) (137,88) rectangle ++(1,1) (137,89) rectangle ++(1,1) (138,89) rectangle ++(1,1) (139,88) rectangle ++(1,1) (139,89) rectangle ++(1,1) (140,87) rectangle ++(1,1)
+                (140,88) rectangle ++(1,1) (141,89) rectangle ++(1,1) (141,90) rectangle ++(1,1) (141,91) rectangle ++(1,1) (142,88) rectangle ++(1,1) (142,89) rectangle ++(1,1) (142,91) rectangle ++(1,1) (143,89) rectangle ++(1,1) (143,90) rectangle ++(1,1) (143,91) rectangle ++(1,1) (144,89) rectangle ++(1,1) (144,90) rectangle ++(1,1)
+                (144,91) rectangle ++(1,1) (145,90) rectangle ++(1,1) (145,91) rectangle ++(1,1) (145,92) rectangle ++(1,1) (145,93) rectangle ++(1,1) (146,90) rectangle ++(1,1) (146,91) rectangle ++(1,1) (146,93) rectangle ++(1,1) (147,92) rectangle ++(1,1) (147,93) rectangle ++(1,1) (147,94) rectangle ++(1,1) (147,95) rectangle ++(1,1)
+                (148,92) rectangle ++(1,1) (148,93) rectangle ++(1,1) (149,93) rectangle ++(1,1) (149,94) rectangle ++(1,1) (149,95) rectangle ++(1,1) (150,92) rectangle ++(1,1) (150,95) rectangle ++(1,1) (151,94) rectangle ++(1,1) (151,95) rectangle ++(1,1) (152,94) rectangle ++(1,1) (152,95) rectangle ++(1,1) (152,97) rectangle ++(1,1)
+                (153,96) rectangle ++(1,1) (153,97) rectangle ++(1,1) (154,97) rectangle ++(1,1) (155,96) rectangle ++(1,1) (155,98) rectangle ++(1,1) (156,99) rectangle ++(1,1) (157,98) rectangle ++(1,1) (157,99) rectangle ++(1,1);
+            \fill[yellow!80!orange]
+                (84,60) rectangle ++(1,1) (84,62) rectangle ++(1,1) (84,64) rectangle ++(1,1) (85,62) rectangle ++(1,1) (86,62) rectangle ++(1,1) (86,64) rectangle ++(1,1) (88,64) rectangle ++(1,1) (88,66) rectangle ++(1,1) (102,72) rectangle ++(1,1) (110,76) rectangle ++(1,1) (112,78) rectangle ++(1,1) (124,84) rectangle ++(1,1)
+                (124,86) rectangle ++(1,1) (125,84) rectangle ++(1,1) (126,84) rectangle ++(1,1) (126,86) rectangle ++(1,1) (127,84) rectangle ++(1,1) (128,83) rectangle ++(1,1) (128,84) rectangle ++(1,1) (129,84) rectangle ++(1,1) (129,86) rectangle ++(1,1) (130,84) rectangle ++(1,1) (130,85) rectangle ++(1,1) (130,86) rectangle ++(1,1)
+                (131,84) rectangle ++(1,1) (131,85) rectangle ++(1,1) (131,86) rectangle ++(1,1) (131,88) rectangle ++(1,1) (132,84) rectangle ++(1,1) (132,85) rectangle ++(1,1) (132,86) rectangle ++(1,1) (132,87) rectangle ++(1,1) (132,88) rectangle ++(1,1) (133,85) rectangle ++(1,1) (133,86) rectangle ++(1,1) (133,87) rectangle ++(1,1)
+                (133,88) rectangle ++(1,1) (133,90) rectangle ++(1,1) (134,84) rectangle ++(1,1) (134,85) rectangle ++(1,1) (134,86) rectangle ++(1,1) (134,87) rectangle ++(1,1) (134,88) rectangle ++(1,1) (134,89) rectangle ++(1,1) (134,90) rectangle ++(1,1) (135,88) rectangle ++(1,1) (135,92) rectangle ++(1,1) (136,86) rectangle ++(1,1)
+                (136,88) rectangle ++(1,1) (136,89) rectangle ++(1,1) (136,90) rectangle ++(1,1) (136,91) rectangle ++(1,1) (136,92) rectangle ++(1,1) (137,90) rectangle ++(1,1) (138,88) rectangle ++(1,1) (138,90) rectangle ++(1,1) (138,92) rectangle ++(1,1) (139,90) rectangle ++(1,1) (140,90) rectangle ++(1,1) (140,91) rectangle ++(1,1)
+                (140,92) rectangle ++(1,1) (141,92) rectangle ++(1,1) (142,90) rectangle ++(1,1) (142,92) rectangle ++(1,1) (142,94) rectangle ++(1,1) (143,92) rectangle ++(1,1) (144,92) rectangle ++(1,1) (144,93) rectangle ++(1,1) (144,94) rectangle ++(1,1) (144,96) rectangle ++(1,1) (145,94) rectangle ++(1,1) (146,92) rectangle ++(1,1)
+                (146,94) rectangle ++(1,1) (146,95) rectangle ++(1,1) (146,96) rectangle ++(1,1) (146,98) rectangle ++(1,1) (147,96) rectangle ++(1,1) (148,94) rectangle ++(1,1) (148,95) rectangle ++(1,1) (148,96) rectangle ++(1,1) (148,98) rectangle ++(1,1) (149,96) rectangle ++(1,1) (150,94) rectangle ++(1,1) (150,96) rectangle ++(1,1)
+                (150,97) rectangle ++(1,1) (150,98) rectangle ++(1,1) (151,96) rectangle ++(1,1) (151,98) rectangle ++(1,1) (152,96) rectangle ++(1,1) (152,98) rectangle ++(1,1) (152,100) rectangle ++(1,1) (153,98) rectangle ++(1,1) (154,98) rectangle ++(1,1) (154,99) rectangle ++(1,1) (154,100) rectangle ++(1,1) (155,99) rectangle ++(1,1)
+                (155,100) rectangle ++(1,1) (157,100) rectangle ++(1,1);
+            \fill[green!60!black]
+                (154,96) rectangle ++(1,1) (156,98) rectangle ++(1,1) (156,100) rectangle ++(1,1);
+            \fill[black]
+                (0,1) rectangle ++(1,1) (1,1) rectangle ++(1,1) (1,2) rectangle ++(1,1) (2,2) rectangle ++(1,1) (3,3) rectangle ++(1,1) (4,3) rectangle ++(1,1) (5,4) rectangle ++(1,1) (5,5) rectangle ++(1,1) (6,5) rectangle ++(1,1) (6,6) rectangle ++(1,1) (7,6) rectangle ++(1,1) (7,7) rectangle ++(1,1)
+                (8,7) rectangle ++(1,1) (8,8) rectangle ++(1,1) (9,8) rectangle ++(1,1) (10,8) rectangle ++(1,1) (10,9) rectangle ++(1,1) (10,10) rectangle ++(1,1) (11,10) rectangle ++(1,1) (12,10) rectangle ++(1,1) (12,11) rectangle ++(1,1) (12,12) rectangle ++(1,1) (13,12) rectangle ++(1,1) (14,12) rectangle ++(1,1)
+                (14,13) rectangle ++(1,1) (14,14) rectangle ++(1,1) (15,14) rectangle ++(1,1) (16,14) rectangle ++(1,1) (16,15) rectangle ++(1,1) (16,16) rectangle ++(1,1) (17,16) rectangle ++(1,1) (18,16) rectangle ++(1,1) (18,17) rectangle ++(1,1) (18,18) rectangle ++(1,1) (20,16) rectangle ++(1,1) (20,17) rectangle ++(1,1)
+                (20,18) rectangle ++(1,1) (20,19) rectangle ++(1,1) (20,20) rectangle ++(1,1) (22,18) rectangle ++(1,1) (22,19) rectangle ++(1,1) (22,20) rectangle ++(1,1) (23,20) rectangle ++(1,1) (24,20) rectangle ++(1,1) (24,21) rectangle ++(1,1) (24,22) rectangle ++(1,1) (25,22) rectangle ++(1,1) (26,20) rectangle ++(1,1)
+                (26,22) rectangle ++(1,1) (26,24) rectangle ++(1,1) (27,22) rectangle ++(1,1) (28,20) rectangle ++(1,1) (28,22) rectangle ++(1,1) (28,23) rectangle ++(1,1) (28,24) rectangle ++(1,1) (28,26) rectangle ++(1,1) (29,24) rectangle ++(1,1) (30,24) rectangle ++(1,1) (30,25) rectangle ++(1,1) (30,26) rectangle ++(1,1)
+                (30,28) rectangle ++(1,1) (31,26) rectangle ++(1,1) (32,26) rectangle ++(1,1) (32,27) rectangle ++(1,1) (32,28) rectangle ++(1,1) (33,28) rectangle ++(1,1) (34,28) rectangle ++(1,1) (34,29) rectangle ++(1,1) (34,30) rectangle ++(1,1) (36,28) rectangle ++(1,1) (36,29) rectangle ++(1,1) (36,30) rectangle ++(1,1)
+                (37,30) rectangle ++(1,1) (38,30) rectangle ++(1,1) (38,31) rectangle ++(1,1) (38,32) rectangle ++(1,1) (40,30) rectangle ++(1,1) (40,31) rectangle ++(1,1) (40,32) rectangle ++(1,1) (40,34) rectangle ++(1,1) (41,32) rectangle ++(1,1) (42,32) rectangle ++(1,1) (42,33) rectangle ++(1,1) (42,34) rectangle ++(1,1)
+                (42,36) rectangle ++(1,1) (43,34) rectangle ++(1,1) (44,32) rectangle ++(1,1) (44,34) rectangle ++(1,1) (44,35) rectangle ++(1,1) (44,36) rectangle ++(1,1) (46,34) rectangle ++(1,1) (46,35) rectangle ++(1,1) (46,36) rectangle ++(1,1) (46,38) rectangle ++(1,1) (47,36) rectangle ++(1,1) (48,34) rectangle ++(1,1)
+                (48,36) rectangle ++(1,1) (48,37) rectangle ++(1,1) (48,38) rectangle ++(1,1) (49,38) rectangle ++(1,1) (50,36) rectangle ++(1,1) (50,38) rectangle ++(1,1) (50,39) rectangle ++(1,1) (50,40) rectangle ++(1,1) (50,42) rectangle ++(1,1) (51,40) rectangle ++(1,1) (52,40) rectangle ++(1,1) (52,41) rectangle ++(1,1)
+                (52,42) rectangle ++(1,1) (52,44) rectangle ++(1,1) (53,42) rectangle ++(1,1) (54,40) rectangle ++(1,1) (54,42) rectangle ++(1,1) (54,44) rectangle ++(1,1) (55,42) rectangle ++(1,1) (55,44) rectangle ++(1,1) (56,40) rectangle ++(1,1) (56,42) rectangle ++(1,1) (56,44) rectangle ++(1,1) (56,46) rectangle ++(1,1)
+                (57,44) rectangle ++(1,1) (58,42) rectangle ++(1,1) (58,44) rectangle ++(1,1) (58,45) rectangle ++(1,1) (58,46) rectangle ++(1,1) (58,48) rectangle ++(1,1) (59,46) rectangle ++(1,1) (60,44) rectangle ++(1,1) (60,46) rectangle ++(1,1) (60,47) rectangle ++(1,1) (60,48) rectangle ++(1,1) (62,46) rectangle ++(1,1)
+                (62,47) rectangle ++(1,1) (62,48) rectangle ++(1,1) (62,50) rectangle ++(1,1) (63,48) rectangle ++(1,1) (64,46) rectangle ++(1,1) (64,48) rectangle ++(1,1) (64,49) rectangle ++(1,1) (64,50) rectangle ++(1,1) (65,50) rectangle ++(1,1) (66,48) rectangle ++(1,1) (66,50) rectangle ++(1,1) (67,50) rectangle ++(1,1)
+                (68,48) rectangle ++(1,1) (68,50) rectangle ++(1,1) (68,52) rectangle ++(1,1) (69,50) rectangle ++(1,1) (70,50) rectangle ++(1,1) (70,51) rectangle ++(1,1) (70,52) rectangle ++(1,1) (70,54) rectangle ++(1,1) (72,50) rectangle ++(1,1) (72,51) rectangle ++(1,1) (72,52) rectangle ++(1,1) (72,54) rectangle ++(1,1)
+                (73,52) rectangle ++(1,1) (74,50) rectangle ++(1,1) (74,52) rectangle ++(1,1) (74,53) rectangle ++(1,1) (74,54) rectangle ++(1,1) (74,56) rectangle ++(1,1) (75,54) rectangle ++(1,1) (76,52) rectangle ++(1,1) (76,54) rectangle ++(1,1) (76,56) rectangle ++(1,1) (77,54) rectangle ++(1,1) (78,52) rectangle ++(1,1)
+                (78,54) rectangle ++(1,1) (78,55) rectangle ++(1,1) (78,56) rectangle ++(1,1) (78,58) rectangle ++(1,1) (79,56) rectangle ++(1,1) (80,54) rectangle ++(1,1) (80,56) rectangle ++(1,1) (80,58) rectangle ++(1,1) (81,56) rectangle ++(1,1) (82,54) rectangle ++(1,1) (82,56) rectangle ++(1,1) (82,57) rectangle ++(1,1)
+                (82,58) rectangle ++(1,1) (82,59) rectangle ++(1,1) (82,60) rectangle ++(1,1) (82,62) rectangle ++(1,1) (83,60) rectangle ++(1,1) (84,58) rectangle ++(1,1) (85,60) rectangle ++(1,1) (86,60) rectangle ++(1,1) (87,62) rectangle ++(1,1) (88,60) rectangle ++(1,1) (88,62) rectangle ++(1,1) (88,63) rectangle ++(1,1)
+                (90,60) rectangle ++(1,1) (90,62) rectangle ++(1,1) (90,63) rectangle ++(1,1) (90,64) rectangle ++(1,1) (90,66) rectangle ++(1,1) (91,64) rectangle ++(1,1) (92,62) rectangle ++(1,1) (92,64) rectangle ++(1,1) (92,66) rectangle ++(1,1) (93,64) rectangle ++(1,1) (94,64) rectangle ++(1,1) (94,65) rectangle ++(1,1)
+                (94,66) rectangle ++(1,1) (94,68) rectangle ++(1,1) (95,66) rectangle ++(1,1) (96,64) rectangle ++(1,1) (96,66) rectangle ++(1,1) (96,68) rectangle ++(1,1) (97,66) rectangle ++(1,1) (98,66) rectangle ++(1,1) (98,67) rectangle ++(1,1) (98,68) rectangle ++(1,1) (98,70) rectangle ++(1,1) (99,68) rectangle ++(1,1)
+                (100,68) rectangle ++(1,1) (100,69) rectangle ++(1,1) (100,70) rectangle ++(1,1) (101,70) rectangle ++(1,1) (102,68) rectangle ++(1,1) (102,70) rectangle ++(1,1) (103,70) rectangle ++(1,1) (104,70) rectangle ++(1,1) (104,71) rectangle ++(1,1) (104,72) rectangle ++(1,1) (105,72) rectangle ++(1,1) (106,70) rectangle ++(1,1)
+                (106,72) rectangle ++(1,1) (106,74) rectangle ++(1,1) (107,72) rectangle ++(1,1) (108,72) rectangle ++(1,1) (108,73) rectangle ++(1,1) (108,74) rectangle ++(1,1) (108,76) rectangle ++(1,1) (109,74) rectangle ++(1,1) (110,74) rectangle ++(1,1) (110,75) rectangle ++(1,1) (111,76) rectangle ++(1,1) (112,74) rectangle ++(1,1)
+                (112,76) rectangle ++(1,1) (113,76) rectangle ++(1,1) (114,76) rectangle ++(1,1) (114,77) rectangle ++(1,1) (114,78) rectangle ++(1,1) (116,76) rectangle ++(1,1) (116,77) rectangle ++(1,1) (116,78) rectangle ++(1,1) (116,80) rectangle ++(1,1) (117,78) rectangle ++(1,1) (118,78) rectangle ++(1,1) (118,79) rectangle ++(1,1)
+                (118,80) rectangle ++(1,1) (119,80) rectangle ++(1,1) (120,78) rectangle ++(1,1) (120,80) rectangle ++(1,1) (121,80) rectangle ++(1,1) (122,80) rectangle ++(1,1) (122,81) rectangle ++(1,1) (122,82) rectangle ++(1,1) (124,80) rectangle ++(1,1) (124,81) rectangle ++(1,1) (124,82) rectangle ++(1,1) (125,82) rectangle ++(1,1)
+                (126,82) rectangle ++(1,1) (126,83) rectangle ++(1,1);
+            \draw[black!50, dashed] (0,0) -- (100,100) node[above right, font=\footnotesize, text=black!60]{$N = Z$};
+            \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (170,0) node[right]{$N$};
+            \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (0,110) node[above]{$Z$};
+            \foreach \x in {0,20,...,160} {\draw[black!50] (\x,0) -- (\x,-1.5) node[below, font=\footnotesize, text=black]{$\x$};}
+            \foreach \y in {0,20,...,100} {\draw[black!50] (0,\y) -- (-1.5,\y) node[left, font=\footnotesize, text=black]{$\y$};}
+            % legende
+            \begin{scope}[shift={(118,10)}, every node/.style={font=\footnotesize, right}]
+                \fill[black] (0,40) rectangle ++(4,4); \node at (5,42) {stabiel};
+                \fill[blue!70] (0,32) rectangle ++(4,4); \node at (5,34) {$\beta^-$};
+                \fill[red!70] (0,24) rectangle ++(4,4); \node at (5,26) {$\beta^+$ of EV};
+                \fill[yellow!80!orange] (0,16) rectangle ++(4,4); \node at (5,18) {$\alpha$};
+                \fill[green!60!black] (0,8) rectangle ++(4,4); \node at (5,10) {splijting};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{Nuclidekaart met de stabiele kernen en met ongeveer $1000$ radioactieve kernen die belangrijk zijn voor toepassingen en stralingsbescherming. Zeer kortlevende kernen ontbreken. De stabiele kernen (zwart) vormen de stabiliteitsvallei. Lichte stabiele kernen liggen dicht bij de lijn $N = Z$, zware stabiele kernen hebben meer neutronen dan protonen. Gegevens: AME2020, NUBASE2020 en ICRP-107.}
+    \label{fig:nuclidekaart}
+\end{figure}
+%---------------------------
+
+De volledige nuclidekaart, met alle gegevens van elke kern, vind je online in NuDat 3 van het National Nuclear Data Center.
+\begin{center}
+    \mylink{https://www.nndc.bnl.gov/nudat3/}{Link naar de interactieve nuclidekaart NuDat 3.}
+\end{center}
+
+\begin{proposition}[foldable=true,title={De stabiliteitsvallei}]\nl
+    De stabiele kernen liggen op de nuclidekaart in een smalle band, de \textbf{stabiliteitsvallei}.
+    \begin{itemize}
+        \item Bij lichte kernen ligt die band dicht bij de lijn $N = Z$: ze bevatten ongeveer evenveel neutronen als protonen.
+        \item Bij zwaardere kernen buigt de band af naar $N > Z$. Lood-208 heeft bijvoorbeeld $126$ neutronen en maar $82$ protonen.
+        \item Boven lood ($Z = 82$) bestaan geen stabiele kernen meer. Alle kernen van uranium of plutonium zijn radioactief.
+    \end{itemize}
+    Kernen buiten de band zijn instabiel. Ze vervallen in een of meer stappen naar de stabiliteitsvallei.
+\end{proposition}
+
+Waarom hebben zware kernen meer neutronen nodig? Elk proton stoot alle andere protonen in de kern af, want de elektrische kracht werkt over de hele kern. De sterke interactie werkt maar tussen naburige nucleonen. Extra neutronen zorgen voor extra aantrekking zonder extra afstoting. Te veel neutronen is ook niet goed: dan ligt de kern weer buiten de vallei.
+
+\begin{remark}[title={Waarom een vallei?}]\nl
+    Stel je de nuclidekaart voor als een landschap waarbij de hoogte de energie per nucleon van de kern voorstelt. De stabiele kernen liggen op de bodem van een dal. Kernen met te veel neutronen liggen op de ene helling, kernen met te veel protonen op de andere helling. Zeer zware kernen liggen hoog aan het uiteinde van het dal. Een instabiele kern rolt als het ware de helling af, telkens door een verval, tot ze op de bodem ligt.
+\end{remark}
+
+\begin{question}
+    Een kern ligt op de nuclidekaart rechts van de stabiliteitsvallei: ze heeft meer neutronen dan de stabiele isotopen van hetzelfde element. Wat geldt voor die kern?
+
+    \begin{multipleChoice}
+        \choice{Ze is stabiel, want neutronen hebben geen lading.}
+        \choice[correct]{Ze is instabiel en zal vervallen naar een kern met minder neutronen en meer protonen.}
+        \choice{Ze is instabiel en zal vervallen naar een kern met meer neutronen.}
+        \choice{Ze zal splijten in twee even grote stukken.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De kern ligt buiten de stabiliteitsvallei en is dus instabiel. Om naar de vallei te gaan, moet het aantal neutronen dalen en het aantal protonen stijgen. Hoe dat kan, zie je in het volgende onderdeel bij het bèta-minverval.
+    \end{solution}
+\end{question}
+
+\section{Gegevens van een nuclide opzoeken}\label{sec:gegevens-opzoeken}
+Op een nuclidekaart of in een tabel met nucliden vind je per nuclide de belangrijkste gegevens. Voor elke oefening gebruik je de tabel met nucliden in de appendix, zie~\verwijs[Tabel met nucliden]{app:gegevens_nucliden}{appendix_gegevens_nucliden}. Die tabel kan je ook als één pdf downloaden en afdrukken.
+
+\begin{proposition}[foldable=true,title={Wat staat er in een tabel met nucliden?}]\nl
+    \begin{itemize}
+        \item het atoomnummer $Z$ en het massagetal $A$ (dus ook $N = A - Z$)
+        \item de atoommassa in $\mathrm{u}$ (de massa van het neutrale atoom, met zijn elektronen)
+        \item of de kern stabiel is
+        \item hoeveel procent van het element in de natuur uit die isotoop bestaat
+        \item als de kern niet stabiel is: de soort verval en de halveringstijd
+    \end{itemize}
+    Welke dochterkern ontstaat, staat niet in de tabel: die bepaal je zelf met de soort verval.
+\end{proposition}
+
+De \textbf{halveringstijd} is de tijd waarin de helft van een hoeveelheid van die kernen vervallen is. Je leert er meer over in een volgend onderdeel. Hoe korter de halveringstijd, hoe instabieler de kern.
+
+\begin{example}[foldable=true,title={Strontium-90 opzoeken}]\nl
+    Strontium-90 kwam bij het kernongeval in Tsjernobyl in de omgeving terecht. Zoek de gegevens op in de tabel.
+
+    In de tabel lees je: $Z = 38$, $A = 90$ (dus $N = 52$), atoommassa $89{,}907728\,\mathrm{u}$. Sr-90 is niet stabiel. Het vervalt door bèta-minverval ($\beta^-$) met een halveringstijd van $28{,}79$ jaar. Bij bèta-minverval stijgt $Z$ met $1$: de dochterkern is yttrium-90. Volgens de tabel is ook Y-90 een bèta-minstraler: het vervalt verder naar zirkonium-90, dat stabiel is.
+\end{example}
+
+\begin{question}
+    Zoek in de tabel van de appendix op welke kern het langst leeft.
+
+    \begin{multipleChoice}
+        \choice{koolstof-14}
+        \choice{radium-226}
+        \choice[correct]{uranium-238}
+        \choice{plutonium-239}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De halveringstijden zijn $5{,}7 \cdot 10^{3}$ jaar (C-14), $1600$ jaar (Ra-226), $4{,}468 \cdot 10^{9}$ jaar (U-238) en $2{,}411 \cdot 10^{4}$ jaar (Pu-239). Uranium-238 heeft de langste halveringstijd. Ze is ongeveer even lang als de leeftijd van de aarde: daarom vind je nog steeds uranium in de bodem.
+    \end{solution}
+\end{question}
+
+\end{document}

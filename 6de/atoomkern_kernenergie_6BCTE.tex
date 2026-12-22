@@ -1,0 +1,199 @@
+\documentclass{ximera}
+%geschreven 22/12/26, aangepast 22/12/26 (6 BCTE; de werking van een kerncentrale is hier leerstof, ook al is ze Extra in het leerplan LPD 5 F)
+\title{Energie uit een kerncentrale}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    De kettingreactie, van kernsplijting naar elektriciteit, de onderdelen van een kerncentrale en hoe een reactor geregeld en gestopt wordt.
+\end{abstract}
+\maketitle
+\label{ond:atoomkern_kernenergie_6BCTE}
+
+\section{De kettingreactie}\label{sec:kettingreactie_6BCTE}
+Bij elke splijting van uranium-235 komen twee of drie neutronen vrij. Elk van die neutronen kan een volgende kern splijten. Zo kan het aantal splijtingen razendsnel groeien, zie figuur~\ref{fig:kettingreactie_6BCTE}: $1, 3, 9, 27, \ldots$ Dat is \textbf{exponentiële groei}, zoals bij bacteriën die zich blijven delen.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[nn/.style={circle, draw=black!50, top color=black!10, bottom color=black!40, minimum size=3mm, inner sep=0pt}, uk/.style={circle, draw=black!60, fill=green!40!black!30, minimum size=7mm, inner sep=0pt, font=\scriptsize}, fr/.style={circle, draw=black!60, fill=orange!30, minimum size=5mm, inner sep=0pt}]
+            \node[nn] (n0) at (0,0) {};
+            \node[uk] (u1) at (1.2,0) {U};
+            \draw[-{Latex[length=2mm]}] (n0) -- (u1);
+            \node[fr] at (2.2,0.6) {};
+            \node[fr] at (2.2,-0.6) {};
+            \foreach \y/\i in {1.6/a,0/b,-1.6/c} {
+                \node[nn] (m\i) at (2.6,\y) {};
+                \draw[-{Latex[length=2mm]}] (u1) -- (m\i);
+                \node[uk] (v\i) at (3.8,\y) {U};
+                \draw[-{Latex[length=2mm]}] (m\i) -- (v\i);
+                \foreach \dy in {0.5,0,-0.5} {\draw[-{Latex[length=2mm]}] (v\i) -- (4.85,\y+\dy); \node[nn] at (5.0,\y+\dy) {};}
+            }
+            \node[font=\footnotesize] at (1.2,-2.4) {1 splijting};
+            \node[font=\footnotesize] at (3.8,-2.4) {3 splijtingen};
+            \node[font=\footnotesize] at (5.7,-2.4) {9 neutronen};
+        \end{tikzpicture}
+    \end{center}
+    \caption{Een kettingreactie. Een neutron (grijs) splijt een uraniumkern (groen) in twee brokstukken (oranje) en drie nieuwe neutronen. Die splijten op hun beurt drie kernen. (De brokstukken zijn enkel bij de eerste splijting getekend.)}
+    \label{fig:kettingreactie_6BCTE}
+\end{figure}
+%---------------------------
+
+\begin{definition}[foldable=true,title={Kettingreactie}]\nl
+    Een \textbf{kettingreactie} is een reeks kernsplijtingen waarbij de neutronen van één splijting nieuwe splijtingen veroorzaken.
+    \begin{itemize}
+        \item Veroorzaakt elke splijting gemiddeld \textbf{meer dan één} nieuwe splijting, dan groeit de reactie steeds sneller. Dat gebeurt in een kernbom.
+        \item Veroorzaakt elke splijting gemiddeld \textbf{precies één} nieuwe splijting, dan blijft het vermogen constant. Zo'n \textbf{gecontroleerde kettingreactie} gebeurt in een kerncentrale.
+    \end{itemize}
+\end{definition}
+
+\begin{question}
+    In een kernreactor blijft het vermogen constant. Hoeveel van de vrijgekomen neutronen van één splijting zorgen dan gemiddeld voor een nieuwe splijting?
+
+    \begin{multipleChoice}
+        \choice{geen enkel}
+        \choice[correct]{precies één}
+        \choice{alle drie}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Elke splijting wordt dan opgevolgd door één nieuwe splijting. Het aantal splijtingen per seconde blijft gelijk en dus ook het vermogen. De andere neutronen worden opgeslorpt of ontsnappen.
+    \end{solution}
+\end{question}
+
+\section{Van kernsplijting naar elektriciteit}\label{sec:kerncentrale_6BCTE}
+Een kerncentrale is eigenlijk een grote stoommachine. Alleen de warmtebron is anders dan bij een gascentrale.
+
+\begin{proposition}[foldable=true,title={Energieomzettingen in een kerncentrale}]\nl
+    \begin{enumerate}
+        \item De kernsplijting levert \textbf{warmte}: een deel van de massa van de kernen wordt omgezet in energie.
+        \item Met die warmte maakt men \textbf{stoom}.
+        \item De stoom doet een \textbf{turbine} draaien: bewegingsenergie.
+        \item De turbine drijft een \textbf{generator} aan: elektrische energie.
+    \end{enumerate}
+\end{proposition}
+
+Ongeveer een derde van de warmte wordt elektrische energie. De rest gaat via het koelwater en de koeltoren naar de omgeving. De witte wolk boven een koeltoren is dus waterdamp die condenseert, geen rook.
+
+\begin{question}
+    Een kerncentrale en een gascentrale verschillen vooral in:
+
+    \begin{multipleChoice}
+        \choice{de turbine}
+        \choice{de generator}
+        \choice[correct]{de manier waarop de warmte wordt gemaakt}
+        \choice{het gebruik van stoom}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        In een gascentrale komt de warmte van een verbranding, in een kerncentrale van kernsplijting. Daarna worden in beide centrales een turbine en een generator gebruikt.
+    \end{solution}
+\end{question}
+
+\section{De onderdelen van een kerncentrale}\label{sec:onderdelen-centrale_6BCTE}
+Figuur~\ref{fig:kerncentrale_6BCTE} toont een drukwaterreactor, het type dat in België gebruikt wordt. Er zijn drie gescheiden waterkringen: het water van de reactor, het water dat stoom wordt en het koelwater.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[scale=0.82, transform shape, blok/.style={draw, rounded corners, minimum width=2.1cm, minimum height=1.1cm, align=center, font=\small}]
+            \node[blok, fill=orange!20] (r) at (0,0) {reactorkern\\splijtstof,\\regelstaven};
+            \node[blok, fill=blue!10] (s) at (3.7,0) {stoom-\\generator};
+            \node[blok, fill=black!10] (t) at (7.0,0) {turbine};
+            \node[blok, fill=yellow!20] (g) at (10.1,0) {generator};
+            \node[blok, fill=blue!20] (c) at (7.0,-2.2) {condensor\\(koelwater)};
+            \draw[-{Latex[length=2.5mm]}, red!70!black, thick] (r.east |- 0,0.3) -- node[above, font=\scriptsize]{heet water} (s.west |- 0,0.3);
+            \draw[-{Latex[length=2.5mm]}, blue!70!black, thick] (s.west |- 0,-0.3) -- (r.east |- 0,-0.3);
+            \draw[-{Latex[length=2.5mm]}, thick] (s) -- node[above, font=\scriptsize]{stoom} (t);
+            \draw[-{Latex[length=2.5mm]}, thick] (t) -- node[above, font=\scriptsize]{draait} (g);
+            \draw[-{Latex[length=2.5mm]}, thick] (t) -- (c);
+            \draw[-{Latex[length=2.5mm]}, thick] (c.west) -| node[pos=0.25, below, font=\scriptsize]{water} (s.south);
+            \draw[-{Latex[length=2.5mm]}, thick] (g.east) -- ++(0.6,0) node[right, font=\small]{net};
+        \end{tikzpicture}
+    \end{center}
+    \caption{Schema van een kerncentrale met drukwaterreactor. Het water van de reactor blijft in een eigen, gesloten kring.}
+    \label{fig:kerncentrale_6BCTE}
+\end{figure}
+%---------------------------
+
+\begin{definition}[foldable=true,title={Onderdelen van een kerncentrale}]\nl
+    \begin{itemize}
+        \item De \textbf{splijtstof} bestaat uit staven met uranium. In natuurlijk uranium is maar $0{,}7\,\%$ uranium-235. Daarom verrijkt men het tot enkele procent.
+        \item De \textbf{moderator} remt de neutronen af. Trage neutronen splijten uranium-235 veel gemakkelijker. In een drukwaterreactor is het water de moderator.
+        \item Het \textbf{koelmiddel} voert de warmte van de reactorkern af. Ook dat doet hier het water. Het staat onder hoge druk, zodat het niet kookt.
+        \item De \textbf{regelstaven} slorpen neutronen op. Hoe dieper ze in de reactor zitten, hoe minder splijtingen er zijn.
+        \item De \textbf{stoomgenerator} is een warmtewisselaar: het hete water van de reactor verwarmt er het water van de tweede kring, dat stoom wordt.
+        \item De \textbf{condensor} koelt de stoom na de turbine af tot water. Dat water gaat terug naar de stoomgenerator.
+    \end{itemize}
+\end{definition}
+
+Het water van de reactor is radioactief. Door de gescheiden kringen komt het nooit in de turbine of in de koeltoren.
+
+\begin{question}
+    Welk onderdeel hoort bij de taak?
+
+    \begin{itemize}
+        \item neutronen opslorpen \wordChoice{\choice{moderator}\choice[correct]{regelstaven}\choice{condensor}}
+        \item neutronen afremmen \wordChoice{\choice[correct]{moderator}\choice{regelstaven}\choice{stoomgenerator}}
+        \item warmte doorgeven zonder dat de twee soorten water mengen \wordChoice{\choice{turbine}\choice{splijtstof}\choice[correct]{stoomgenerator}}
+    \end{itemize}
+
+    \begin{solution}\nl
+        De regelstaven slorpen neutronen op en verlagen zo het aantal splijtingen. De moderator maakt de neutronen traag en maakt splijting net gemakkelijker. De stoomgenerator is een warmtewisselaar.
+    \end{solution}
+\end{question}
+
+\section{De reactor regelen en stoppen}\label{sec:regelkring-reactor_6BCTE}
+In de lessen over productiesystemen leer je hoe een regelkring een temperatuur of een niveau constant houdt. Een kernreactor werkt met hetzelfde principe, zie figuur~\ref{fig:regelkring_6BCTE}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[blok/.style={draw, rounded corners, minimum width=2.2cm, minimum height=1cm, align=center, font=\small}]
+            \node[blok, fill=black!8] (rg) at (0,0) {regelaar};
+            \node[blok, fill=yellow!20] (ac) at (3.8,0) {actuator\\regelstaven};
+            \node[blok, fill=orange!20] (pr) at (7.6,0) {proces\\reactorkern};
+            \node[blok, fill=blue!10] (se) at (3.8,-1.9) {sensor\\neutronendetector};
+            \draw[-{Latex[length=2.5mm]}, thick] (-2.6,0) -- node[above, font=\footnotesize, align=center]{gewenst\\vermogen} (rg.west);
+            \draw[-{Latex[length=2.5mm]}, thick] (rg) -- (ac);
+            \draw[-{Latex[length=2.5mm]}, thick] (ac) -- (pr);
+            \draw[-{Latex[length=2.5mm]}, thick] (pr.east) -- node[above, font=\footnotesize]{vermogen} ++(1.6,0);
+            \draw[-{Latex[length=2.5mm]}, thick] (pr.south) |- (se.east);
+            \draw[-{Latex[length=2.5mm]}, thick] (se.west) -| (rg.south);
+        \end{tikzpicture}
+    \end{center}
+    \caption{De regelkring van een kernreactor (vereenvoudigd). Stijgt het vermogen te veel, dan gaan de regelstaven dieper in de reactor.}
+    \label{fig:regelkring_6BCTE}
+\end{figure}
+%---------------------------
+
+\begin{proposition}[foldable=true,title={Regelen en stoppen}]\nl
+    \begin{itemize}
+        \item De \textbf{sensoren} meten onder meer het aantal neutronen en de temperatuur.
+        \item De \textbf{regelaar} vergelijkt de meting met de gewenste waarde.
+        \item De \textbf{actuator} schuift de regelstaven dieper in de reactor of trekt ze een stukje omhoog.
+        \item Bij gevaar volgt een \textbf{noodstop}: alle regelstaven gaan volledig in de reactor. De kettingreactie stopt binnen enkele seconden.
+    \end{itemize}
+\end{proposition}
+
+Ook na een noodstop moet de reactor gekoeld worden. Waarom dat zo is, leer je in~\verwijs[Veiligheid van kernenergie]{ond:dosis_kernenergie_6BCTE}{dosis_kernenergie_6BCTE}.
+
+\begin{question}
+    De sensoren meten dat het vermogen van de reactor te hoog is. Wat doet de regelkring?
+
+    \begin{multipleChoice}
+        \choice{De regelstaven gaan omhoog, zodat er meer neutronen opgeslorpt worden.}
+        \choice[correct]{De regelstaven gaan dieper in de reactor, zodat er meer neutronen opgeslorpt worden.}
+        \choice{De regelstaven gaan dieper in de reactor, zodat de neutronen sneller worden.}
+        \choice{Er wordt extra splijtstof toegevoegd.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Dieper in de reactor slorpen de regelstaven meer neutronen op. Er blijven minder neutronen over om kernen te splijten, dus het vermogen daalt.
+    \end{solution}
+\end{question}
+
+\end{document}

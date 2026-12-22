@@ -1,0 +1,128 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Kernenergie: de kerncentrale}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    De kettingreactie, de werking van een kerncentrale, regel- en veiligheidssystemen en radioactief afval.
+\end{abstract}
+\maketitle
+\label{ond:atoomkern_kernenergie}
+
+\section{De kettingreactie}\label{sec:kettingreactie}
+Bij elke splijting van uranium-235 komen twee of drie nieuwe neutronen vrij, zie~\verwijs[Kernfusie en kernsplijting]{sec:kernsplijting}{atoomkern_fusie_splijting}. Elk van die neutronen kan een volgende uraniumkern splijten. Zo groeit het aantal splijtingen razendsnel aan, zie figuur~\ref{fig:kettingreactie}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[nn/.style={circle, draw=black!50, top color=black!10, bottom color=black!40, minimum size=3mm, inner sep=0pt}, uk/.style={circle, draw=black!60, fill=green!40!black!30, minimum size=7mm, inner sep=0pt, font=\scriptsize}, fr/.style={circle, draw=black!60, fill=orange!30, minimum size=5mm, inner sep=0pt}]
+            \node[nn] (n0) at (0,0) {};
+            \node[uk] (u1) at (1.2,0) {U};
+            \draw[-{Latex[length=2mm]}] (n0) -- (u1);
+            \node[fr] at (2.2,0.6) {};
+            \node[fr] at (2.2,-0.6) {};
+            \foreach \y/\i in {1.6/a,0/b,-1.6/c} {
+                \node[nn] (m\i) at (2.6,\y) {};
+                \draw[-{Latex[length=2mm]}] (u1) -- (m\i);
+                \node[uk] (v\i) at (3.8,\y) {U};
+                \draw[-{Latex[length=2mm]}] (m\i) -- (v\i);
+                \foreach \dy in {0.5,0,-0.5} {\draw[-{Latex[length=2mm]}] (v\i) -- (4.85,\y+\dy); \node[nn] at (5.0,\y+\dy) {};}
+            }
+            \node[font=\footnotesize] at (1.2,-2.4) {1 splijting};
+            \node[font=\footnotesize] at (3.8,-2.4) {3 splijtingen};
+            \node[font=\footnotesize] at (5.6,-2.4) {9 neutronen};
+        \end{tikzpicture}
+    \end{center}
+    \caption{Een kettingreactie. Een neutron (grijs) splijt een uraniumkern (groen) in twee brokstukken (oranje) en drie nieuwe neutronen. Die splijten op hun beurt drie kernen. Bij de volgende stap zijn er al negen neutronen. (De brokstukken zijn enkel bij de eerste splijting getekend.)}
+    \label{fig:kettingreactie}
+\end{figure}
+%---------------------------
+
+\begin{definition}[foldable=true,title={Kettingreactie}]\nl
+    Een \textbf{kettingreactie} is een reeks kernsplijtingen waarbij de neutronen van één splijting nieuwe splijtingen veroorzaken.
+    \begin{itemize}
+        \item Veroorzaakt elke splijting gemiddeld \textbf{meer dan één} nieuwe splijting, dan groeit de reactie ongecontroleerd. Dat gebeurt in een kernbom.
+        \item Veroorzaakt elke splijting gemiddeld \textbf{precies één} nieuwe splijting, dan blijft het aantal splijtingen per seconde constant: een \textbf{gecontroleerde} kettingreactie. Dat gebeurt in een kerncentrale.
+    \end{itemize}
+\end{definition}
+
+\section{De werking van een kerncentrale}\label{sec:kerncentrale}
+Een kerncentrale werkt eigenlijk zoals een steenkoolcentrale: er wordt water verwarmd tot stoom, de stoom drijft een turbine aan en de turbine draait een generator die elektrische energie opwekt. Het verschil zit in de warmtebron: in een kerncentrale komt de warmte van kernsplijting, zie figuur~\ref{fig:kerncentrale}. In België staan kerncentrales in Doel en in Tihange.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[scale=0.85, transform shape, blok/.style={draw, rounded corners, minimum width=2.1cm, minimum height=1.1cm, align=center, font=\small}]
+            \node[blok, fill=orange!20] (r) at (0,0) {reactorkern\\splijtstof,\\regelstaven};
+            \node[blok, fill=blue!10] (s) at (3.7,0) {stoom-\\generator};
+            \node[blok, fill=black!10] (t) at (7.0,0) {turbine};
+            \node[blok, fill=yellow!20] (g) at (10.1,0) {generator};
+            \node[blok, fill=blue!20] (c) at (7.0,-2.2) {condensor\\(koelwater)};
+            \draw[-{Latex[length=2.5mm]}, red!70!black, thick] (r.east |- 0,0.3) -- node[above, font=\scriptsize]{heet water} (s.west |- 0,0.3);
+            \draw[-{Latex[length=2.5mm]}, blue!70!black, thick] (s.west |- 0,-0.3) -- (r.east |- 0,-0.3);
+            \draw[-{Latex[length=2.5mm]}, thick] (s) -- node[above, font=\scriptsize]{stoom} (t);
+            \draw[-{Latex[length=2.5mm]}, thick] (t) -- node[above, font=\scriptsize]{draait} (g);
+            \draw[-{Latex[length=2.5mm]}, thick] (t) -- (c);
+            \draw[-{Latex[length=2.5mm]}, thick] (c.west) -| node[pos=0.25, below, font=\scriptsize]{water} (s.south);
+            \draw[-{Latex[length=2.5mm]}, thick] (g.east) -- ++(0.6,0) node[right, font=\small]{net};
+        \end{tikzpicture}
+    \end{center}
+    \caption{Schema van een kerncentrale met drukwaterreactor, zoals in Doel en Tihange. Het water rond de reactorkern (eerste kring) blijft in een gesloten kring en geeft zijn warmte af aan het water in de stoomgenerator (tweede kring). Zo komt er geen radioactief water in de turbine.}
+    \label{fig:kerncentrale}
+\end{figure}
+%---------------------------
+
+\begin{proposition}[foldable=true,title={Onderdelen van de reactorkern}]\nl
+    \begin{itemize}
+        \item De \textbf{splijtstof}: uranium in de vorm van kleine staafjes. Natuurlijk uranium bevat maar $0{,}7\,\%$ U-235, de rest is U-238 dat niet gemakkelijk splijt. Daarom wordt het \textbf{verrijkt} tot enkele procent U-235.
+        \item De \textbf{moderator}: water dat de snelle neutronen afremt. Trage neutronen splijten U-235 veel gemakkelijker.
+        \item De \textbf{regelstaven}: staven uit een materiaal dat neutronen opslorpt, zoals boor of cadmium. Schuif je ze dieper in de reactor, dan vangen ze meer neutronen weg en daalt het aantal splijtingen. Zo houdt men de kettingreactie gecontroleerd.
+        \item Het \textbf{koelmiddel}: water onder hoge druk dat de warmte uit de reactorkern wegvoert.
+    \end{itemize}
+\end{proposition}
+
+\begin{question}
+    In een kerncentrale stijgt het aantal splijtingen per seconde te veel. Wat moet er gebeuren?
+
+    \begin{multipleChoice}
+        \choice[correct]{De regelstaven dieper in de reactor schuiven.}
+        \choice{De regelstaven uit de reactor trekken.}
+        \choice{Meer uranium toevoegen.}
+        \choice{Het koelwater weghalen.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Regelstaven slorpen neutronen op. Dieper in de reactor vangen ze meer neutronen weg, zodat elke splijting gemiddeld weer precies één nieuwe splijting veroorzaakt.
+    \end{solution}
+\end{question}
+
+\section{Veiligheid en radioactief afval}\label{sec:veiligheid-kerncentrale}
+Een kerncentrale moet altijd kunnen stoppen en blijven koelen. Daarvoor zijn er meerdere veiligheidssystemen:
+\begin{itemize}
+    \item Bij een probleem vallen de regelstaven automatisch volledig in de reactor en stopt de kettingreactie binnen enkele seconden.
+    \item Ook na het stoppen blijft de splijtstof warmte produceren door radioactief verval van de brokstukken: reservepompen en noodstroomgeneratoren moeten de koeling verzekeren.
+    \item Meerdere barrières houden de radioactieve stoffen binnen: de omhulling van de splijtstof, het stalen reactorvat en het dikke betonnen reactorgebouw.
+\end{itemize}
+
+Gaat dat toch mis, dan kan er een zwaar ongeval gebeuren. In Tsjernobyl (Oekraïne, 1986) liep de kettingreactie uit de hand en ontplofte de reactor. In Fukushima (Japan, 2011) viel na een tsunami de koeling uit en smolten drie reactorkernen. Wat de vrijgekomen straling met mensen en de omgeving doet, zie je in het hoofdstuk over ioniserende straling en de mens.
+
+De brokstukken van de splijting zijn radioactief. Gebruikte splijtstof is \textbf{hoogradioactief afval}: het blijft duizenden jaren gevaarlijk en moet goed afgeschermd en gekoeld bewaard worden. Kledij, filters en materialen uit de centrale zijn \textbf{laagradioactief afval}. In België onderzoekt men hoe het hoogradioactief afval veilig diep onder de grond in een stabiele kleilaag kan worden geborgen. Men onderzoekt ook hoe men langlevend afval kan omzetten naar isotopen die minder lang radioactief blijven.
+
+\begin{question}
+    Waarom moet een kerncentrale ook na het stoppen van de kettingreactie gekoeld worden?
+
+    \begin{multipleChoice}
+        \choice{Omdat de regelstaven warmte produceren.}
+        \choice[correct]{Omdat de radioactieve brokstukken in de splijtstof nog warmte produceren.}
+        \choice{Omdat de kettingreactie na het stoppen vanzelf weer start.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De brokstukken van de splijting zijn radioactief. Bij hun verval komt nog lange tijd warmte vrij. Valt de koeling uit, dan kan de splijtstof smelten, zoals in Fukushima.
+    \end{solution}
+\end{question}
+
+\end{document}

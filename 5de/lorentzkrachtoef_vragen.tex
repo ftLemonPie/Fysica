@@ -1,0 +1,141 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Vragen lorentzkracht}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Conceptuele vragen over de richting, de zin en de grootte van de lorentzkracht.
+\end{abstract}
+\maketitle
+
+\section{Conceptuele vragen lorentzkracht}
+
+%———————————————————————————————————————
+% VRAAG 1: zin van de kracht op een draad, veld in het vlak van het blad
+\begin{question}
+    Een verticale draad staat in een homogeen magnetisch veld dat naar rechts wijst. De stroom loopt naar boven.
+
+    \begin{center}
+        \begin{tikzpicture}
+            \foreach \y in {0,0.6,1.2,1.8}{\draw[Mveldlijn] (0,\y) -- (3,\y);}
+            \node[teal!100!black, right] at (3,0.9) {$\vec{B}$};
+            \draw[line width=1.5pt, gray!70!black] (1.5,-0.4) -- (1.5,2.2);
+            \draw[stroom] (1.5,0.1) -- (1.5,0.75) node[left=2pt, fill=white, inner sep=1pt]{$I$};
+        \end{tikzpicture}
+    \end{center}
+
+    In welke zin wijst de lorentzkracht op de draad?
+
+    \begin{multipleChoice}
+        \choice{naar links}
+        \choice{naar rechts}
+        \choice{uit het blad}
+        \choice[correct]{in het blad}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Wijsvinger naar boven (stroom), middenvinger naar rechts (veld). Je duim wijst dan van je weg: de kracht wijst \textbf{in het blad}. De kracht staat loodrecht op de stroom en op het veld, dus ze kan niet in het vlak van het blad liggen.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% VRAAG 2: zin van de kracht op een elektron
+\begin{question}
+    Een elektron beweegt naar rechts in een magnetisch veld dat \textbf{uit het blad} wijst. In welke zin wijst de lorentzkracht op het elektron?
+
+    \begin{multipleChoice}
+        \choice[correct]{naar boven}
+        \choice{naar onder}
+        \choice{naar links}
+        \choice{in het blad}
+    \end{multipleChoice}
+
+    \begin{hint}
+        Bepaal eerst de zin voor een positieve lading met dezelfde snelheid. Wat verandert er voor een negatieve lading?
+    \end{hint}
+
+    \begin{solution}\nl
+        Voor een positieve lading: wijsvinger naar rechts ($\vec{v}$), middenvinger naar je toe ($\vec{B}$ uit het blad). De duim wijst naar onder. Het elektron is negatief, dus de kracht wijst in de tegengestelde zin: \textbf{naar boven}.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% VRAAG 3: zin van het veld terugzoeken
+\begin{question}
+    Een proton beweegt naar boven in een magnetisch veld en ondervindt een lorentzkracht naar links. Het veld staat loodrecht op het blad. In welke zin wijst het veld?
+
+    \begin{multipleChoice}
+        \choice{uit het blad}
+        \choice[correct]{in het blad}
+        \choice{dat kan je niet weten met deze gegevens}
+    \end{multipleChoice}
+
+    \begin{hint}
+        Probeer de twee mogelijkheden met je rechterhand: wijsvinger naar boven, middenvinger in of uit het blad. Waar wijst je duim telkens?
+    \end{hint}
+
+    \begin{solution}\nl
+        Met de wijsvinger naar boven en de middenvinger in het blad (van je weg) wijst je duim naar links. Het veld wijst dus \textbf{in het blad}. Met de middenvinger uit het blad zou de kracht naar rechts wijzen.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% VRAAG 4: evenredigheden
+\begin{question}
+    Een draad staat loodrecht op een homogeen magnetisch veld. Welke aanpassingen maken de lorentzkracht op de draad \textbf{twee keer zo groot}? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{de stroom verdubbelen}
+        \choice[correct]{het magnetisch veld twee keer zo sterk maken}
+        \choice{de stroomzin omkeren}
+        \choice[correct]{twee keer zo veel draad in het veld laten liggen}
+        \choice{de draad evenwijdig met het veld leggen}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        De kracht is recht evenredig met $B$, $I$ en $\ell$. De stroomzin omkeren keert enkel de zin van de kracht om, niet de grootte. Een draad evenwijdig met het veld ondervindt geen kracht.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% VRAAG 5: geen kracht op een lading in rust
+\begin{question}
+    Een leerling legt een geladen bolletje stil tussen de polen van een sterke magneet. Het bolletje beweegt niet. Hoe verklaar je dat?
+
+    \begin{multipleChoice}
+        \choice{Het magnetisch veld is te zwak om een kracht uit te oefenen op een lading.}
+        \choice[correct]{Een magnetisch veld oefent enkel een kracht uit op bewegende ladingen.}
+        \choice{De lorentzkracht op het bolletje is er wel, maar wijst in het blad.}
+        \choice{Het bolletje moet negatief geladen zijn om een kracht te voelen.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De lorentzkracht is evenredig met de snelheid: $F_L = |q| \cdot v \cdot B \cdot \sin\alpha$. Een lading in rust ($v = 0$) ondervindt geen magnetische kracht, hoe sterk het veld ook is.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% VRAAG 6: verandert de snelheid?
+\begin{question}
+    Een elektron vliegt loodrecht op de veldlijnen een homogeen magnetisch veld binnen. Wat gebeurt er met zijn snelheid?
+
+    \begin{multipleChoice}
+        \choice{De grootte van de snelheid neemt toe.}
+        \choice{De grootte van de snelheid neemt af.}
+        \choice[correct]{De grootte blijft gelijk, enkel de richting verandert.}
+        \choice{Er verandert niets, het elektron vliegt rechtdoor.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De lorentzkracht staat altijd loodrecht op de snelheid en verricht dus geen arbeid. De kinetische energie en de grootte van de snelheid blijven gelijk. De kracht buigt het elektron wel af: de richting verandert.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+\end{document}

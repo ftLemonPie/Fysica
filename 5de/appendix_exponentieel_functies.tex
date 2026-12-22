@@ -1,0 +1,169 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (gedeeld, geen verwijzingen naar hoofdstukken die niet in elke cursus staan)
+\title{Exponentiële groei en daling}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    De groeifactor, de verdubbelingstijd, de halveringstijd en het getal e.
+\end{abstract}
+\maketitle
+\label{app:exponentieel_functies}
+
+\section{Lineair of exponentieel?}\label{sec:lineair-exponentieel}
+Vul je een emmer met een constant debiet, dan komt er elke minuut evenveel water \textbf{bij}: dat is lineair. Bij een exponentiële verandering wordt de hoeveelheid in elke stap met hetzelfde getal \textbf{vermenigvuldigd}.
+
+\begin{definition}[foldable=true,title={Exponentiële verandering}]\nl
+    Een grootheid $N$ verandert exponentieel als ze in gelijke tijden telkens met dezelfde \textbf{groeifactor} $a$ vermenigvuldigd wordt. Na $n$ stappen is
+    \begin{equation}
+        N = N_0 \cdot a^{n}
+        \label{eq:exponentieel}
+    \end{equation}
+    met $N_0$ de beginwaarde.
+    \begin{itemize}
+        \item $a > 1$: exponentiële groei
+        \item $0 < a < 1$: exponentiële daling
+    \end{itemize}
+\end{definition}
+
+Bij een verandering in procent vind je de groeifactor zo:
+\begin{itemize}
+    \item $5\,\%$ erbij per stap: er is dan $105\,\%$ van de vorige waarde, dus $a = 1{,}05$
+    \item $12\,\%$ eraf per stap: er blijft $88\,\%$ over, dus $a = 0{,}88$
+\end{itemize}
+
+\begin{example}[foldable=true,title={Afbraak van een geneesmiddel}]\nl
+    Je lichaam breekt elk uur $15\,\%$ van een geneesmiddel af. Je neemt $200\,\mathrm{mg}$ in. Hoeveel zit er na $4$ uur nog in je lichaam?
+
+    \begin{solution}\nl
+        \underline{Gegevens:} $N_0 = 200\,\mathrm{mg}$, $a = 1 - 0{,}15 = 0{,}85$ per uur, $n = 4$
+
+        \underline{Gevraagd:} $N$
+
+        \underline{Oplossing:}
+        \[
+            N = N_0 \cdot a^{n} = 200\,\mathrm{mg} \cdot 0{,}85^{4} = 104\,\mathrm{mg} = \boxed{1{,}04 \cdot 10^{-4}\,\mathrm{kg}}
+        \]
+        Let op: $4$ keer $15\,\%$ is niet $60\,\%$ eraf. Elk uur verdwijnt $15\,\%$ van wat er \emph{op dat moment} nog is.
+    \end{solution}
+\end{example}
+
+\begin{question}
+    Welke processen verlopen exponentieel? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{Een bacteriecultuur verdubbelt elke $30$ minuten.}
+        \choice{Een auto rijdt elke seconde $20\,\mathrm{m}$ verder.}
+        \choice[correct]{Van een radioactieve stof verdwijnt elke dag $10\,\%$ van wat er nog is.}
+        \choice{Een kaars wordt elk uur $2\,\mathrm{cm}$ korter.}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        Bij de bacteriën is de groeifactor $2$ per stap, bij de radioactieve stof $0{,}90$ per dag. Bij de auto en de kaars komt er telkens evenveel bij of gaat er evenveel af: dat is lineair.
+    \end{solution}
+\end{question}
+
+\section{Verdubbelingstijd en halveringstijd}\label{sec:verdubbelen-halveren}
+Vaak ken je de tijd $T$ waarin de hoeveelheid verdubbelt of halveert. Het aantal stappen in een tijd $t$ is dan $n = \frac{t}{T}$.
+
+\begin{proposition}[foldable=true,title={Verdubbelen en halveren}]\nl
+    \begin{align*}
+        \text{groei met verdubbelingstijd } T_2\text{:} \qquad & N = N_0 \cdot 2^{t/T_2} \\
+        \text{daling met halveringstijd } T_{1/2}\text{:} \qquad & N = N_0 \cdot \left(\frac{1}{2}\right)^{t/T_{1/2}}
+    \end{align*}
+    De tijd $t$ en $T_2$ of $T_{1/2}$ moeten in dezelfde eenheid staan.
+\end{proposition}
+
+Figuur~\ref{fig:groei_daling} toont het typische verloop. Een groeikromme wordt steeds steiler. Een dalende kromme wordt steeds vlakker en nadert de horizontale as zonder ze te bereiken.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \begin{scope}[x=1cm, y=0.4cm]
+                \draw[black!10] (0,0) grid[xstep=1, ystep=1] (3,8);
+                \draw[thick, blue!70!black, domain=0:3, samples=80] plot (\x,{2^\x});
+                \foreach \x/\y in {0/1,1/2,2/4,3/8} {\fill[red!80!black] (\x,\y) circle (2pt);}
+                \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (3.6,0) node[right]{$t$};
+                \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (0,9) node[above]{$N$};
+                \node[below, font=\footnotesize] at (0,0) {$0$};
+                \node[below, font=\footnotesize] at (1,0) {$T_2$};
+                \node[below, font=\footnotesize] at (2,0) {$2\,T_2$};
+                \node[below, font=\footnotesize] at (3,0) {$3\,T_2$};
+                \node[left, font=\footnotesize] at (0,1) {$N_0$};
+                \foreach \y in {2,4,8} {\node[left, font=\footnotesize] at (0,\y) {$\y\,N_0$};}
+            \end{scope}
+            \begin{scope}[xshift=6.6cm, x=1cm, y=3.2cm]
+                \draw[black!10] (0,0) grid[xstep=1, ystep=0.125] (3,1);
+                \draw[thick, blue!70!black, domain=0:3, samples=80] plot (\x,{0.5^\x});
+                \foreach \x/\y in {0/1,1/0.5,2/0.25,3/0.125} {\fill[red!80!black] (\x,\y) circle (2pt);}
+                \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (3.6,0) node[right]{$t$};
+                \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (0,1.125) node[above]{$N$};
+                \node[below, font=\footnotesize] at (0,0) {$0$};
+                \node[below, font=\footnotesize] at (1,0) {$T_{1/2}$};
+                \node[below, font=\footnotesize] at (2,0) {$2\,T_{1/2}$};
+                \node[below, font=\footnotesize] at (3,0) {$3\,T_{1/2}$};
+                \node[left, font=\footnotesize] at (0,1) {$N_0$};
+                \node[left, font=\footnotesize] at (0,0.5) {$N_0/2$};
+                \node[left, font=\footnotesize] at (0,0.25) {$N_0/4$};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{Links: exponentiële groei. Na elke verdubbelingstijd is er twee keer zoveel. Rechts: exponentiële daling. Na elke halveringstijd is er nog de helft.}
+    \label{fig:groei_daling}
+\end{figure}
+%---------------------------
+
+\begin{example}[foldable=true,title={Een bacteriecultuur}]\nl
+    Een cultuur start met $500$ bacteriën en verdubbelt elke $20$ minuten. Hoeveel bacteriën zijn er na $2{,}0$ uur?
+
+    \begin{solution}\nl
+        \underline{Gegevens:} $N_0 = 500$, $T_2 = 20\,\mathrm{min}$, $t = 2{,}0\,\mathrm{h} = 120\,\mathrm{min}$
+
+        \underline{Gevraagd:} $N$
+
+        \underline{Oplossing:}
+        \[
+            N = N_0 \cdot 2^{t/T_2} = 500 \cdot 2^{120\,\mathrm{min}/20\,\mathrm{min}} = 500 \cdot 2^{6} = \boxed{3{,}2 \cdot 10^{4}}
+        \]
+    \end{solution}
+\end{example}
+
+\begin{remark}[title={Op je rekenmachine}]\nl
+    Zet de volledige exponent tussen haakjes. Voor $500 \cdot 2^{120/20}$ typ je \texttt{500*2\textasciicircum(120/20)}. Zonder haakjes rekent het toestel eerst $2^{120}$ uit.
+\end{remark}
+
+\begin{question}
+    Een stof heeft een halveringstijd van $6$ uur. Welke uitdrukking geeft het deel dat na $15$ uur overblijft?
+
+    \begin{multipleChoice}
+        \choice{$\frac{1}{2} \cdot \frac{15}{6}$}
+        \choice[correct]{$\left(\frac{1}{2}\right)^{15/6}$}
+        \choice{$\left(\frac{1}{2}\right)^{6/15}$}
+        \choice{$\left(\frac{1}{2}\right)^{15}$}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        In $15$ uur passen $\frac{15}{6} = 2{,}5$ halveringstijden. Dat is de exponent van $\frac{1}{2}$. Er blijft $18\,\%$ over.
+    \end{solution}
+\end{question}
+
+\section{Het getal e}\label{sec:getal-e}
+In boeken en op je rekenmachine vind je ook machten van het getal $\mathrm{e} \approx 2{,}718$. Dat getal is handig in de wiskunde, omdat de functie $\mathrm{e}^{x}$ gelijk is aan haar eigen afgeleide.
+
+Elke exponentiële functie kan je met grondtal $\mathrm{e}$ schrijven. Een exponentiële daling wordt dan
+\[
+    N = N_0 \cdot \mathrm{e}^{-k \cdot t}
+\]
+Hoe groter de constante $k$, hoe sneller de daling. Dit is dezelfde kromme als bij het halveren, alleen anders opgeschreven. Het verband tussen $k$ en de halveringstijd vind je met een logaritme, zie~\verwijs[Logaritmen]{sec:onbekende-exponent}{appendix_exponentieel_logaritmen}.
+
+\begin{question}
+    Vul aan. De functie $N = N_0 \cdot \mathrm{e}^{-k \cdot t}$ met $k > 0$ beschrijft een exponentiële \wordChoice{\choice{groei}\choice[correct]{daling}}. Op $t = 0$ is $N$ gelijk aan \wordChoice{\choice{$0$}\choice[correct]{$N_0$}\choice{$\mathrm{e}$}}.
+
+    \begin{solution}\nl
+        Door het minteken wordt de exponent steeds negatiever en de macht steeds kleiner. Op $t = 0$ is $\mathrm{e}^{0} = 1$, dus $N = N_0$.
+    \end{solution}
+\end{question}
+
+\end{document}

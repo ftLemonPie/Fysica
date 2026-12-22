@@ -1,0 +1,312 @@
+\documentclass{ximera}
+%geschreven 22/12/26, herschreven 22/12/26 (enkel de tabel, zodat de pdf van dit onderdeel als één document te downloaden is)
+%gegevens: atoommassa's AME2020, voorkomen in de natuur IUPAC/CIAAW, halveringstijden en vervalwijzen ICRP-107 / NUBASE2020
+%(via de Python-pakketten periodictable en radioactivedecay). De rijen komen uit gen_nuclidetabel.py (projectbestanden, kernfysica):
+%nucliden toevoegen = lijst in het script aanvullen en de rijen opnieuw genereren.
+\title{Tabel met nucliden}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Atoommassa, voorkomen in de natuur, halveringstijd en verval van de nucliden die in deze cursus voorkomen.
+\end{abstract}
+\maketitle
+\label{app:gegevens_nucliden}
+
+\section{Tabel met nucliden}\label{sec:tabel-nucliden}
+De tabel geeft de gegevens van $184$ nucliden, per element gerangschikt volgens het atoomnummer $Z$. Gebruik in de oefeningen altijd deze waarden, tenzij de opgave andere geeft.
+\begin{itemize}
+    \item $A$ is het massagetal. Het aantal neutronen is $N = A - Z$. Een m achter $A$ duidt een aangeslagen kern aan.
+    \item De \textbf{massa} is de atoommassa: de massa van het neutrale atoom, met zijn elektronen, in atoommassa-eenheden.
+    \item \textbf{\% in de natuur}: het aandeel van die isotoop in het element zoals het in de natuur voorkomt.
+    \item \textbf{Verval}: $\alpha$ (alfaverval), $\beta^-$ (bèta-minverval), EV (elektronvangst), $\gamma$ (IT) (een aangeslagen kern zendt gammastraling uit). Vervalt een kern op meer manieren, dan staat tussen haakjes welk deel van de kernen op die manier vervalt. Manieren onder $1\,\%$ zijn weggelaten. Veel dochterkernen zenden na het verval ook gammastraling uit: dat staat niet in de tabel.
+    \item $\beta^+$/EV: een proton wordt een neutron, door bèta-plusverval of door elektronvangst. Een kern die $\beta^+$ kan uitzenden, kan altijd ook een elektron vangen. Welk deel op welke manier vervalt, verschilt per kern. De gebruikte gegevens (ICRP-107) nemen beide samen. Waar de verhouding gekend is (NUBASE2020), staan ze apart, zoals bij K-40, Mn-54 en Zn-65. Bij de kernen voor PET-scans (C-11, N-13, O-15, F-18) is het bijna altijd $\beta^+$.
+    \item Welke dochterkern na het verval ontstaat, bepaal je zelf met de behoudswetten.
+    \item Kr-92 en Xe-140 zijn splijtingsproducten met een halveringstijd van minder dan een minuut.
+\end{itemize}
+Gegevens: atoommassa's uit AME2020, voorkomen in de natuur volgens IUPAC, halveringstijden en verval uit NUBASE2020 en ICRP-107. Alle gegevens van elke kern vind je ook in de interactieve nuclidekaart NuDat 3.
+\begin{center}
+    \mylink{https://www.nndc.bnl.gov/nudat3/}{Link naar de interactieve nuclidekaart NuDat 3.}
+\end{center}
+
+\newpage
+\begin{center}
+    \scriptsize
+    \renewcommand{\arraystretch}{0.84}
+    \begin{tabular}{r l r r r l l}
+        \toprule
+        $Z$ & element & $A$ & massa ($\mathrm{u}$) & \% in natuur & halveringstijd & verval \\
+        \midrule
+        $1$ & H & $1$ & $1{,}007825$ & $99{,}99$ & stabiel &  \\
+         &  & $2$ & $2{,}014102$ & $0{,}0145$ & stabiel &  \\
+         &  & $3$ & $3{,}016049$ &  & $12{,}32$ jaar & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $2$ & He & $3$ & $3{,}016029$ & $0{,}0002$ & stabiel &  \\
+         &  & $4$ & $4{,}002603$ & $100$ & stabiel &  \\
+        \addlinespace[1.5pt]
+        $3$ & Li & $6$ & $6{,}015123$ & $4{,}85$ & stabiel &  \\
+         &  & $7$ & $7{,}016003$ & $95{,}15$ & stabiel &  \\
+        \addlinespace[1.5pt]
+        $4$ & Be & $7$ & $7{,}016929$ &  & $53{,}22$ d & EV \\
+         &  & $9$ & $9{,}012183$ & $100$ & stabiel &  \\
+         &  & $10$ & $10{,}013535$ &  & $1{,}51 \cdot 10^{6}$ jaar & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $5$ & B & $10$ & $10{,}012937$ & $19{,}65$ & stabiel &  \\
+         &  & $11$ & $11{,}009305$ & $80{,}35$ & stabiel &  \\
+        \addlinespace[1.5pt]
+        $6$ & C & $11$ & $11{,}011433$ &  & $20{,}39$ min & $\beta^+$/EV \\
+         &  & $12$ & $12{,}000000$ & $98{,}94$ & stabiel &  \\
+         &  & $13$ & $13{,}003355$ & $1{,}06$ & stabiel &  \\
+         &  & $14$ & $14{,}003242$ &  & $5{,}7 \cdot 10^{3}$ jaar & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $7$ & N & $13$ & $13{,}005739$ &  & $9{,}965$ min & $\beta^+$/EV \\
+         &  & $14$ & $14{,}003074$ & $99{,}63$ & stabiel &  \\
+         &  & $15$ & $15{,}000109$ & $0{,}3663$ & stabiel &  \\
+        \addlinespace[1.5pt]
+        $8$ & O & $15$ & $15{,}003066$ &  & $122{,}24$ s & $\beta^+$/EV \\
+         &  & $16$ & $15{,}994915$ & $99{,}76$ & stabiel &  \\
+         &  & $17$ & $16{,}999132$ & $0{,}03835$ & stabiel &  \\
+         &  & $18$ & $17{,}999160$ & $0{,}2045$ & stabiel &  \\
+        \addlinespace[1.5pt]
+        $9$ & F & $18$ & $18{,}000937$ &  & $109{,}77$ min & $\beta^+$/EV \\
+         &  & $19$ & $18{,}998403$ & $100$ & stabiel &  \\
+        \addlinespace[1.5pt]
+        $10$ & Ne & $20$ & $19{,}992440$ & $90{,}48$ & stabiel &  \\
+         &  & $21$ & $20{,}993847$ & $0{,}27$ & stabiel &  \\
+         &  & $22$ & $21{,}991385$ & $9{,}25$ & stabiel &  \\
+        \addlinespace[1.5pt]
+        $11$ & Na & $22$ & $21{,}994438$ &  & $2{,}6019$ jaar & $\beta^+$/EV \\
+         &  & $23$ & $22{,}989769$ & $100$ & stabiel &  \\
+         &  & $24$ & $23{,}990963$ &  & $14{,}959$ h & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $12$ & Mg & $24$ & $23{,}985042$ & $78{,}96$ & stabiel &  \\
+         &  & $25$ & $24{,}985837$ & $10{,}01$ & stabiel &  \\
+         &  & $26$ & $25{,}982593$ & $11{,}02$ & stabiel &  \\
+        \addlinespace[1.5pt]
+        $13$ & Al & $26$ & $25{,}986892$ &  & $7{,}17 \cdot 10^{5}$ jaar & $\beta^+$/EV \\
+         &  & $27$ & $26{,}981538$ & $100$ & stabiel &  \\
+        \addlinespace[1.5pt]
+        $14$ & Si & $28$ & $27{,}976927$ & $92{,}25$ & stabiel &  \\
+         &  & $29$ & $28{,}976495$ & $4{,}672$ & stabiel &  \\
+         &  & $30$ & $29{,}973770$ & $3{,}073$ & stabiel &  \\
+        \addlinespace[1.5pt]
+        $15$ & P & $31$ & $30{,}973762$ & $100$ & stabiel &  \\
+         &  & $32$ & $31{,}973908$ &  & $14{,}263$ d & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $16$ & S & $32$ & $31{,}972071$ & $94{,}86$ & stabiel &  \\
+         &  & $33$ & $32{,}971459$ & $0{,}763$ & stabiel &  \\
+         &  & $34$ & $33{,}967867$ & $4{,}365$ & stabiel &  \\
+         &  & $35$ & $34{,}969032$ &  & $87{,}51$ d & $\beta^-$ \\
+         &  & $36$ & $35{,}967081$ & $0{,}0158$ & stabiel &  \\
+        \addlinespace[1.5pt]
+        $17$ & Cl & $35$ & $34{,}968853$ & $75{,}8$ & stabiel &  \\
+         &  & $36$ & $35{,}968307$ &  & $3{,}01 \cdot 10^{5}$ jaar & $\beta^-$ ($98{,}1\,\%$), $\beta^+$/EV ($1{,}9\,\%$) \\
+         &  & $37$ & $36{,}965903$ & $24{,}2$ & stabiel &  \\
+        \addlinespace[1.5pt]
+        $18$ & Ar & $36$ & $35{,}967545$ & $0{,}3336$ & stabiel &  \\
+         &  & $38$ & $37{,}962732$ & $0{,}06289$ & stabiel &  \\
+         &  & $39$ & $38{,}964313$ &  & $269$ jaar & $\beta^-$ \\
+         &  & $40$ & $39{,}962383$ & $99{,}6$ & stabiel &  \\
+         &  & $41$ & $40{,}964501$ &  & $109{,}61$ min & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $19$ & K & $39$ & $38{,}963706$ & $93{,}26$ & stabiel &  \\
+         &  & $40$ & $39{,}963998$ & $0{,}0117$ & $1{,}251 \cdot 10^{9}$ jaar & $\beta^-$ ($89{,}1\,\%$), EV ($10{,}9\,\%$) \\
+         &  & $41$ & $40{,}961825$ & $6{,}73$ & stabiel &  \\
+         &  & $42$ & $41{,}962402$ &  & $12{,}36$ h & $\beta^-$ \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+\newpage
+
+\begin{center}
+    \scriptsize
+    \renewcommand{\arraystretch}{0.84}
+    \begin{tabular}{r l r r r l l}
+        \toprule
+        $Z$ & element & $A$ & massa ($\mathrm{u}$) & \% in natuur & halveringstijd & verval \\
+        \midrule
+        $20$ & Ca & $40$ & $39{,}962591$ & $96{,}94$ & stabiel &  \\
+         &  & $41$ & $40{,}962278$ &  & $1{,}02 \cdot 10^{5}$ jaar & EV \\
+         &  & $42$ & $41{,}958618$ & $0{,}647$ & stabiel &  \\
+         &  & $43$ & $42{,}958766$ & $0{,}135$ & stabiel &  \\
+         &  & $44$ & $43{,}955481$ & $2{,}086$ & stabiel &  \\
+         &  & $45$ & $44{,}956186$ &  & $162{,}67$ d & $\beta^-$ \\
+         &  & $46$ & $45{,}953688$ & $0{,}004$ & stabiel &  \\
+         &  & $48$ & $47{,}952523$ & $0{,}187$ & stabiel &  \\
+        \addlinespace[1.5pt]
+        $24$ & Cr & $51$ & $50{,}944765$ &  & $27{,}7025$ d & EV \\
+        \addlinespace[1.5pt]
+        $25$ & Mn & $54$ & $53{,}940356$ &  & $312{,}12$ d & EV \\
+         &  & $55$ & $54{,}938043$ & $100$ & stabiel &  \\
+        \addlinespace[1.5pt]
+        $26$ & Fe & $54$ & $53{,}939608$ & $5{,}845$ & stabiel &  \\
+         &  & $55$ & $54{,}938291$ &  & $2{,}737$ jaar & EV \\
+         &  & $56$ & $55{,}934936$ & $91{,}75$ & stabiel &  \\
+         &  & $57$ & $56{,}935392$ & $2{,}119$ & stabiel &  \\
+         &  & $58$ & $57{,}933274$ & $0{,}282$ & stabiel &  \\
+         &  & $59$ & $58{,}934874$ &  & $44{,}495$ d & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $27$ & Co & $57$ & $56{,}936290$ &  & $271{,}74$ d & EV \\
+         &  & $59$ & $58{,}933194$ & $100$ & stabiel &  \\
+         &  & $60$ & $59{,}933816$ &  & $5{,}2713$ jaar & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $28$ & Ni & $58$ & $57{,}935342$ & $68{,}08$ & stabiel &  \\
+         &  & $60$ & $59{,}930785$ & $26{,}22$ & stabiel &  \\
+         &  & $62$ & $61{,}928345$ & $3{,}635$ & stabiel &  \\
+         &  & $63$ & $62{,}929669$ &  & $100{,}1$ jaar & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $29$ & Cu & $63$ & $62{,}929597$ & $69{,}15$ & stabiel &  \\
+         &  & $64$ & $63{,}929764$ &  & $12{,}7$ h & $\beta^+$/EV ($61\,\%$), $\beta^-$ ($39\,\%$) \\
+         &  & $65$ & $64{,}927790$ & $30{,}85$ & stabiel &  \\
+        \addlinespace[1.5pt]
+        $30$ & Zn & $64$ & $63{,}929142$ & $49{,}17$ & stabiel &  \\
+         &  & $65$ & $64{,}929241$ &  & $244{,}06$ d & EV ($98{,}6\,\%$), $\beta^+$ ($1{,}4\,\%$) \\
+        \addlinespace[1.5pt]
+        $31$ & Ga & $67$ & $66{,}928202$ &  & $3{,}2612$ d & EV \\
+         &  & $68$ & $67{,}927980$ &  & $67{,}71$ min & $\beta^+$/EV \\
+        \addlinespace[1.5pt]
+        $32$ & Ge & $68$ & $67{,}928095$ &  & $270{,}95$ d & EV \\
+        \addlinespace[1.5pt]
+        $36$ & Kr & $84$ & $83{,}911498$ & $56{,}99$ & stabiel &  \\
+         &  & $85$ & $84{,}912527$ &  & $10{,}756$ jaar & $\beta^-$ \\
+         &  & $92$ & $91{,}926173$ &  & $< 1$ min & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $37$ & Rb & $85$ & $84{,}911790$ & $72{,}17$ & stabiel &  \\
+         &  & $87$ & $86{,}909181$ & $27{,}83$ & $4{,}923 \cdot 10^{10}$ jaar & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $38$ & Sr & $88$ & $87{,}905612$ & $82{,}58$ & stabiel &  \\
+         &  & $89$ & $88{,}907451$ &  & $50{,}53$ d & $\beta^-$ \\
+         &  & $90$ & $89{,}907728$ &  & $28{,}79$ jaar & $\beta^-$ \\
+         &  & $94$ & $93{,}915356$ &  & $75{,}3$ s & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $39$ & Y & $89$ & $88{,}905838$ & $100$ & stabiel &  \\
+         &  & $90$ & $89{,}907142$ &  & $64{,}1$ h & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $40$ & Zr & $90$ & $89{,}904699$ & $51{,}45$ & stabiel &  \\
+        \addlinespace[1.5pt]
+        $42$ & Mo & $98$ & $97{,}905404$ & $24{,}29$ & stabiel &  \\
+         &  & $99$ & $98{,}907707$ &  & $65{,}94$ h & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $43$ & Tc & $99$ & $98{,}906250$ &  & $2{,}111 \cdot 10^{5}$ jaar & $\beta^-$ \\
+         &  & $99\mathrm{{m}}$ &  &  & $6{,}015$ h & $\gamma$ (IT) \\
+        \addlinespace[1.5pt]
+        $44$ & Ru & $99$ & $98{,}905930$ & $12{,}76$ & stabiel &  \\
+        \addlinespace[1.5pt]
+        $49$ & In & $111$ & $110{,}905107$ &  & $2{,}8047$ d & EV \\
+        \addlinespace[1.5pt]
+        $53$ & I & $123$ & $122{,}905590$ &  & $13{,}27$ h & EV \\
+         &  & $125$ & $124{,}904631$ &  & $59{,}4$ d & EV \\
+         &  & $127$ & $126{,}904473$ & $100$ & stabiel &  \\
+         &  & $129$ & $128{,}904984$ &  & $1{,}57 \cdot 10^{7}$ jaar & $\beta^-$ \\
+         &  & $131$ & $130{,}906126$ &  & $8{,}0207$ d & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $54$ & Xe & $129$ & $128{,}904781$ & $26{,}4$ & stabiel &  \\
+         &  & $131$ & $130{,}905084$ & $21{,}23$ & stabiel &  \\
+         &  & $133$ & $132{,}905911$ &  & $5{,}243$ d & $\beta^-$ \\
+         &  & $135$ & $134{,}907231$ &  & $9{,}14$ h & $\beta^-$ \\
+         &  & $140$ & $139{,}921646$ &  & $< 1$ min & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $55$ & Cs & $133$ & $132{,}905452$ & $100$ & stabiel &  \\
+         &  & $134$ & $133{,}906719$ &  & $2{,}0648$ jaar & $\beta^-$ \\
+         &  & $137$ & $136{,}907089$ &  & $30{,}1671$ jaar & $\beta^-$ \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+\newpage
+
+\begin{center}
+    \scriptsize
+    \renewcommand{\arraystretch}{0.84}
+    \begin{tabular}{r l r r r l l}
+        \toprule
+        $Z$ & element & $A$ & massa ($\mathrm{u}$) & \% in natuur & halveringstijd & verval \\
+        \midrule
+        $56$ & Ba & $137$ & $136{,}905827$ & $11{,}23$ & stabiel &  \\
+         &  & $138$ & $137{,}905247$ & $71{,}7$ & stabiel &  \\
+         &  & $141$ & $140{,}914404$ &  & $18{,}27$ min & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $57$ & La & $139$ & $138{,}906363$ & $99{,}91$ & stabiel &  \\
+         &  & $141$ & $140{,}910971$ &  & $3{,}92$ h & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $71$ & Lu & $177$ & $176{,}943764$ &  & $6{,}647$ d & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $77$ & Ir & $192$ & $191{,}962602$ &  & $73{,}827$ d & $\beta^-$ ($95{,}1\,\%$), EV ($4{,}9\,\%$) \\
+        \addlinespace[1.5pt]
+        $81$ & Tl & $201$ & $200{,}970820$ &  & $72{,}912$ h & EV \\
+         &  & $207$ & $206{,}977419$ &  & $4{,}77$ min & $\beta^-$ \\
+         &  & $208$ & $207{,}982018$ &  & $3{,}053$ min & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $82$ & Pb & $204$ & $203{,}973043$ & $1{,}4$ & stabiel &  \\
+         &  & $206$ & $205{,}974465$ & $24{,}1$ & stabiel &  \\
+         &  & $207$ & $206{,}975897$ & $22{,}1$ & stabiel &  \\
+         &  & $208$ & $207{,}976652$ & $52{,}4$ & stabiel &  \\
+         &  & $210$ & $209{,}984188$ &  & $22{,}2$ jaar & $\beta^-$ \\
+         &  & $211$ & $210{,}988735$ &  & $36{,}1$ min & $\beta^-$ \\
+         &  & $212$ & $211{,}991896$ &  & $10{,}64$ h & $\beta^-$ \\
+         &  & $214$ & $213{,}999804$ &  & $26{,}8$ min & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $83$ & Bi & $209$ & $208{,}980399$ & $100$ & stabiel &  \\
+         &  & $210$ & $209{,}984120$ &  & $5{,}013$ d & $\beta^-$ \\
+         &  & $211$ & $210{,}987269$ &  & $2{,}14$ min & $\alpha$ \\
+         &  & $212$ & $211{,}991285$ &  & $60{,}55$ min & $\beta^-$ ($64{,}1\,\%$), $\alpha$ ($35{,}9\,\%$) \\
+         &  & $214$ & $213{,}998711$ &  & $19{,}9$ min & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $84$ & Po & $210$ & $209{,}982874$ &  & $138{,}376$ d & $\alpha$ \\
+         &  & $211$ & $210{,}986653$ &  & $0{,}516$ s & $\alpha$ \\
+         &  & $212$ & $211{,}988868$ &  & $2{,}99 \cdot 10^{-7}$ s & $\alpha$ \\
+         &  & $214$ & $213{,}995201$ &  & $1{,}643 \cdot 10^{-4}$ s & $\alpha$ \\
+         &  & $215$ & $214{,}999418$ &  & $1{,}781 \cdot 10^{-3}$ s & $\alpha$ \\
+         &  & $216$ & $216{,}001913$ &  & $0{,}145$ s & $\alpha$ \\
+         &  & $218$ & $218{,}008971$ &  & $3{,}1$ min & $\alpha$ \\
+        \addlinespace[1.5pt]
+        $86$ & Rn & $219$ & $219{,}009479$ &  & $3{,}96$ s & $\alpha$ \\
+         &  & $220$ & $220{,}011392$ &  & $55{,}6$ s & $\alpha$ \\
+         &  & $222$ & $222{,}017576$ &  & $3{,}8235$ d & $\alpha$ \\
+        \addlinespace[1.5pt]
+        $87$ & Fr & $223$ & $223{,}019734$ &  & $22$ min & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $88$ & Ra & $223$ & $223{,}018501$ &  & $11{,}43$ d & $\alpha$ \\
+         &  & $224$ & $224{,}020210$ &  & $3{,}66$ d & $\alpha$ \\
+         &  & $226$ & $226{,}025408$ &  & $1600$ jaar & $\alpha$ \\
+         &  & $228$ & $228{,}031069$ &  & $5{,}75$ jaar & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $89$ & Ac & $227$ & $227{,}027751$ &  & $21{,}772$ jaar & $\beta^-$ ($98{,}6\,\%$), $\alpha$ ($1{,}4\,\%$) \\
+         &  & $228$ & $228{,}031020$ &  & $6{,}15$ h & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $90$ & Th & $227$ & $227{,}027703$ &  & $18{,}68$ d & $\alpha$ \\
+         &  & $228$ & $228{,}028740$ &  & $1{,}9116$ jaar & $\alpha$ \\
+         &  & $230$ & $230{,}033132$ &  & $7{,}538 \cdot 10^{4}$ jaar & $\alpha$ \\
+         &  & $231$ & $231{,}036303$ &  & $25{,}52$ h & $\beta^-$ \\
+         &  & $232$ & $232{,}038054$ & $99{,}98$ & $1{,}405 \cdot 10^{10}$ jaar & $\alpha$ \\
+         &  & $234$ & $234{,}043600$ &  & $24{,}1$ d & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $91$ & Pa & $231$ & $231{,}035883$ &  & $3{,}276 \cdot 10^{4}$ jaar & $\alpha$ \\
+         &  & $234$ & $234{,}043306$ &  & $6{,}7$ h & $\beta^-$ \\
+         &  & $234\mathrm{{m}}$ &  &  & $1{,}17$ min & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $92$ & U & $233$ & $233{,}039634$ &  & $1{,}592 \cdot 10^{5}$ jaar & $\alpha$ \\
+         &  & $234$ & $234{,}040950$ & $0{,}0054$ & $2{,}455 \cdot 10^{5}$ jaar & $\alpha$ \\
+         &  & $235$ & $235{,}043928$ & $0{,}7204$ & $7{,}04 \cdot 10^{8}$ jaar & $\alpha$ \\
+         &  & $236$ & $236{,}045566$ &  & $2{,}342 \cdot 10^{7}$ jaar & $\alpha$ \\
+         &  & $238$ & $238{,}050787$ & $99{,}27$ & $4{,}468 \cdot 10^{9}$ jaar & $\alpha$ \\
+         &  & $239$ & $239{,}054292$ &  & $23{,}45$ min & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $93$ & Np & $237$ & $237{,}048172$ &  & $2{,}144 \cdot 10^{6}$ jaar & $\alpha$ \\
+         &  & $239$ & $239{,}052938$ &  & $2{,}3565$ d & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $94$ & Pu & $238$ & $238{,}049558$ &  & $87{,}7$ jaar & $\alpha$ \\
+         &  & $239$ & $239{,}052162$ &  & $2{,}411 \cdot 10^{4}$ jaar & $\alpha$ \\
+         &  & $240$ & $240{,}053812$ &  & $6564$ jaar & $\alpha$ \\
+         &  & $241$ & $241{,}056850$ &  & $14{,}35$ jaar & $\beta^-$ \\
+        \addlinespace[1.5pt]
+        $95$ & Am & $241$ & $241{,}056827$ &  & $432{,}2$ jaar & $\alpha$ \\
+        \addlinespace[1.5pt]
+        $98$ & Cf & $252$ & $252{,}081626$ &  & $2{,}645$ jaar & $\alpha$ ($96{,}9\,\%$), splijting ($3{,}1\,\%$) \\
+        \bottomrule
+    \end{tabular}
+\end{center}
+
+
+\end{document}

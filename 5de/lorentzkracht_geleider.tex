@@ -1,0 +1,322 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{De lorentzkracht op een stroomvoerende geleider}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Een proef met een stroomvoerende draad in een magnetisch veld, de richting en de zin van de lorentzkracht (pistoolregel), de grootte van de kracht en de definitie van de tesla. Toepassing: de luidspreker.
+\end{abstract}
+\maketitle
+\label{ond:lorentzkracht_geleider}
+
+\section{Een proef: de stroomschommel}\label{sec:proef-lorentzkracht}
+Hang een kort horizontaal staafje aan twee soepele draden op, zodat het tussen de benen van een U-magneet hangt. Het staafje kan vrij heen en weer schommelen. Zolang er geen stroom loopt, gebeurt er niets: het staafje is niet magnetisch en wordt niet aangetrokken. Sluit je de stroomkring, dan zwaait het staafje uit, de magneet in of eruit. Keer je de stroomzin om, of draai je de magneet om, dan zwaait het staafje naar de andere kant. Figuur~\ref{fig:proef_lorentzkracht} toont de proef in een vooraanzicht.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            % (a) zijaanzicht van de schommel
+            \begin{scope}
+                \draw[line width=1.5pt, gray!70!black] (-1.6,3.2) -- (1.6,3.2);
+                \draw[gray!70!black, line width=0.6pt] (-0.7,3.2) -- (-1.0,0.75) (0.7,3.2) -- (0.4,0.75);
+                \draw[gray!50, dashed, line width=0.6pt] (-0.7,3.2) -- (-0.7,0.75) (0.7,3.2) -- (0.7,0.75);
+                \fill[gray!30] (-1.6,-0.4) rectangle (1.6,0.4);
+                \draw[line width=0.6pt] (-1.6,-0.4) rectangle (1.6,0.4);
+                \node[font=\small] at (0,0) {U-magneet};
+                \draw[line width=2pt, red!60!black] (-1.05,0.75) -- (0.45,0.75);
+                \draw[kracht] (-1.15,1.1) -- ++(-0.9,0) node[left]{$\vec{F}_L$};
+                \node at (0,-1.0) {(a)};
+            \end{scope}
+            % (b) doorsnede tussen de polen
+            \begin{scope}[xshift=5.5cm]
+                \fill[red!75!black] (-1.4,1.6) rectangle (1.4,2.2);
+                \node[white, font=\bfseries\small] at (0,1.9) {N};
+                \fill[gray!30] (-1.4,-0.6) rectangle (1.4,0);
+                \draw[line width=0.6pt] (-1.4,-0.6) rectangle (1.4,0) (-1.4,1.6) rectangle (1.4,2.2);
+                \node[font=\bfseries\small] at (0,-0.3) {Z};
+                \foreach \x in {-1.2,-0.6,0.6,1.2}{\draw[Mveldlijn] (\x,1.6) -- (\x,0);}
+                \node[teal!100!black, right] at (1.4,0.8) {$\vec{B}$};
+                \stroomin{draad}{0,0.8}
+                \node[above right] at (draad.north east) {$I$};
+                \draw[kracht] (draad.west) -- ++(-0.8,0) node[below=2pt, fill=white, inner sep=1pt]{$\vec{F}_L$};
+                \node at (0,-1.0) {(b)};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{De stroomschommel. (a) Loopt er stroom door het staafje, dan zwaait het uit (de stippellijnen tonen de rustpositie). (b) Doorsnede tussen de polen: het veld wijst van N naar Z, de stroom loopt in het blad en de kracht wijst naar links, loodrecht op de stroom en op het veld.}
+    \label{fig:proef_lorentzkracht}
+\end{figure}
+%---------------------------
+
+\begin{proposition}[foldable=true,title={Besluit uit de proef}]\nl
+    Een \textbf{magnetisch veld} oefent een \textbf{kracht} uit op een \textbf{stroomvoerende geleider}. Die kracht noemen we de \textbf{lorentzkracht} $\vec{F}_L$. De zin van de kracht hangt af van de zin van de stroom en van de zin van het magnetisch veld.
+\end{proposition}
+
+Dit is het omgekeerde van de proef van Oersted, zie~\verwijs[De proef van Oersted]{sec:veld-rechte-geleider}{magnetisme_rechte_geleider}: daar oefende een stroom een kracht uit op een magneet (de kompasnaald), hier oefent een magneet een kracht uit op een stroom.
+
+\begin{remark}[expandable=true,title={Extra: twee betekenissen van het woord lorentzkracht}]\nl
+    In Vlaamse handboeken heet de kracht van een magnetisch veld op een stroom of op een bewegende lading meestal de lorentzkracht. Internationaal bedoelt men met de lorentzkracht vaak de \textbf{totale} elektromagnetische kracht op een lading: de som van de elektrische kracht (zie het hoofdstuk over het elektrisch veld) en de magnetische kracht uit dit hoofdstuk. In deze cursus gebruiken we lorentzkracht voor de magnetische kracht alleen.
+\end{remark}
+
+\section{Richting en zin van de lorentzkracht}\label{sec:zin-lorentzkracht}
+Uit veel proeven zoals die van figuur~\ref{fig:proef_lorentzkracht} volgt een vaste regel voor de richting van de kracht.
+
+\begin{proposition}[foldable=true,title={Richting van de lorentzkracht}]\nl
+    De lorentzkracht op een stroomvoerende geleider staat \textbf{loodrecht op de stroom} en \textbf{loodrecht op het magnetisch veld}.
+\end{proposition}
+
+De zin vind je met je rechterhand. Houd ze zoals een pistool: de duim omhoog, de wijsvinger vooruit en de middenvinger opzij, zodat de drie vingers loodrecht op elkaar staan, zie figuur~\ref{fig:pistoolregel}.
+
+\begin{proposition}[foldable=true,title={Pistoolregel}]\nl
+    Houd je \textbf{rechterhand} als een pistool, met de duim, de wijsvinger en de middenvinger loodrecht op elkaar.
+    \begin{itemize}
+        \item De \textbf{wijsvinger} wijst in de zin van de (conventionele) \textbf{stroom} $I$.
+        \item De \textbf{middenvinger} wijst in de zin van het \textbf{magnetisch veld} $\vec{B}$.
+        \item De \textbf{duim} geeft dan de zin van de \textbf{lorentzkracht} $\vec{F}_L$.
+    \end{itemize}
+\end{proposition}
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \coordinate (O) at (0,0);
+            \draw[stroom] (O) -- (2.6,0) node[right]{wijsvinger: stroom $I$};
+            \draw[Mvector] (O) -- (1.3,1.0) node[above right]{middenvinger: $\vec{B}$};
+            \draw[kracht] (O) -- (0,2.2) node[above]{duim: $\vec{F}_L$};
+            \fill (O) circle (0.6mm);
+            \draw[gray!60] (0.35,0) -- (0.35,0.35) -- (0,0.35);
+        \end{tikzpicture}
+    \end{center}
+    \caption{De pistoolregel met de rechterhand. Stroom, magnetisch veld en kracht staan loodrecht op elkaar. Het veld wijst hier schuin naar achteren, in het blad.}
+    \label{fig:pistoolregel}
+\end{figure}
+%---------------------------
+
+\begin{remark}[expandable=true,title={Niet verwarren met de rechterhandregel voor het veld}]\nl
+    In het vorige hoofdstuk gebruikte je ook je rechterhand, om de zin van het \textbf{magnetisch veld} rond een stroom te vinden, zie~\verwijs[Veldlijnen bij een rechte stroomvoerende geleider]{sec:veldlijnen-rechte-geleider}{magnetisme_rechte_geleider}. Die regel geeft het veld dat een stroom \textbf{maakt}. De pistoolregel geeft de \textbf{kracht} die een stroom \textbf{ondervindt} in het veld van een andere bron, zoals een magneet.
+\end{remark}
+
+In een tekening staat het magnetisch veld vaak loodrecht op het blad. Een veld \textbf{uit het blad} tekenen we met puntjes \tikz[baseline=-0.6ex]{\node[velduit] at (0,0) {};}, een veld \textbf{in het blad} met kruisjes \tikz[baseline=-0.6ex]{\node[veldin] at (0,0) {};}, net zoals bij een stroom loodrecht op het blad. Figuur~\ref{fig:lorentzkracht_bovenaanzicht} toont twee voorbeelden.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            % (a) stroom naar rechts, veld in het blad
+            \begin{scope}
+                \veldraster{in}{0}{0}{3.6}{2.4}
+                \draw[line width=1.5pt, gray!70!black] (-0.4,0.9) -- (4.0,0.9);
+                \draw[stroom] (0.1,0.9) -- (1.1,0.9) node[below=1pt, fill=white, inner sep=1pt]{$I$};
+                \draw[kracht] (2.1,0.9) -- ++(0,1.3) node[above=1pt, fill=white, inner sep=1pt]{$\vec{F}_L$};
+                \node at (1.8,-0.6) {(a)};
+            \end{scope}
+            % (b) stroom naar links, veld in het blad
+            \begin{scope}[xshift=5.4cm]
+                \veldraster{in}{0}{0}{3.6}{2.4}
+                \draw[line width=1.5pt, gray!70!black] (-0.4,1.5) -- (4.0,1.5);
+                \draw[stroom] (3.5,1.5) -- (2.5,1.5) node[above=1pt, fill=white, inner sep=1pt]{$I$};
+                \draw[kracht] (1.5,1.5) -- ++(0,-1.3) node[below=1pt, fill=white, inner sep=1pt]{$\vec{F}_L$};
+                \node at (1.8,-0.6) {(b)};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{Een draad in een homogeen magnetisch veld dat in het blad wijst. (a) De stroom loopt naar rechts: de kracht wijst naar boven. (b) De stroom loopt naar links: de kracht wijst naar onder.}
+    \label{fig:lorentzkracht_bovenaanzicht}
+\end{figure}
+%---------------------------
+
+Controleer figuur~\ref{fig:lorentzkracht_bovenaanzicht}(a) met je rechterhand: wijsvinger naar rechts, middenvinger in het blad (van je weg). Je duim wijst dan naar boven.
+
+\begin{question}
+    Een horizontale draad ligt in een magnetisch veld dat \textbf{uit het blad} wijst. De stroom loopt naar rechts. In welke zin wijst de lorentzkracht op de draad?
+
+    \begin{multipleChoice}
+        \choice{naar boven in het blad}
+        \choice[correct]{naar onder in het blad}
+        \choice{naar rechts, in de zin van de stroom}
+        \choice{uit het blad, in de zin van het veld}
+    \end{multipleChoice}
+
+    \begin{hint}
+        Vergelijk met figuur~\ref{fig:lorentzkracht_bovenaanzicht}(a). Wat verandert er als het veld omkeert?
+    \end{hint}
+
+    \begin{solution}\nl
+        Wijsvinger naar rechts (stroom), middenvinger naar je toe (veld uit het blad): je duim wijst naar onder. De kracht staat altijd loodrecht op de stroom en op het veld, dus nooit in de zin van de stroom of van het veld. Ten opzichte van figuur~\ref{fig:lorentzkracht_bovenaanzicht}(a) is enkel het veld omgekeerd, dus ook de kracht keert om.
+    \end{solution}
+\end{question}
+
+\section{Grootte van de lorentzkracht}\label{sec:grootte-lorentzkracht-geleider}
+Met een gevoelige krachtmeter (of een elektronische balans waarop de magneet staat) kan je de grootte van de kracht meten. Je vindt dat de kracht recht evenredig is met
+\begin{itemize}
+    \item de grootte $B$ van het magnetisch veld
+    \item de stroomsterkte $I$
+    \item de lengte $\ell$ van het stuk draad dat zich in het veld bevindt.
+\end{itemize}
+De kracht hangt ook af van de hoek $\alpha$ tussen de draad (de stroomzin) en het veld, zie figuur~\ref{fig:hoek_draad_veld}. Staat de draad loodrecht op het veld, dan is de kracht het grootst. Ligt de draad evenwijdig met het veld, dan is er geen kracht.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \foreach \y in {0,0.7,1.4,2.1}{\draw[Mveldlijn] (0,\y) -- (5,\y);}
+            \node[teal!100!black, right] at (5,1.05) {$\vec{B}$};
+            \draw[line width=1.5pt, gray!70!black] (1.0,0.35) -- ++(30:3.2) coordinate (eind);
+            \draw[stroom] (1.5,0.64) -- ++(30:0.9) node[above left=1pt, fill=white, inner sep=1pt]{$I$};
+            \draw[black!60] (1.0,0.35) ++(0:0.8) arc (0:30:0.8);
+            \node[fill=white, inner sep=1pt] at ($(1.0,0.35)+(15:1.15)$) {$\alpha$};
+            \draw[black!60, dashed] (1.0,0.35) -- ++(0:1.4);
+            \node[text=blue!100!black, fill=white, inner sep=1pt] (F) at ($(1.0,0.35)+(30:2.2)$) {$\otimes$};
+            \node[right=2pt, text=blue!100!black, fill=white, inner sep=1pt] at (F.south east) {$\vec{F}_L$};
+        \end{tikzpicture}
+    \end{center}
+    \caption{Een draad die een hoek $\alpha$ maakt met de veldlijnen. Enkel de stand van de draad ten opzichte van het veld telt. Hier wijst de lorentzkracht in het blad.}
+    \label{fig:hoek_draad_veld}
+\end{figure}
+%---------------------------
+
+\begin{proposition}[foldable=true,title={Lorentzkracht op een stroomvoerende rechte geleider}]\nl
+    Een rechte geleider met lengte $\ell$, waardoor een stroom $I$ loopt, in een homogeen magnetisch veld $B$ ondervindt een lorentzkracht met grootte
+    \begin{equation}\label{eq:F_L_geleider}
+        F_L = B \cdot I \cdot \ell \cdot \sin\alpha
+    \end{equation}
+    met $\alpha$ de hoek tussen de stroomzin en het magnetisch veld.
+    \begin{itemize}
+        \item Draad \textbf{loodrecht} op het veld ($\alpha = 90^\circ$, $\sin\alpha = 1$): $F_L = B \cdot I \cdot \ell$, de grootst mogelijke kracht.
+        \item Draad \textbf{evenwijdig} met het veld ($\alpha = 0^\circ$ of $180^\circ$, $\sin\alpha = 0$): $F_L = 0$.
+    \end{itemize}
+\end{proposition}
+
+Met deze formule kunnen we nu ook de eenheid van het magnetisch veld vastleggen, zoals beloofd in~\verwijs[De magnetische veldvector]{sec:magnetisch-veld}{magnetisme_veld}.
+
+\begin{definition}[foldable=true,title={De tesla}]\nl
+    Uit vergelijking~\eqref{eq:F_L_geleider} met $\alpha = 90^\circ$ volgt $B = \dfrac{F_L}{I \cdot \ell}$. Een magnetisch veld van \textbf{1 tesla} oefent een kracht van $1\,\mathrm{N}$ uit op een draad van $1\,\mathrm{m}$ die loodrecht op het veld staat en waardoor een stroom van $1\,\mathrm{A}$ loopt:
+    \[ 1\,\mathrm{T} = 1\,\frac{\mathrm{N}}{\mathrm{A \cdot m}} \]
+\end{definition}
+
+%---------------------------
+\begin{example}[foldable=true,title={Bovenleiding van een tram}]\nl
+    Een horizontale bovenleiding van een tram loopt van west naar oost. Er loopt een stroom van $450\,\mathrm{A}$ naar het oosten. De horizontale component van het aardmagnetisch veld is $19\,\mathrm{\mu T}$ en wijst naar het noorden. Bereken de lorentzkracht op een stuk leiding van $50\,\mathrm{m}$ en bepaal de zin.
+
+    \begin{remark}[title={Denkstap}]\nl
+        De leiding loopt oost-west en het veld noord-zuid: de leiding staat loodrecht op het veld, dus $\sin\alpha = 1$. Het aardveld is heel zwak. Verwacht je een kracht die je merkt in vergelijking met het gewicht van de leiding?
+    \end{remark}
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & I = 450\,\mathrm{A} & & \ell = 50\,\mathrm{m} & & B = 19\,\mathrm{\mu T} = 1{,}9 \cdot 10^{-5}\,\mathrm{T} & & \alpha = 90^\circ
+        \end{align*}
+
+        \underline{Gevraagd:} $F_L$ en de zin van $\vec{F}_L$
+
+        \underline{Oplossing:} We gebruiken de lorentzkracht op een rechte geleider, vergelijking~\eqref{eq:F_L_geleider}.
+        \begin{align*}
+            F_L &= B \cdot I \cdot \ell \cdot \sin\alpha = 1{,}9 \cdot 10^{-5}\,\mathrm{T} \cdot 450\,\mathrm{A} \cdot 50\,\mathrm{m} \cdot \sin 90^\circ = \boxed{4{,}3 \cdot 10^{-1}\,\mathrm{N}}
+        \end{align*}
+        Voor de zin gebruiken we de pistoolregel: wijsvinger naar het oosten (stroom), middenvinger naar het noorden (veld). De duim wijst dan \textbf{omhoog}. Een kracht van $0{,}43\,\mathrm{N}$ op een leiding van $50\,\mathrm{m}$ is verwaarloosbaar klein ten opzichte van haar gewicht.
+    \end{solution}
+\end{example}
+%---------------------------
+
+%---------------------------
+\begin{example}[foldable=true,title={Schuine draad tussen de polen van een magneet}]\nl
+    Tussen de polen van een sterke magneet is het veld homogeen en $0{,}25\,\mathrm{T}$ groot. Een draad van $4{,}0\,\mathrm{cm}$ ligt volledig in dat veld en maakt een hoek van $30^\circ$ met de veldlijnen. Door de draad loopt een stroom van $3{,}0\,\mathrm{A}$. Bereken de lorentzkracht op de draad.
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & B = 0{,}25\,\mathrm{T} & & I = 3{,}0\,\mathrm{A} & & \ell = 4{,}0\,\mathrm{cm} = 4{,}0 \cdot 10^{-2}\,\mathrm{m} & & \alpha = 30^\circ
+        \end{align*}
+
+        \underline{Gevraagd:} $F_L$
+
+        \underline{Oplossing:} De draad staat schuin op het veld, dus houden we rekening met $\sin\alpha$ in vergelijking~\eqref{eq:F_L_geleider}.
+        \begin{align*}
+            F_L &= B \cdot I \cdot \ell \cdot \sin\alpha = 0{,}25\,\mathrm{T} \cdot 3{,}0\,\mathrm{A} \cdot 4{,}0 \cdot 10^{-2}\,\mathrm{m} \cdot \sin 30^\circ = \boxed{1{,}5 \cdot 10^{-2}\,\mathrm{N}}
+        \end{align*}
+        Stond de draad loodrecht op het veld, dan was de kracht twee keer zo groot, want $\sin 30^\circ = 0{,}5$.
+    \end{solution}
+\end{example}
+%---------------------------
+
+\begin{question}
+    Een draad staat loodrecht op een homogeen magnetisch veld en ondervindt een lorentzkracht $F$. Je verdubbelt de stroom en draait de draad zodat hij evenwijdig met het veld ligt. Hoe groot is de kracht nu?
+
+    \begin{multipleChoice}
+        \choice{$2F$}
+        \choice{$F$}
+        \choice{$F/2$}
+        \choice[correct]{$0$}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Een draad evenwijdig met het veld ondervindt geen kracht: $\sin 0^\circ = 0$. Daaraan verandert een grotere stroom niets.
+    \end{solution}
+\end{question}
+
+\section{Toepassing: de luidspreker}\label{sec:luidspreker}
+In een luidspreker zit een sterke permanente magneet met een smalle ringvormige spleet. In die spleet hangt een spoeltje dat vastzit aan een kegelvormig membraan, zie figuur~\ref{fig:luidspreker}. Het magnetisch veld in de spleet wijst overal naar buiten, weg van de as.
+
+Loopt er stroom door het spoeltje, dan ondervindt elk stukje draad een lorentzkracht. Met de pistoolregel vind je dat al die krachten langs de as van de luidspreker wijzen: het spoeltje en het membraan worden naar voren of naar achteren geduwd. Het muzieksignaal is een stroom die heel snel van zin en grootte verandert. Daardoor trilt het membraan heen en weer. Dat duwt de lucht in trilling: je hoort geluid. Zie ook~\verwijs[Toepassingen van permanente magneten]{sec:toepassingen-permanente-magneet}{magnetisme_elektromagneet_toepassingen}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            % magneet (doorsnede): middenpool N, buitenring Z
+            \fill[red!75!black] (-0.5,0) rectangle (0.5,1.6);
+            \node[white, font=\bfseries\small] at (0,0.8) {N};
+            \fill[gray!30] (-2.0,0) rectangle (-1.0,1.6) (1.0,0) rectangle (2.0,1.6);
+            \fill[gray!30] (-2.0,-0.5) rectangle (2.0,0);
+            \draw[line width=0.6pt] (-0.5,0) rectangle (0.5,1.6) (-2.0,-0.5) -- (2.0,-0.5) -- (2.0,1.6) -- (1.0,1.6) -- (1.0,0) -- (-1.0,0) -- (-1.0,1.6) -- (-2.0,1.6) -- cycle;
+            \node[font=\bfseries\small] at (-1.5,0.8) {Z};
+            \node[font=\bfseries\small] at (1.5,0.8) {Z};
+            % veld in de spleet
+            \draw[Mvector] (0.5,0.55) -- (1.0,0.55);
+            \draw[Mvector] (-0.5,0.55) -- (-1.0,0.55);
+            \node[teal!100!black] at (2.4,0.55) {$\vec{B}$};
+            \draw[teal!100!black, thin] (2.2,0.55) -- (1.0,0.55);
+            % spoeltje in de spleet
+            \stroomuit{s1}{-0.75,1.35}
+            \stroomin{s2}{0.75,1.35}
+            % spoelhouder en membraan
+            \draw[line width=0.8pt] (-0.75,1.6) -- (-0.75,2.0) (0.75,1.6) -- (0.75,2.0);
+            \draw[line width=1pt, orange!70!black] (-0.75,2.0) -- (-2.8,3.6) (0.75,2.0) -- (2.8,3.6);
+            \node[orange!70!black, right] at (2.0,3.0) {membraan};
+            % krachten
+            \draw[kracht] (s1.south) -- ++(0,-0.55);
+            \draw[kracht] (s2.south) -- ++(0,-0.55);
+            \node[blue!100!black] at (2.4,1.0) {$\vec{F}_L$};
+            \draw[blue!100!black, thin] (2.2,1.0) -- (0.8,0.95);
+        \end{tikzpicture}
+    \end{center}
+    \caption{Doorsnede van een luidspreker. Het veld in de spleet wijst van de middenpool (N) naar de buitenring (Z). Links loopt de stroom in het spoeltje uit het blad, rechts in het blad. Op beide kanten wijst de lorentzkracht langs de as. Keert de stroom om, dan keert ook de kracht om.}
+    \label{fig:luidspreker}
+\end{figure}
+%---------------------------
+
+\begin{question}
+    In de luidspreker van figuur~\ref{fig:luidspreker} keert de stroom in het spoeltje om. Wat gebeurt er met de kracht op het spoeltje?
+
+    \begin{multipleChoice}
+        \choice[correct]{Ze wijst nu naar boven, naar het membraan toe.}
+        \choice{Ze blijft naar onder wijzen.}
+        \choice{Ze wijst nu naar buiten, weg van de as.}
+        \choice{Ze wordt nul.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Keert de stroom om terwijl het veld hetzelfde blijft, dan keert de lorentzkracht om. Ze blijft langs de as wijzen, maar nu in de andere zin. Zo trilt het membraan heen en weer als de stroom steeds van zin wisselt.
+    \end{solution}
+\end{question}
+
+\end{document}

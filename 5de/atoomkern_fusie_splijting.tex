@@ -1,0 +1,187 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Kernfusie en kernsplijting}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    De grafiek van de specifieke bindingsenergie, exo- en endo-energetische kernreacties en de energie die vrijkomt bij kernsplijting en kernfusie.
+\end{abstract}
+\maketitle
+\label{ond:atoomkern_fusie_splijting}
+
+\section{De grafiek van de specifieke bindingsenergie}\label{sec:SBE-grafiek}
+Bereken je de specifieke bindingsenergie voor alle nucliden, dan krijg je de grafiek van figuur~\ref{fig:SBE_grafiek}. Ze is een van de belangrijkste grafieken uit de kernfysica.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[x=0.035cm, y=0.55cm]
+            \draw[black!10] (0,0) grid[xstep=20, ystep=1] (250,9.5);
+            \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (262,0) node[right]{$A$};
+            \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (0,10.2) node[above]{SBE ($\mathrm{MeV}$)};
+            \foreach \x in {0,40,...,240} {\node[below, font=\footnotesize] at (\x,0) {$\x$};}
+            \foreach \y in {0,2,...,8} {\node[left, font=\footnotesize] at (0,\y) {$\y$};}
+            \draw[thick, blue!70!black] plot[smooth] coordinates {(16,7.976) (20,8.032) (24,8.261) (28,8.448) (32,8.493) (40,8.551) (56,8.790) (62,8.795) (84,8.717) (120,8.505) (138,8.393) (180,8.03) (208,7.868) (238,7.570)};
+            \foreach \a/\b in {2/1.112, 3/2.827, 4/7.074, 6/5.332, 7/5.606, 9/6.463, 11/6.928, 12/7.680, 14/7.476} {\fill[blue!70!black] (\a,\b) circle (1.2pt);}
+            \fill[red!80!black] (2,1.112) circle (1.8pt) node[right, font=\footnotesize]{$\ce{^{2}_{1}H}$};
+            \fill[red!80!black] (4,7.074) circle (1.8pt) node[above left, font=\footnotesize]{$\ce{^{4}_{2}He}$};
+            \fill[red!80!black] (56,8.790) circle (1.8pt) node[above, font=\footnotesize]{$\ce{^{56}_{26}Fe}$};
+            \fill[red!80!black] (235,7.591) circle (1.8pt) node[above, font=\footnotesize]{$\ce{^{235}_{92}U}$};
+            \draw[-{Latex[length=3mm]}, line width=1.2pt, orange!90!black] (8,4.2) .. controls (25,6.5) .. (45,7.7) node[pos=0.35, below right, font=\footnotesize]{fusie};
+            \draw[-{Latex[length=3mm]}, line width=1.2pt, orange!90!black] (225,6.9) .. controls (180,7.3) .. (120,7.9) node[pos=0.4, below, font=\footnotesize]{splijting};
+        \end{tikzpicture}
+    \end{center}
+    \caption{De specifieke bindingsenergie (SBE) in functie van het massagetal $A$. De grafiek bereikt een maximum rond ijzer-56. Bij fusie van lichte kernen en bij splijting van zware kernen stijgt de SBE: dan komt er energie vrij.}
+    \label{fig:SBE_grafiek}
+\end{figure}
+%---------------------------
+
+\begin{proposition}[foldable=true,title={Eigenschappen van de SBE-grafiek}]\nl
+    \begin{itemize}
+        \item Bij lichte kernen stijgt de SBE snel. He-4 springt eruit: het is een zeer stabiele kern.
+        \item De SBE bereikt een \textbf{maximum} van ongeveer $8{,}8\,\mathrm{MeV}$ rond ijzer-56. De kernen in die buurt zijn het stevigst gebonden.
+        \item Voor zware kernen daalt de SBE langzaam. De elektrische afstoting tussen de vele protonen speelt daar een steeds grotere rol.
+    \end{itemize}
+\end{proposition}
+
+Een kern \emph{wil} naar een toestand met een grotere SBE, zoals een bal naar beneden wil rollen. Er zijn twee manieren om dichter bij de top van de grafiek te komen: lichte kernen samenvoegen of zware kernen splitsen.
+
+\begin{definition}[foldable=true,title={Kernfusie en kernsplijting}]\nl
+    \begin{itemize}
+        \item Bij \textbf{kernfusie} versmelten twee lichte kernen tot een zwaardere kern.
+        \item Bij \textbf{kernsplijting} valt een zware kern uiteen in twee middelzware kernen, meestal met enkele losse neutronen.
+    \end{itemize}
+\end{definition}
+
+\section{Exo- en endo-energetische kernreacties}\label{sec:exo-endo}
+Hebben de kernen na de reactie samen een grotere bindingsenergie dan ervoor, dan zijn de nucleonen steviger gebonden. Er is dan energie vrijgekomen en de totale massa is gedaald. Net als bij chemische reacties spreken we van exo- en endo-energetisch.
+
+\begin{definition}[foldable=true,title={Exo- en endo-energetisch}]\nl
+    \begin{itemize}
+        \item Een kernreactie is \textbf{exo-energetisch} als er energie vrijkomt. De totale massa na de reactie is kleiner dan ervoor en de nucleonen zijn na de reactie steviger gebonden (grotere SBE).
+        \item Een kernreactie is \textbf{endo-energetisch} als er energie nodig is. De totale massa na de reactie is groter dan ervoor (kleinere SBE).
+    \end{itemize}
+\end{definition}
+
+De energie die vrijkomt, berekenen we uit het verschil in massa voor en na de reactie. Ze wordt meegegeven als kinetische energie van de deeltjes die wegvliegen, of als stralingsenergie van fotonen.
+
+\begin{proposition}[foldable=true,title={Energie bij een kernreactie}]\nl
+    De energie $Q$ die bij een kernreactie vrijkomt, is
+    \begin{equation}\label{eq:Q_kernreactie}
+        Q = \left(m_{\text{voor}} - m_{\text{na}}\right) \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}}
+    \end{equation}
+    met $m_{\text{voor}}$ en $m_{\text{na}}$ de totale massa voor en na de reactie. Is $Q > 0$, dan is de reactie exo-energetisch. Is $Q < 0$, dan is ze endo-energetisch.
+\end{proposition}
+
+Bij een kernreactie blijven de lading en het aantal nucleonen behouden. Bovenaan en onderaan de pijl moeten de getallen dus links en rechts dezelfde som hebben. Omdat het aantal elektronen dan ook links en rechts gelijk is, mag je met atoommassa's rekenen.
+
+\begin{question}
+    Welke reactie is volgens de SBE-grafiek exo-energetisch?
+
+    \begin{multipleChoice}
+        \choice[correct]{twee deuteriumkernen ($A = 2$) versmelten tot een heliumkern ($A = 4$)}
+        \choice{een ijzer-56-kern splitst in twee kernen met $A = 28$}
+        \choice{een heliumkern splitst in twee deuteriumkernen}
+        \choice{twee ijzer-56-kernen versmelten tot een kern met $A = 112$}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Van deuterium ($1{,}1\,\mathrm{MeV}$) naar helium ($7{,}1\,\mathrm{MeV}$) stijgt de SBE sterk: er komt energie vrij. Rond ijzer-56 ligt het maximum van de grafiek. Elke reactie die van ijzer vertrekt, zowel splijting als fusie, verlaagt de SBE en vraagt dus energie.
+    \end{solution}
+\end{question}
+
+\section{Kernsplijting}\label{sec:kernsplijting}
+In een kerncentrale wordt uranium-235 gespleten door het te beschieten met een traag neutron. De kern neemt het neutron op, wordt instabiel en valt uiteen. Er zijn veel mogelijke brokstukken. Een veelvoorkomende reactie is:
+\[
+    \ce{^{235}_{92}U} + \ce{^{1}_{0}n} \rightarrow \ce{^{141}_{56}Ba} + \ce{^{92}_{36}Kr} + 3\,\ce{^{1}_{0}n}
+\]
+Controleer: bovenaan $235 + 1 = 141 + 92 + 3 \cdot 1 = 236$, onderaan $92 + 0 = 56 + 36 + 3 \cdot 0 = 92$.
+
+%---------------------------
+\begin{example}[foldable=true,title={Energie bij de splijting van uranium-235}]\nl
+    Bereken de energie die vrijkomt bij de splijtingsreactie hierboven. De atoommassa's zijn: U-235: $235{,}043928\,\mathrm{u}$, Ba-141: $140{,}914404\,\mathrm{u}$ en Kr-92: $91{,}926173\,\mathrm{u}$.
+
+    \begin{remark}[title={Denkstap}]\nl
+        Vergeet de neutronen niet: links staat er één, rechts drie. Volgens de SBE-grafiek gaat een zware kern naar twee middelzware kernen: je verwacht een positieve $Q$.
+    \end{remark}
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & m_{\mathrm{U}} = 235{,}043928\,\mathrm{u} & & m_{\mathrm{Ba}} = 140{,}914404\,\mathrm{u} & \\
+            & m_{\mathrm{Kr}} = 91{,}926173\,\mathrm{u} & & m_n = 1{,}008665\,\mathrm{u}
+        \end{align*}
+
+        \underline{Gevraagd:} $Q$
+
+        \underline{Oplossing:} We tellen de massa's voor en na de reactie op:
+        \begin{align*}
+            m_{\text{voor}} &= m_{\mathrm{U}} + m_n = 235{,}043928\,\mathrm{u} + 1{,}008665\,\mathrm{u} = 236{,}052593\,\mathrm{u}\\
+            m_{\text{na}} &= m_{\mathrm{Ba}} + m_{\mathrm{Kr}} + 3 \cdot m_n\\
+            &= 140{,}914404\,\mathrm{u} + 91{,}926173\,\mathrm{u} + 3 \cdot 1{,}008665\,\mathrm{u} = 235{,}866572\,\mathrm{u}
+        \end{align*}
+        Met vergelijking~\eqref{eq:Q_kernreactie}:
+        \begin{align*}
+            Q &= (236{,}052593\,\mathrm{u} - 235{,}866572\,\mathrm{u}) \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}}\\
+            &= 0{,}186021\,\mathrm{u} \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}} = \boxed{173{,}28\,\mathrm{MeV}}
+        \end{align*}
+        $Q$ is positief: de reactie is exo-energetisch. Ongeveer $0{,}08\,\%$ van de massa is omgezet in energie. Bij het verbranden van steenkool is dat ongeveer een miljoen keer minder.
+    \end{solution}
+\end{example}
+%---------------------------
+
+\section{Kernfusie}\label{sec:kernfusie}
+In de kern van de zon versmelten waterstofkernen tot helium. Op aarde probeert men in fusiereactoren deuterium en tritium te laten versmelten:
+\[
+    \ce{^{2}_{1}H} + \ce{^{3}_{1}H} \rightarrow \ce{^{4}_{2}He} + \ce{^{1}_{0}n}
+\]
+Om te versmelten, moeten de twee positieve kernen zo dicht bij elkaar komen dat de sterke interactie het overneemt van de elektrische afstoting. Daarvoor moeten ze met een enorme snelheid botsen: de temperatuur moet meer dan honderd miljoen graden zijn.
+
+%---------------------------
+\begin{example}[foldable=true,title={Energie bij de fusie van deuterium en tritium}]\nl
+    Bereken de energie die vrijkomt bij de fusiereactie hierboven. De atoommassa's zijn: H-2: $2{,}014102\,\mathrm{u}$, H-3: $3{,}016049\,\mathrm{u}$ en He-4: $4{,}002603\,\mathrm{u}$. Vergelijk de energie per nucleon met die bij de splijting van uranium-235.
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & m_{\mathrm{D}} = 2{,}014102\,\mathrm{u} & & m_{\mathrm{T}} = 3{,}016049\,\mathrm{u} & \\
+            & m_{\mathrm{He}} = 4{,}002603\,\mathrm{u} & & m_n = 1{,}008665\,\mathrm{u}
+        \end{align*}
+
+        \underline{Gevraagd:} $Q$ en $Q$ per nucleon
+
+        \underline{Oplossing:}
+        \begin{align*}
+            m_{\text{voor}} &= 2{,}014102\,\mathrm{u} + 3{,}016049\,\mathrm{u} = 5{,}030151\,\mathrm{u}\\
+            m_{\text{na}} &= 4{,}002603\,\mathrm{u} + 1{,}008665\,\mathrm{u} = 5{,}011268\,\mathrm{u}\\
+            Q &= (5{,}030151\,\mathrm{u} - 5{,}011268\,\mathrm{u}) \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}}\\
+            &= 0{,}018883\,\mathrm{u} \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}} = \boxed{17{,}59\,\mathrm{MeV}}
+        \end{align*}
+        Per reactie komt er veel minder energie vrij dan bij de splijting van uranium. Maar er doen maar $5$ nucleonen mee, tegenover $236$ bij de splijting:
+        \begin{align*}
+            \text{fusie: } \frac{17{,}59\,\mathrm{MeV}}{5} = \boxed{3{,}52\,\mathrm{MeV}} \qquad \text{splijting: } \frac{173{,}28\,\mathrm{MeV}}{236} = \boxed{0{,}73\,\mathrm{MeV}}
+        \end{align*}
+        Per kilogram brandstof levert fusie dus ongeveer vijf keer meer energie dan splijting.
+    \end{solution}
+\end{example}
+%---------------------------
+
+Niet elke kernreactie levert energie op. Wil je een heliumkern splitsen in twee deuteriumkernen, dan is de massa na de reactie groter dan ervoor: $2 \cdot 2{,}014102\,\mathrm{u} = 4{,}028204\,\mathrm{u}$ tegenover $4{,}002603\,\mathrm{u}$. Dan is $Q = -23{,}85\,\mathrm{MeV}$: de reactie is endo-energetisch. Je moet die energie toevoegen, bijvoorbeeld door de heliumkern met een snel deeltje te beschieten. Dat klopt met de grafiek: de SBE van deuterium is veel kleiner dan die van helium.
+
+\begin{question}
+    Bij een kernreactie is de totale massa na de reactie $0{,}0050\,\mathrm{u}$ groter dan ervoor. Wat kan je besluiten?
+
+    \begin{multipleChoice}
+        \choice{De reactie is exo-energetisch: er komt $4{,}7\,\mathrm{MeV}$ vrij.}
+        \choice[correct]{De reactie is endo-energetisch: er is $4{,}7\,\mathrm{MeV}$ nodig.}
+        \choice{De reactie is onmogelijk, want massa blijft altijd behouden.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        $Q = -0{,}0050\,\mathrm{u} \cdot 931{,}5\,\mathrm{MeV/u} = -4{,}7\,\mathrm{MeV}$. De massa stijgt, dus moet er energie toegevoegd worden: de reactie is endo-energetisch. Massa alleen blijft niet behouden, de totale energie (rustenergie inbegrepen) wel.
+    \end{solution}
+\end{question}
+
+\end{document}

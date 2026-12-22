@@ -1,0 +1,115 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Ioniserend en doordringend vermogen}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Hoe sterk ioniseren alfa-, bèta- en gammastraling en hoe ver dringen ze door in materie?
+\end{abstract}
+\maketitle
+\label{ond:radioactiviteit_eigenschappen}
+
+\begin{remark}[title={Extra voor 1 uur fysica}]\nl
+    Heb je 1 uur fysica? Dan is dit hele onderdeel Extra: het gaat verder dan jouw leerplan.
+\end{remark}
+
+\section{Ioniserend vermogen}\label{sec:ioniserend-vermogen}
+Straling die door materie gaat, botst met de atomen op haar weg. Bij elke botsing kan ze een elektron uit een atoom wegslaan en zo een ion maken. Daarbij verliest de straling telkens een beetje energie. Het \textbf{ioniserend vermogen} geeft aan hoeveel ionen de straling maakt per afgelegde afstand.
+
+\begin{itemize}
+    \item Een \textbf{alfadeeltje} is zwaar, heeft een lading $+2e$ en is relatief traag (ongeveer $5\,\%$ van de lichtsnelheid). Het trekt hard aan de elektronen van elk atoom dat het passeert. Het ioniseert daarom zeer sterk.
+    \item Een \textbf{bètadeeltje} heeft een lading $-e$ of $+e$, is veel lichter en veel sneller. Het ioniseert minder sterk dan een alfadeeltje.
+    \item Een \textbf{gammafoton} heeft geen lading. Het ioniseert pas als het toevallig een elektron raakt. Het ioniseert daarom het zwakst.
+\end{itemize}
+
+\section{Doordringend vermogen}\label{sec:doordringend-vermogen}
+Een deeltje dat veel ionen maakt, verliest ook snel zijn energie. Het komt dus niet ver. Het \textbf{doordringend vermogen} is daarom omgekeerd: hoe sterker de straling ioniseert, hoe minder ver ze doordringt in materie, zie figuur~\ref{fig:afscherming}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \fill[black!60] (0,-0.3) rectangle (0.5,2.3); \node[below, font=\footnotesize] at (0.25,-0.35) {bron};
+            \fill[yellow!20] (2,-0.3) rectangle (2.08,2.3); \node[below, font=\footnotesize] at (2.04,-0.35) {papier};
+            \fill[black!25] (3.5,-0.3) rectangle (3.8,2.3); \node[below, font=\footnotesize, align=center] at (3.65,-0.35) {aluminium\\(enkele mm)};
+            \fill[black!55] (5.5,-0.3) rectangle (6.3,2.3); \node[below, font=\footnotesize, align=center] at (5.9,-0.35) {lood\\(enkele cm)};
+            \draw[-{Latex[length=2.5mm]}, thick, orange!80!black] (0.5,2) -- (2,2); \node[above, font=\footnotesize] at (1.2,2) {$\alpha$};
+            \draw[-{Latex[length=2.5mm]}, thick, blue!70!black] (0.5,1) -- (3.5,1); \node[above, font=\footnotesize] at (1.2,1) {$\beta$};
+            \draw[orange!80!black, thick, domain=0:5, samples=200] plot ({0.5+\x},{0.12*sin(\x*1100)});
+            \draw[orange!80!black, thick, domain=5.8:6.8, samples=60, opacity=0.4, -{Latex[length=2.5mm]}] plot ({0.5+\x},{0.04*sin(\x*1100)});
+            \node[above, font=\footnotesize] at (1.2,0.15) {$\gamma$};
+        \end{tikzpicture}
+    \end{center}
+    \caption{Alfastraling wordt tegengehouden door een blad papier, bètastraling door enkele millimeter aluminium. Gammastraling wordt door lood sterk verzwakt, maar nooit helemaal tegengehouden.}
+    \label{fig:afscherming}
+\end{figure}
+%---------------------------
+
+\begin{table}[ht!]
+    \begin{center}
+        \small
+        \begin{tabular}{l c c c}
+            \toprule
+            & alfa ($\alpha$) & bèta ($\beta^-$, $\beta^+$) & gamma ($\gamma$) \\
+            \midrule
+            wat? & heliumkern & elektron of positron & foton \\
+            lading & $+2e$ & $-e$ of $+e$ & $0$ \\
+            ioniserend vermogen & zeer groot & middelmatig & klein \\
+            dracht in lucht & enkele cm & enkele m & zeer groot \\
+            tegengehouden door & papier, huid & enkele mm aluminium & dikke laag lood of beton \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    \caption{Eigenschappen van de drie soorten ioniserende straling.}
+    \label{tab:eigenschappen_straling}
+\end{table}
+
+\begin{remark}[title={Gevaarlijk buiten of binnen het lichaam?}]\nl
+    Een alfastraler buiten het lichaam is weinig gevaarlijk: de straling raakt niet eens door de dode bovenste laag van je huid. Adem je een alfastraler in, zoals radongas, dan komt alle energie terecht in een klein stukje longweefsel. Dan is alfastraling net het gevaarlijkst. Voor gammastraling is het omgekeerd: ze gaat door het lichaam heen en laat onderweg maar een deel van haar energie achter. Je leert er meer over in het volgende hoofdstuk.
+\end{remark}
+
+\begin{question}
+    Een leerkracht toont een bron die door een blad papier niets meer doorlaat. Welke straling zendt de bron uit?
+
+    \begin{multipleChoice}
+        \choice[correct]{alfastraling}
+        \choice{bètastraling}
+        \choice{gammastraling}
+        \choice{dat kan je niet weten}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Alleen alfastraling wordt door een blad papier volledig tegengehouden.
+    \end{solution}
+\end{question}
+
+\begin{question}
+    Waarom ioniseert een alfadeeltje sterker dan een gammafoton? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{Het alfadeeltje heeft een lading en trekt aan de elektronen van atomen in de buurt.}
+        \choice[correct]{Het alfadeeltje is traag en blijft dus langer in de buurt van elk atoom.}
+        \choice{Het alfadeeltje heeft meer energie dan elk gammafoton.}
+        \choice{Het gammafoton heeft een negatieve lading.}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        Het alfadeeltje is geladen en traag: het oefent een grote kracht uit op de elektronen van elk atoom dat het passeert. Een gammafoton heeft geen lading en ioniseert alleen bij een rechtstreekse botsing. De energie is niet de reden: gammafotonen kunnen even veel of meer energie hebben dan een alfadeeltje.
+    \end{solution}
+\end{question}
+
+\begin{example}[expandable=true,title={Extra: de energie van een alfadeeltje}]\nl
+    Bij het alfaverval van radium-226 verdwijnt massa. Met de atoommassa's uit de appendix vind je hoeveel energie er vrijkomt:
+    \[
+        \ce{^{226}_{88}Ra} \rightarrow \ce{^{222}_{86}Rn} + \ce{^{4}_{2}He}
+    \]
+    \begin{align*}
+        \Delta m &= m_{\text{Ra}} - \left(m_{\text{Rn}} + m_{\text{He}}\right) = 226{,}025408\,\mathrm{u} - \left(222{,}017576\,\mathrm{u} + 4{,}002603\,\mathrm{u}\right) = 0{,}005229\,\mathrm{u} \\
+        E &= 0{,}005229\,\mathrm{u} \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}} = \boxed{4{,}871\,\mathrm{MeV}}
+    \end{align*}
+    De elektronen vallen weg: links staan er $88$, rechts $86 + 2$. Bijna al die energie krijgt het alfadeeltje als kinetische energie mee. Een klein deel gaat naar de terugstoot van de zware radonkern, zoals een geweer terugstoot bij een schot. Met zo'n energie haalt het alfadeeltje ongeveer $5\,\%$ van de lichtsnelheid.
+\end{example}
+
+\end{document}

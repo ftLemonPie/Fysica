@@ -1,0 +1,125 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Vraagstukken atoomkern: basisoefeningen}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Basisoefeningen op de samenstelling van kernen, kernreacties aanvullen, rustenergie en de grafiek van de specifieke bindingsenergie.
+\end{abstract}
+\maketitle
+
+\section{Basisoefeningen atoomkern}
+Gebruik de gegevens van de nucliden uit de appendix, zie~\verwijs[Tabel met nucliden]{app:gegevens_nucliden}{appendix_gegevens_nucliden}.
+
+%———————————————————————————————————————
+% BASIS 1: samenstelling
+\begin{exercise}
+    Kobalt-60 wordt gebruikt om tumoren te bestralen. Hoeveel protonen en neutronen bevat een kern $\ce{^{60}_{27}Co}$?
+
+    \[ Z = \answer[onlineshowanswerbutton]{27} \qquad N = \answer[onlineshowanswerbutton]{33} \]
+
+    \begin{solution}\nl
+        Het atoomnummer staat onderaan: $Z = 27$ protonen. Het aantal neutronen is $N = A - Z = 60 - 27 = \boxed{33}$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 2: kernreactie aanvullen
+\begin{exercise}
+    In 1919 beschoot Ernest Rutherford stikstofkernen met alfadeeltjes. Vul de kernreactie aan:
+    \[ \ce{^{14}_{7}N} + \ce{^{4}_{2}He} \rightarrow \ce{^{17}_{8}O} + {}^{A}_{Z}\mathrm{X} \]
+
+    \[ A = \answer[onlineshowanswerbutton]{1} \qquad Z = \answer[onlineshowanswerbutton]{1} \]
+
+    Het deeltje X is een \wordChoice{\choice{neutron}\choice[correct]{proton}\choice{elektron}\choice{positron}}.
+
+    \begin{hint}
+        Het aantal nucleonen (bovenaan) en de lading (onderaan) blijven behouden.
+    \end{hint}
+
+    \begin{solution}\nl
+        Bovenaan: $14 + 4 = 17 + A$, dus $A = 1$. Onderaan: $7 + 2 = 8 + Z$, dus $Z = 1$. Een deeltje met één nucleon en lading $+e$ is een proton: $\ce{^{1}_{1}p}$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 3: splijting aanvullen
+\begin{exercise}
+    Een andere mogelijke splijting van uranium-235 is
+    \[ \ce{^{235}_{92}U} + \ce{^{1}_{0}n} \rightarrow \ce{^{94}_{38}Sr} + {}^{140}_{\phantom{0}Z}\mathrm{Xe} + x \cdot \ce{^{1}_{0}n} \]
+    Bepaal het atoomnummer van xenon en het aantal vrijgekomen neutronen.
+
+    \[ Z = \answer[onlineshowanswerbutton]{54} \qquad x = \answer[onlineshowanswerbutton]{2} \]
+
+    \begin{solution}\nl
+        Onderaan: $92 + 0 = 38 + Z$, dus $Z = 54$. Bovenaan: $235 + 1 = 94 + 140 + x \cdot 1$, dus $x = 236 - 234 = 2$ neutronen.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 4: rustenergie elektron in MeV
+\begin{exercise}
+    Een elektron heeft een massa van $0{,}000549\,\mathrm{u}$. Bereken de rustenergie van een elektron in MeV. Bij de annihilatie van een elektron en een positron ontstaan twee fotonen. Hoeveel energie krijgt elk foton als beide deeltjes bijna stilstonden?
+
+    \[ E_0 = \answer[tolerance=0.01,onlineshowanswerbutton]{0.5114} \, \mathrm{MeV} \qquad E_{\gamma} = \answer[tolerance=0.01,onlineshowanswerbutton]{0.5114} \, \mathrm{MeV} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:} $m_e = 0{,}000549\,\mathrm{u}$
+
+        \underline{Gevraagd:} $E_0$ en $E_\gamma$
+
+        \underline{Oplossing:} Een massa van $1\,\mathrm{u}$ komt overeen met $931{,}5\,\mathrm{MeV}$.
+        \begin{align*}
+            E_0 &= 0{,}000549\,\mathrm{u} \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}} = \boxed{0{,}5114\,\mathrm{MeV}}
+        \end{align*}
+        Het positron heeft dezelfde massa. De twee deeltjes hebben samen een rustenergie van $2 \cdot 0{,}5114\,\mathrm{MeV}$. Die energie wordt verdeeld over twee fotonen: elk foton krijgt $\boxed{0{,}5114\,\mathrm{MeV}}$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 5: massaverlies van de zon
+\begin{exercise}
+    De zon straalt elke seconde een energie van $3{,}8 \cdot 10^{26}\,\mathrm{J}$ uit. Hoeveel massa verliest de zon daardoor elke seconde?
+
+    \[ \Delta m = \answer[tolerance=0.1,onlineshowanswerbutton]{4.2} \cdot 10^{9} \, \mathrm{kg} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & \Delta E = 3{,}8 \cdot 10^{26}\,\mathrm{J} & & c = 3{,}00 \cdot 10^{8}\,\mathrm{m/s}
+        \end{align*}
+
+        \underline{Gevraagd:} $\Delta m$
+
+        \underline{Oplossing:} We vormen de formule van Einstein om naar de massa.
+        \begin{align*}
+            \Delta E = \Delta m \cdot c^2 \quad \Rightarrow \quad \Delta m &= \frac{\Delta E}{c^2} = \frac{3{,}8 \cdot 10^{26}\,\mathrm{J}}{\left(3{,}00 \cdot 10^{8}\,\mathrm{m/s}\right)^2} = \boxed{4{,}2 \cdot 10^{9}\,\mathrm{kg}}
+        \end{align*}
+        Dat is ongeveer vier miljoen ton per seconde. Toch heeft de zon genoeg massa om nog miljarden jaren te schijnen.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 6: SBE aflezen
+\begin{exercise}
+    Lees op de grafiek van de specifieke bindingsenergie, zie figuur~\verwijs[in Kernfusie en kernsplijting]{fig:SBE_grafiek}{atoomkern_fusie_splijting}, de SBE van uranium-235 af. Schat daarmee de bindingsenergie van een U-235-kern.
+
+    \[ \mathrm{SBE} \approx \answer[tolerance=0.2,onlineshowanswerbutton]{7.6} \, \mathrm{MeV} \qquad E_b \approx \answer[tolerance=50,onlineshowanswerbutton]{1786} \, \mathrm{MeV} \]
+
+    \begin{solution}\nl
+        Op de grafiek lees je bij $A = 235$ een SBE van ongeveer $7{,}6\,\mathrm{MeV}$ af. De SBE is de bindingsenergie per nucleon, dus
+        \begin{align*}
+            E_b = \mathrm{SBE} \cdot A \approx 7{,}6\,\mathrm{MeV} \cdot 235 = \boxed{1786\,\mathrm{MeV}}
+        \end{align*}
+        Om een U-235-kern volledig in losse nucleonen te splitsen, heb je dus bijna $1800\,\mathrm{MeV}$ nodig.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+\end{document}

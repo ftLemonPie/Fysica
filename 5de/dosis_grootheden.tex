@@ -1,0 +1,169 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (kern = dosisequivalent in Sv; geabsorbeerde en effectieve dosis om op te bouwen en uit te leggen, beslist 21/12/26)
+\title{Dosis en dosisequivalent}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    De geabsorbeerde dosis in gray, het dosisequivalent in sievert, de effectieve dosis, het dosistempo en de dosislimieten.
+\end{abstract}
+\maketitle
+\label{ond:dosis_grootheden}
+
+\begin{remark}[title={Extra voor 1 uur fysica}]\nl
+    Heb je 1 uur fysica? Dan is dit hele onderdeel Extra: het gaat verder dan jouw leerplan.
+\end{remark}
+
+\section{Geabsorbeerde dosis}\label{sec:geabsorbeerde-dosis}
+Straling richt schade aan doordat ze energie afgeeft aan het weefsel. Dezelfde hoeveelheid energie doet meer kwaad in een klein orgaan dan verspreid over het hele lichaam. Daarom kijken we naar de energie per kilogram.
+
+\begin{definition}[foldable=true,title={Geabsorbeerde dosis}]\nl
+    De \textbf{geabsorbeerde dosis} $D$ is de stralingsenergie $E$ die per kilogram weefsel wordt opgenomen:
+    \begin{equation}
+        D = \frac{E}{m}
+        \label{eq:geabsorbeerde_dosis}
+    \end{equation}
+    De eenheid is de \textbf{gray} (Gy): $1\,\mathrm{Gy} = 1\,\frac{\mathrm{J}}{\mathrm{kg}}$.
+\end{definition}
+
+Een gray is een kleine hoeveelheid energie: met $1\,\mathrm{J}$ per kilogram warmt water maar $0{,}0002\,^\circ\mathrm{C}$ op. Toch is een dosis van enkele gray over het hele lichaam levensgevaarlijk. Het gaat dus niet om de warmte, maar om de ionisaties die de straling onderweg veroorzaakt.
+
+\section{Dosisequivalent}\label{sec:dosisequivalent}
+Dezelfde geabsorbeerde dosis is niet voor elke soort straling even schadelijk. Een alfadeeltje ioniseert zeer sterk, zie~\verwijs[Ioniserend en doordringend vermogen]{sec:ioniserend-vermogen}{radioactiviteit_eigenschappen}. Het geeft al zijn energie af op een korte afstand en beschadigt een cel daardoor op veel plaatsen tegelijk. Zo'n schade kan de cel veel moeilijker herstellen. Om daarmee rekening te houden, vermenigvuldigen we de geabsorbeerde dosis met een \textbf{stralingsweegfactor} $w_R$.
+
+\begin{definition}[foldable=true,title={Dosisequivalent}]\nl
+    Het \textbf{dosisequivalent} $H$ (ook equivalente dosis genoemd) is de geabsorbeerde dosis vermenigvuldigd met de stralingsweegfactor $w_R$:
+    \begin{equation}
+        H = w_R \cdot D
+        \label{eq:dosisequivalent}
+    \end{equation}
+    De eenheid is de \textbf{sievert} (Sv). Ook $1\,\mathrm{Sv} = 1\,\frac{\mathrm{J}}{\mathrm{kg}}$, maar we schrijven Sv om duidelijk te maken dat de soort straling al is meegerekend.
+\end{definition}
+
+\begin{table}[ht!]
+    \begin{center}
+        \begin{tabular}{l c}
+            \toprule
+            soort straling & stralingsweegfactor $w_R$ \\
+            \midrule
+            gammastraling en röntgenstraling & $1$ \\
+            bètastraling (elektronen en positronen) & $1$ \\
+            protonen & $2$ \\
+            neutronen & $2{,}5$ tot $20$ (hangt af van de energie) \\
+            alfastraling & $20$ \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    \caption{Stralingsweegfactoren volgens de Internationale Commissie voor Stralingsbescherming (ICRP, 2007).}
+    \label{tab:stralingsweegfactoren}
+\end{table}
+
+\begin{example}[foldable=true,title={Gamma- en alfastraling vergeleken}]\nl
+    Een volwassene van $70\,\mathrm{kg}$ neemt over het hele lichaam $0{,}14\,\mathrm{J}$ gammastraling op. Bereken de geabsorbeerde dosis en het dosisequivalent. Hoe groot zou het dosisequivalent zijn als dezelfde energie van alfastraling kwam?
+
+    \textbf{Gegevens}: $E = 0{,}14\,\mathrm{J}$, $m = 70\,\mathrm{kg}$, $w_{R,\gamma} = 1$, $w_{R,\alpha} = 20$
+
+    \textbf{Gevraagd}: $D$, $H_\gamma$ en $H_\alpha$
+
+    \textbf{Oplossing}:
+    \begin{align*}
+        D &= \frac{E}{m} = \frac{0{,}14\,\mathrm{J}}{70\,\mathrm{kg}} = \boxed{2{,}0 \cdot 10^{-3}\,\mathrm{Gy}} \\
+        H_\gamma &= w_{R,\gamma} \cdot D = 1 \cdot 2{,}0 \cdot 10^{-3}\,\mathrm{Gy} = \boxed{2{,}0 \cdot 10^{-3}\,\mathrm{Sv}} \\
+        H_\alpha &= w_{R,\alpha} \cdot D = 20 \cdot 2{,}0 \cdot 10^{-3}\,\mathrm{Gy} = \boxed{4{,}0 \cdot 10^{-2}\,\mathrm{Sv}}
+    \end{align*}
+    Bij gammastraling is dat ongeveer de helft van wat een Belg per jaar oploopt. Dezelfde energie van alfastraling is twintig keer schadelijker.
+\end{example}
+
+\begin{question}
+    Twee personen krijgen dezelfde geabsorbeerde dosis: de ene van bètastraling, de andere van alfastraling. Wat geldt voor hun dosisequivalent?
+
+    \begin{multipleChoice}
+        \choice{Het is gelijk, want de geabsorbeerde dosis is gelijk.}
+        \choice{Het dosisequivalent van de bètastraling is $20$ keer groter.}
+        \choice[correct]{Het dosisequivalent van de alfastraling is $20$ keer groter.}
+        \choice{Het dosisequivalent van de alfastraling is $2$ keer groter.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        $H = w_R \cdot D$ met $w_R = 1$ voor bèta en $w_R = 20$ voor alfa.
+    \end{solution}
+\end{question}
+
+\section{Effectieve dosis}\label{sec:effectieve-dosis}
+Het dosisequivalent zegt hoeveel schade een orgaan oploopt. Maar niet elk orgaan is even gevoelig, zie~\verwijs[Effecten van straling op de mens]{sec:straling-cel}{dosis_effecten}. Wordt maar één orgaan bestraald, dan is het risico voor de hele persoon kleiner dan wanneer het hele lichaam dezelfde dosis krijgt. Om het risico van verschillende bestralingen te kunnen vergelijken, gebruikt men de effectieve dosis.
+
+\begin{definition}[foldable=true,title={Effectieve dosis}]\nl
+    De \textbf{effectieve dosis} $E$ telt de dosisequivalenten $H_T$ van alle bestraalde organen op, elk vermenigvuldigd met een \textbf{weefselweegfactor} $w_T$:
+    \[
+        E = w_{T,1} \cdot H_{T,1} + w_{T,2} \cdot H_{T,2} + \ldots
+    \]
+    De eenheid is ook de sievert. Let op: het symbool $E$ staat hier voor de effectieve dosis, niet voor een energie. De weefselweegfactoren van alle organen samen zijn $1$: krijgt het hele lichaam hetzelfde dosisequivalent $H$, dan is $E = H$.
+\end{definition}
+
+\begin{table}[ht!]
+    \begin{center}
+        \begin{tabular}{l c}
+            \toprule
+            orgaan of weefsel & weefselweegfactor $w_T$ \\
+            \midrule
+            rood beenmerg, dikke darm, longen, maag, borst & $0{,}12$ per orgaan \\
+            voortplantingsorganen & $0{,}08$ \\
+            blaas, slokdarm, lever, schildklier & $0{,}04$ per orgaan \\
+            botoppervlak, hersenen, speekselklieren, huid & $0{,}01$ per orgaan \\
+            alle overige organen samen & $0{,}12$ \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    \caption{Weefselweegfactoren volgens de ICRP (2007). Samen zijn ze $1$.}
+    \label{tab:weefselweegfactoren}
+\end{table}
+
+\begin{example}[foldable=true,title={Radon in de longen}]\nl
+    Door het inademen van radon krijgen de longen een dosisequivalent van $10\,\mathrm{mSv}$. De rest van het lichaam krijgt bijna niets. Hoe groot is de effectieve dosis?
+
+    \[
+        E = w_{T,\text{longen}} \cdot H_{\text{longen}} = 0{,}12 \cdot 10\,\mathrm{mSv} = 1{,}2\,\mathrm{mSv} = \boxed{1{,}2 \cdot 10^{-3}\,\mathrm{Sv}}
+    \]
+    Het risico is dus even groot als wanneer het hele lichaam $1{,}2\,\mathrm{mSv}$ zou krijgen.
+\end{example}
+
+\begin{remark}[title={Welke dosis gebruik je wanneer?}]\nl
+    \begin{itemize}
+        \item De \textbf{geabsorbeerde dosis} (Gy) is wat je meet: energie per kilogram.
+        \item Het \textbf{dosisequivalent} (Sv) houdt rekening met de soort straling. Het zegt hoeveel schade een orgaan of het lichaam oploopt. In de oefeningen werk je vooral hiermee.
+        \item De \textbf{effectieve dosis} (Sv) houdt ook rekening met de gevoeligheid van de organen. De dosislimieten en de jaarlijkse dosis van een Belg zijn effectieve dosissen.
+    \end{itemize}
+\end{remark}
+
+\section{Dosistempo en dosislimieten}\label{sec:dosistempo}
+Naast de dosis speelt ook de tijd een rol. Wie een uur naast een bron staat, krijgt een twee keer zo grote dosis als wie er een half uur staat. De dosis die je per tijdseenheid oploopt, heet het \textbf{dosistempo}, bijvoorbeeld in microsievert per uur ($\mathrm{\mu Sv/h}$):
+\begin{equation}
+    H = \text{dosistempo} \cdot t
+    \label{eq:dosistempo}
+\end{equation}
+Een dosis die over een lange tijd gespreid wordt, is ook minder schadelijk dan dezelfde dosis in één keer: de cellen krijgen dan tijd om zich te herstellen.
+
+\begin{proposition}[foldable=true,title={Dosislimieten}]\nl
+    Om de kans op schade klein te houden, legt de wet grenzen op aan de effectieve dosis door kunstmatige bronnen. Medische onderzoeken tellen daarbij niet mee.
+    \begin{itemize}
+        \item Voor de \textbf{bevolking}: $1\,\mathrm{mSv}$ per jaar.
+        \item Voor \textbf{werknemers} die beroepshalve met straling werken: $20\,\mathrm{mSv}$ per jaar.
+    \end{itemize}
+    Die limieten komen uit de Europese richtlijn 2013/59/Euratom. In België controleert het FANC of ze nageleefd worden.
+\end{proposition}
+
+\begin{example}[foldable=true,title={Hoe lang mag een werknemer bij de bron blijven?}]\nl
+    Op een werkplek in een kerncentrale is het dosistempo $25\,\mathrm{\mu Sv/h}$. Na hoeveel uur bereikt een werknemer de jaarlimiet?
+
+    \textbf{Gegevens}: dosistempo $= 25\,\mathrm{\mu Sv/h} = 25 \cdot 10^{-6}\,\mathrm{Sv/h}$, $H = 20\,\mathrm{mSv} = 20 \cdot 10^{-3}\,\mathrm{Sv}$
+
+    \textbf{Gevraagd}: $t$
+
+    \textbf{Oplossing}:
+    \[
+        t = \frac{H}{\text{dosistempo}} = \frac{20 \cdot 10^{-3}\,\mathrm{Sv}}{25 \cdot 10^{-6}\,\mathrm{Sv/h}} = 8{,}0 \cdot 10^{2}\,\mathrm{h} = \boxed{2{,}9 \cdot 10^{6}\,\mathrm{s}}
+    \]
+    Dat is ongeveer vijf maanden voltijds werken. Daarna moet de werknemer een andere taak krijgen.
+\end{example}
+
+\end{document}

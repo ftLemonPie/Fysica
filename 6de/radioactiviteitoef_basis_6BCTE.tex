@@ -1,0 +1,169 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (6 BCTE)
+\title{Basisoefeningen: radioactiviteit}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Basisoefeningen op vervalreacties, de halveringstijd en de activiteit.
+\end{abstract}
+\maketitle
+
+\section{Basisoefeningen radioactiviteit}
+Gebruik waar nodig de tabel met nucliden, zie~\verwijs[Tabel met nucliden]{app:gegevens_nucliden}{../5de/appendix_gegevens_nucliden}.
+
+%———————————————————————————————————————
+% BASIS 1: alfa
+\begin{exercise}
+    Polonium-210 zendt alfastraling uit. Vul de reactie aan:
+    \[ \ce{^{210}_{84}Po} \rightarrow {}^{A}_{Z}\mathrm{X} + \ce{^{4}_{2}He} \]
+
+    \[ A = \answer[onlineshowanswerbutton]{206} \qquad Z = \answer[onlineshowanswerbutton]{82} \]
+
+    \begin{solution}\nl
+        Bovenaan: $210 = A + 4$, dus $A = 206$. Onderaan: $84 = Z + 2$, dus $Z = 82$. Dat is lood-206.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 2: beta
+\begin{exercise}
+    Koolstof-14 zendt bètastraling uit. Vul de reactie aan:
+    \[ \ce{^{14}_{6}C} \rightarrow {}^{A}_{Z}\mathrm{X} + \ce{^{0}_{-1}e} \]
+
+    \[ A = \answer[onlineshowanswerbutton]{14} \qquad Z = \answer[onlineshowanswerbutton]{7} \]
+
+    De dochterkern is \wordChoice{\choice{boor}\choice{koolstof}\choice[correct]{stikstof}\choice{zuurstof}}.
+
+    \begin{solution}\nl
+        Bovenaan: $14 = A + 0$, dus $A = 14$. Onderaan: $6 = Z + (-1)$, dus $Z = 7$. Dat is stikstof-14.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 3: welke straling
+\begin{exercise}
+    Welke straling komt er vrij bij deze vervalreacties? Vergelijk de moederkern en de dochterkern.
+
+    \begin{itemize}
+        \item $\ce{^{131}_{53}I} \rightarrow \ce{^{131}_{54}Xe} + \ldots$ \quad \wordChoice{\choice{alfastraling}\choice[correct]{bètastraling}}
+        \item $\ce{^{238}_{92}U} \rightarrow \ce{^{234}_{90}Th} + \ldots$ \quad \wordChoice{\choice[correct]{alfastraling}\choice{bètastraling}}
+        \item $\ce{^{90}_{38}Sr} \rightarrow \ce{^{90}_{39}Y} + \ldots$ \quad \wordChoice{\choice{alfastraling}\choice[correct]{bètastraling}}
+    \end{itemize}
+
+    \begin{solution}\nl
+        Blijft $A$ gelijk en stijgt $Z$ met $1$, dan is het bètastraling. Daalt $A$ met $4$ en $Z$ met $2$, dan is het alfastraling.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 4: halveren
+\begin{exercise}
+    Een ziekenhuis heeft $80\,\mathrm{mg}$ jodium-131. De halveringstijd is $8{,}0$ dagen. Hoeveel milligram is er na $32$ dagen nog over?
+
+    \[ \answer[tolerance=0.1,onlineshowanswerbutton]{5.0}\,\mathrm{mg} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:} $80\,\mathrm{mg}$ bij het begin, $T_{1/2} = 8{,}0$ dagen, $t = 32$ dagen
+
+        \underline{Gevraagd:} de massa na $32$ dagen
+
+        \underline{Oplossing:} $\frac{32}{8{,}0} = 4$ halveringstijden. We halveren vier keer:
+        \[ 80\,\mathrm{mg} \rightarrow 40\,\mathrm{mg} \rightarrow 20\,\mathrm{mg} \rightarrow 10\,\mathrm{mg} \rightarrow 5{,}0\,\mathrm{mg} = \boxed{5{,}0 \cdot 10^{-6}\,\mathrm{kg}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 5: halveringstijd uit meting
+\begin{exercise}
+    In een practicum meet je de activiteit van een bron. Bij het begin is ze $960\,\mathrm{Bq}$. Na $12$ minuten is ze nog $120\,\mathrm{Bq}$. Hoe groot is de halveringstijd?
+
+    \[ T_{1/2} = \answer[tolerance=0.1,onlineshowanswerbutton]{4.0}\,\mathrm{min} \]
+
+    \begin{hint}
+        Hoe vaak moet je $960$ halveren om $120$ te krijgen?
+    \end{hint}
+
+    \begin{solution}\nl
+        \underline{Gegevens:} activiteit daalt van $960\,\mathrm{Bq}$ naar $120\,\mathrm{Bq}$ in $12\,\mathrm{min}$
+
+        \underline{Gevraagd:} $T_{1/2}$
+
+        \underline{Oplossing:} $960 \rightarrow 480 \rightarrow 240 \rightarrow 120$: dat zijn $3$ halveringen.
+        \[ T_{1/2} = \frac{12\,\mathrm{min}}{3} = 4{,}0\,\mathrm{min} = \boxed{2{,}4 \cdot 10^{2}\,\mathrm{s}} \]
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 6: sterilisatiebron kobalt-60
+\begin{exercise}
+    Een bedrijf steriliseert spuiten met een bron van kobalt-60. De halveringstijd is ongeveer $5{,}3$ jaar. De bron moet vervangen worden als er nog een kwart van de activiteit over is. Na hoeveel jaar is dat?
+
+    \[ t = \answer[tolerance=0.3,onlineshowanswerbutton]{10.6}\,\text{jaar} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:} $T_{1/2} = 5{,}3$ jaar, er blijft $\frac{1}{4}$ over
+
+        \underline{Gevraagd:} $t$
+
+        \underline{Oplossing:} $\frac{1}{4} = \frac{1}{2} \cdot \frac{1}{2}$: dat zijn $2$ halveringstijden.
+        \[ t = 2 \cdot 5{,}3\,\text{jaar} = \boxed{10{,}6\,\text{jaar}} \]
+        Omdat de activiteit daalt, moet het materiaal ondertussen steeds langer bestraald worden om dezelfde dosis te krijgen.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 7: grafiek aflezen
+\begin{exercise}
+    Figuur~\ref{fig:oef_verval_6BCTE} toont de activiteit van een bron in functie van de tijd.
+
+    %---------------------------
+    \begin{center}
+        \begin{tikzpicture}[x=0.32cm, y=0.0052cm]
+            \draw[black!15] (0,0) grid[xstep=3, ystep=100] (24,800);
+            \draw[thick, blue!70!black, domain=0:24, samples=100] plot (\x,{800*0.5^(\x/6)});
+            \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (26,0) node[right]{$t$ (uur)};
+            \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (0,900) node[above]{activiteit (MBq)};
+            \foreach \x in {0,3,...,24} {\node[below, font=\footnotesize] at (\x,0) {$\x$};}
+            \foreach \y in {200,400,600,800} {\node[left, font=\footnotesize] at (0,\y) {$\y$};}
+        \end{tikzpicture}
+        \captionof{figure}{De activiteit van een radioactieve bron.}
+        \label{fig:oef_verval_6BCTE}
+    \end{center}
+    %---------------------------
+
+    \begin{question}
+        Lees de halveringstijd af.
+        \[ T_{1/2} = \answer[tolerance=0.3,onlineshowanswerbutton]{6.0}\,\text{uur} \]
+        \begin{hint}
+            Hoe groot is de activiteit als ze gehalveerd is? Zoek dat punt op de kromme.
+        \end{hint}
+        \begin{solution}\nl
+            Bij het begin is de activiteit $800\,\mathrm{MBq}$. De helft, $400\,\mathrm{MBq}$, lees je af na $6{,}0$ uur.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Welke nuclide uit de tabel kan dit zijn?
+
+        \begin{multipleChoice}
+            \choice[correct]{technetium-99m}
+            \choice{jodium-131}
+            \choice{kobalt-60}
+            \choice{koolstof-14}
+        \end{multipleChoice}
+
+        \begin{solution}\nl
+            In de tabel staat bij Tc-99m een halveringstijd van ongeveer $6$ uur.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+\end{document}

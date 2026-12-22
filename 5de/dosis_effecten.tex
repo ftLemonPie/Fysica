@@ -1,0 +1,120 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Effecten van straling op de mens}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Hoe ioniserende straling cellen beschadigt, lichamelijke en genetische schade en de bronnen van straling waaraan een Belg jaarlijks blootstaat.
+\end{abstract}
+\maketitle
+\label{ond:dosis_effecten}
+
+\section{Wat doet straling met een cel?}\label{sec:straling-cel}
+Ioniserende straling heeft genoeg energie om een elektron uit een atoom weg te slaan, zie~\verwijs[Stabiele en instabiele kernen]{sec:spontaan-verval}{radioactiviteit_verval}. In een levende cel kan dat op twee manieren schade geven.
+\begin{itemize}
+    \item \textbf{Rechtstreeks}: de straling raakt een belangrijk molecuul (bijvoorbeeld het DNA) en breekt een chemische binding.
+    \item \textbf{Onrechtstreeks}: een cel bestaat voor het grootste deel uit water. De straling ioniseert watermoleculen. Daarbij ontstaan zeer reactieve deeltjes (vrije radicalen) die op hun beurt het DNA of andere moleculen aantasten.
+\end{itemize}
+
+Een cel kan veel schade aan het DNA zelf herstellen. Gaat het herstel mis, dan zijn er drie mogelijkheden: de cel sterft, de cel werkt niet meer goed of de cel blijft leven met een fout in het DNA. Zo'n fout heet een \textbf{mutatie}. Een mutatie kan ertoe leiden dat de cel ongeremd begint te delen: zo kan kanker ontstaan.
+
+\begin{remark}[title={Waarom zijn sommige weefsels gevoeliger?}]\nl
+    Cellen die vaak delen, zijn het gevoeligst voor straling: een fout in het DNA wordt dan snel doorgegeven. Voorbeelden zijn het beenmerg, waar bloedcellen gemaakt worden, de wand van de darmen en de voortplantingsorganen. Ook een ongeboren kind is extra gevoelig. Spieren en zenuwcellen delen weinig en zijn minder gevoelig.
+\end{remark}
+
+\section{Lichamelijke en genetische schade}\label{sec:schade}
+\begin{definition}[foldable=true,title={Lichamelijke en genetische schade}]\nl
+    \begin{itemize}
+        \item \textbf{Lichamelijke schade} treft de persoon die bestraald werd: stralingsziekte, verbranding van de huid, staar in de ooglens of kanker.
+        \item \textbf{Genetische schade} ontstaat wanneer de straling het DNA van een eicel of zaadcel beschadigt. De fout kan dan doorgegeven worden aan de kinderen.
+    \end{itemize}
+\end{definition}
+
+Of de schade optreedt, hangt sterk af van de hoeveelheid straling die het lichaam opneemt: de \textbf{dosis}. Die drukken we uit in \textbf{sievert} (Sv). Omdat een sievert veel is, gebruiken we meestal millisievert ($1\,\mathrm{mSv} = 10^{-3}\,\mathrm{Sv}$) of microsievert ($1\,\mathrm{\mu Sv} = 10^{-6}\,\mathrm{Sv}$).
+
+\begin{proposition}[foldable=true,title={Twee soorten effecten}]\nl
+    \begin{itemize}
+        \item \textbf{Drempeleffecten} treden alleen op boven een bepaalde dosis, de drempel. Boven die drempel worden ze erger naarmate de dosis groter is. Een voorbeeld is stralingsziekte: misselijkheid, haaruitval en een daling van het aantal bloedcellen. Ze treedt pas op bij een dosis van ongeveer $1\,\mathrm{Sv}$ die in korte tijd wordt opgelopen.
+        \item \textbf{Kanseffecten} hebben geen drempel. Bij een kleine dosis is er een kleine kans op het effect, bij een grotere dosis een grotere kans. Hoe ernstig het effect is, hangt niet af van de dosis. Kanker en genetische schade zijn kanseffecten. Als vuistregel stijgt de kans op een dodelijke kanker met ongeveer $5\,\%$ per sievert.
+    \end{itemize}
+\end{proposition}
+
+\begin{example}[foldable=true,title={Hoe groot is het risico?}]\nl
+    Een CT-scan van de buik geeft een dosis van enkele millisievert, zeg $5\,\mathrm{mSv}$. Met de vuistregel stijgt de kans op een dodelijke kanker met
+    \[
+        5 \cdot 10^{-3}\,\mathrm{Sv} \cdot 5\,\frac{\%}{\mathrm{Sv}} = 0{,}025\,\% = \frac{1}{4000}
+    \]
+    Dat risico is klein, maar niet nul. Daarom vraagt een arts alleen een scan als die echt nodig is.
+\end{example}
+
+\begin{question}
+    Welke uitspraak over kanseffecten is juist?
+
+    \begin{multipleChoice}
+        \choice{Onder een bepaalde dosis is er geen enkel risico.}
+        \choice[correct]{Hoe groter de dosis, hoe groter de kans dat het effect optreedt.}
+        \choice{Hoe groter de dosis, hoe ernstiger de kanker.}
+        \choice{Kanseffecten treden alleen op bij kernongevallen.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Kanseffecten hebben geen drempel: elke dosis geeft een kleine kans. De dosis bepaalt de kans, niet hoe ernstig het effect is.
+    \end{solution}
+\end{question}
+
+\section{Natuurlijke en kunstmatige straling}\label{sec:bronnen-straling}
+Het grootste deel van de straling die je oploopt, komt van de natuur. Ioniserende straling was er al lang voor de mens bestond.
+
+\begin{definition}[foldable=true,title={Natuurlijke en kunstmatige bronnen}]\nl
+    \begin{itemize}
+        \item \textbf{Natuurlijke bronnen}: radongas uit de bodem, straling van radioactieve stoffen in de bodem en in bouwmaterialen (aardstraling), kosmische straling uit de ruimte en radioactieve stoffen in voeding en in ons lichaam, zoals kalium-40 en koolstof-14.
+        \item \textbf{Kunstmatige bronnen}: medische onderzoeken en behandelingen (röntgenfoto's, CT-scans, nucleaire geneeskunde). In veel kleinere mate ook kerncentrales, industrie en de neerslag van kernongevallen en kernproeven.
+    \end{itemize}
+\end{definition}
+
+% bron: FANC, Schatting van de gemiddelde blootstelling aan ioniserende straling in België in 2021 (augustus 2025), tabel 6
+% (pdf in Bronnen/websites/FANC/). Afgerond op 0,1 mSv zoals in het rapport.
+Het Federaal Agentschap voor Nucleaire Controle (FANC) schat hoeveel straling een Belg gemiddeld per jaar oploopt, zie tabel~\ref{tab:dosis_belg}. Ruim de helft komt van natuurlijke bronnen. Radon is de grootste natuurlijke bron. De grootste kunstmatige bron zijn medische onderzoeken, vooral CT-scans. Kerncentrales, industrie en de neerslag van kernongevallen dragen samen minder dan een procent bij.
+
+\begin{table}[ht!]
+    \begin{center}
+        \begin{tabular}{l l c c}
+            \toprule
+            & bron & dosis per jaar & aandeel \\
+            \midrule
+            natuurlijk & radon en thoron (inademen) & $1{,}4\,\mathrm{mSv}$ & $33\,\%$ \\
+            & aardstraling & $0{,}4\,\mathrm{mSv}$ & $9\,\%$ \\
+            & kosmische straling & $0{,}3\,\mathrm{mSv}$ & $7\,\%$ \\
+            & voeding en drinkwater & $0{,}3\,\mathrm{mSv}$ & $7\,\%$ \\
+            kunstmatig & medische toepassingen & $1{,}9\,\mathrm{mSv}$ & $44\,\%$ \\
+            & andere (kerncentrales, industrie, \ldots) & $< 0{,}01\,\mathrm{mSv}$ & $< 1\,\%$ \\
+            \midrule
+            & totaal & $4{,}3\,\mathrm{mSv}$ & $100\,\%$ \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    \caption{Gemiddelde jaarlijkse dosis van een Belg per bron, geschat voor het jaar 2021. Bron: FANC, rapport over de bevolkingsdosis (2025).}
+    \label{tab:dosis_belg}
+\end{table}
+
+\begin{remark}[title={Radon}]\nl
+    Radon-222 ontstaat in de vervalreeks van uranium-238, dat in kleine hoeveelheden overal in de bodem zit. Als edelgas ontsnapt het uit de bodem en kan het zich ophopen in slecht verluchte kelders en woningen. Wie het inademt, krijgt alfastralers in de longen: de vervalproducten van radon blijven aan het longweefsel kleven. In België is vooral de bodem in het zuiden van het land (Ardennen) rijk aan radon. Goed verluchten helpt.
+\end{remark}
+
+\begin{question}
+    Welke bron levert voor de gemiddelde Belg de kleinste bijdrage aan de jaarlijkse dosis?
+
+    \begin{multipleChoice}
+        \choice{radon}
+        \choice{medische onderzoeken}
+        \choice{aardstraling}
+        \choice[correct]{kerncentrales}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Medische toepassingen ($44\,\%$) en radon ($33\,\%$) zijn samen goed voor meer dan drie kwart van de dosis. Kerncentrales en industrie dragen minder dan een procent bij.
+    \end{solution}
+\end{question}
+
+\end{document}

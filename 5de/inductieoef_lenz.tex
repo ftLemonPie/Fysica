@@ -1,0 +1,160 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Oefeningen op de wet van Lenz}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Bepaal de zin van de inductiestroom met het stappenplan van de wet van Lenz.
+\end{abstract}
+\maketitle
+
+\section{Zin van de inductiestroom}
+Gebruik bij elke vraag het stappenplan, zie~\verwijs[Het stappenplan: van gevolg naar oorzaak]{sec:stappenplan-lenz}{inductie_lenz}: zin van $\vec{B}$, stijgt of daalt de flux, zin van $\vec{B}_i$, zin van $I_i$ met de rechterhandregel.
+
+%———————————————————————————————————————
+% LENZ 1: noordpool verwijdert zich
+\begin{question}
+    Een noordpool verwijdert zich van een metalen ring. In welke zin loopt de inductiestroom in de ring, gezien vanaf de magneet?
+
+    \begin{multipleChoice}
+        \choice[correct]{in wijzerzin}
+        \choice{in tegenwijzerzin}
+        \choice{er loopt geen stroom}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        \begin{enumerate}
+            \item Het veld van de noordpool wijst in de ring van de magneet weg. De magneet verwijdert zich: de flux \textbf{daalt}.
+            \item $\vec{B}_i$ moet de daling tegenwerken: dezelfde zin als $\vec{B}$, van de magneet weg.
+            \item Duim van de magneet weg: gezien vanaf de magneet krullen je vingers in \textbf{wijzerzin}.
+        \end{enumerate}
+        Het uiteinde van de ring bij de magneet wordt een zuidpool: de ring trekt de vertrekkende noordpool aan.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% LENZ 2: zuidpool verwijdert zich
+\begin{question}
+    Een zuidpool verwijdert zich van een metalen ring. In welke zin loopt de inductiestroom in de ring, gezien vanaf de magneet?
+
+    \begin{multipleChoice}
+        \choice{in wijzerzin}
+        \choice[correct]{in tegenwijzerzin}
+        \choice{er loopt geen stroom}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        \begin{enumerate}
+            \item Het veld wijst in de ring naar de zuidpool toe. De flux \textbf{daalt}.
+            \item $\vec{B}_i$ heeft dezelfde zin als $\vec{B}$: naar de magneet toe.
+            \item Duim naar de magneet (naar jou toe als je vanaf de magneet kijkt): je vingers krullen in \textbf{tegenwijzerzin}.
+        \end{enumerate}
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% LENZ 3: ring in een afnemend veld
+\begin{question}
+    Een metalen ring ligt in het vlak van het blad, in een homogeen magnetisch veld dat \textbf{uit het blad} wijst. Het veld wordt zwakker.
+
+    \begin{center}
+        \begin{tikzpicture}
+            \veldraster{uit}{0}{0}{3.0}{2.4}
+            \draw[line width=1.5pt, orange!80!black] (1.5,1.2) circle (0.85);
+            \node[teal!100!black, right] at (3.2,1.2) {$\vec{B}$};
+        \end{tikzpicture}
+    \end{center}
+
+    In welke zin loopt de inductiestroom in de ring, zoals je hem op de tekening ziet?
+
+    \begin{multipleChoice}
+        \choice{in wijzerzin}
+        \choice[correct]{in tegenwijzerzin}
+        \choice{er loopt geen stroom, want de ring beweegt niet}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        \begin{enumerate}
+            \item $\vec{B}$ wijst uit het blad. Het veld wordt zwakker: de flux \textbf{daalt}.
+            \item $\vec{B}_i$ moet de daling tegenwerken: ook \textbf{uit het blad}.
+            \item Duim uit het blad, naar jou toe: je vingers krullen in \textbf{tegenwijzerzin}.
+        \end{enumerate}
+        De ring hoeft niet te bewegen: het veld verandert, dus de flux ook.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% LENZ 4: staaf op rails
+\begin{question}
+    Een metalen staaf schuift naar rechts over twee rails die links met elkaar verbonden zijn. Het magnetisch veld wijst \textbf{in het blad}.
+
+    \begin{center}
+        \begin{tikzpicture}
+            \veldraster{in}{0.3}{0.3}{4.5}{1.5}
+            \draw[line width=1.5pt, gray!70!black] (0,0) -- (5.0,0) (0,1.8) -- (5.0,1.8) (0,0) -- (0,1.8);
+            \draw[line width=3pt, gray!50!black] (2.7,-0.25) -- (2.7,2.05);
+            \draw[snelheid] (2.85,1.05) -- ++(1.0,0) node[above right=1pt, fill=white, inner sep=1pt]{$\vec{v}$};
+        \end{tikzpicture}
+    \end{center}
+
+    In welke zin loopt de inductiestroom door de staaf?
+
+    \begin{multipleChoice}
+        \choice[correct]{naar boven}
+        \choice{naar onder}
+        \choice{er loopt geen stroom, want het veld is constant}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        \begin{enumerate}
+            \item $\vec{B}$ wijst in het blad. Het oppervlak van de kring (links van de staaf) wordt groter: de flux \textbf{stijgt}.
+            \item $\vec{B}_i$ moet de stijging tegenwerken: \textbf{uit het blad}.
+            \item Duim uit het blad: de stroom loopt in tegenwijzerzin rond de kring. In de staaf, aan de rechterkant van de kring, betekent dat \textbf{naar boven}.
+        \end{enumerate}
+        Controle met de lorentzkracht: de stroom naar boven in een veld in het blad geeft een kracht naar links. De kracht remt de staaf af, zoals de wet van Lenz voorspelt.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% LENZ 5: twee spoelen, schakelaar
+\begin{question}
+    Twee spoelen staan op dezelfde as naast elkaar. Door spoel 1 kan via een schakelaar een stroom lopen. Spoel 2 is een gesloten kring.
+
+    Op het moment dat je de schakelaar \textbf{sluit}, loopt de stroom in spoel 2 \wordChoice{\choice{in dezelfde zin}\choice[correct]{in de tegengestelde zin}} als de stroom in spoel 1.
+
+    Op het moment dat je de schakelaar \textbf{opent}, loopt de stroom in spoel 2 \wordChoice{\choice[correct]{in dezelfde zin}\choice{in de tegengestelde zin}} als de stroom in spoel 1.
+
+    \begin{solution}\nl
+        Noem de zin van het veld van spoel 1 in spoel 2 de zin van $\vec{B}$.
+        \begin{itemize}
+            \item Sluiten: de flux door spoel 2 \textbf{stijgt}. $\vec{B}_i$ is tegengesteld aan $\vec{B}$, dus de stroom in spoel 2 loopt tegengesteld aan die in spoel 1. De spoelen stoten elkaar af.
+            \item Openen: de flux \textbf{daalt}. $\vec{B}_i$ heeft dezelfde zin als $\vec{B}$, dus de stroom in spoel 2 loopt in dezelfde zin. De spoelen trekken elkaar aan.
+        \end{itemize}
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% LENZ 6: spoel beweegt naar magneet
+\begin{question}
+    Een magneet ligt stil op tafel met zijn noordpool naar rechts. Je beweegt een spoel van rechts naar de noordpool toe. Wat geldt? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{Het uiteinde van de spoel bij de magneet wordt een noordpool.}
+        \choice{Het uiteinde van de spoel bij de magneet wordt een zuidpool.}
+        \choice[correct]{Je moet een kracht uitoefenen om de spoel tegen een tegenwerkende kracht in te bewegen.}
+        \choice{Er ontstaat geen inductiestroom, want de magneet beweegt niet.}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        Enkel de relatieve beweging telt: de flux door de spoel stijgt, net als bij een naderende magneet. $\vec{B}_i$ wijst naar de magneet toe, het uiteinde bij de magneet wordt een noordpool en stoot de magneet af. Om de spoel toch te bewegen, verricht je arbeid. Die arbeid wordt elektrische energie.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+\end{document}

@@ -1,0 +1,243 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Vraagstukken lorentzkracht: moeilijkere oefeningen}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Oefeningen met een draad die schuin op het veld staat, de kracht tussen evenwijdige draden en combinaties met het magnetisch veld van een spoel en met de zwaartekracht.
+\end{abstract}
+\maketitle
+
+\section{Moeilijkere oefeningen lorentzkracht}
+
+%———————————————————————————————————————
+% GEVORDERD 1: schuine draad
+\begin{exercise}
+    Een draad van $80\,\mathrm{cm}$ maakt een hoek van $40^\circ$ met de veldlijnen van een homogeen magnetisch veld van $0{,}12\,\mathrm{T}$. Door de draad loopt een stroom van $5{,}0\,\mathrm{A}$. Bereken de lorentzkracht op de draad.
+
+    \[ F_L = \answer[tolerance=0.008,onlineshowanswerbutton]{0.31} \, \mathrm{N} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & \ell = 80\,\mathrm{cm} = 0{,}80\,\mathrm{m} & & B = 0{,}12\,\mathrm{T} & & I = 5{,}0\,\mathrm{A} & & \alpha = 40^\circ
+        \end{align*}
+
+        \underline{Gevraagd:} $F_L$
+
+        \underline{Oplossing:} De draad staat schuin op het veld, dus rekenen we met $\sin\alpha$.
+        \begin{align*}
+            F_L &= B \cdot I \cdot \ell \cdot \sin\alpha = 0{,}12\,\mathrm{T} \cdot 5{,}0\,\mathrm{A} \cdot 0{,}80\,\mathrm{m} \cdot \sin 40^\circ = \boxed{3{,}1 \cdot 10^{-1}\,\mathrm{N}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEVORDERD 2: hoek berekenen
+\begin{exercise}
+    Een draad van $25\,\mathrm{cm}$ met een stroom van $4{,}0\,\mathrm{A}$ ligt in een homogeen magnetisch veld van $0{,}30\,\mathrm{T}$. De draad ondervindt een kracht van $0{,}15\,\mathrm{N}$. Welke hoek maakt de draad met de veldlijnen?
+
+    \[ \alpha = \answer[tolerance=0.8,onlineshowanswerbutton]{30} \, ^\circ \]
+
+    \begin{hint}
+        Bereken eerst hoe groot de kracht zou zijn als de draad loodrecht op het veld stond. Welk deel daarvan is $0{,}15\,\mathrm{N}$?
+    \end{hint}
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & \ell = 25\,\mathrm{cm} = 0{,}25\,\mathrm{m} & & I = 4{,}0\,\mathrm{A} & & B = 0{,}30\,\mathrm{T} & & F_L = 0{,}15\,\mathrm{N}
+        \end{align*}
+
+        \underline{Gevraagd:} $\alpha$
+
+        \underline{Oplossing:} We vormen $F_L = B \cdot I \cdot \ell \cdot \sin\alpha$ om naar $\sin\alpha$.
+        \begin{align*}
+            \sin\alpha &= \frac{F_L}{B \cdot I \cdot \ell} = \frac{0{,}15\,\mathrm{N}}{0{,}30\,\mathrm{T} \cdot 4{,}0\,\mathrm{A} \cdot 0{,}25\,\mathrm{m}} = 0{,}50 \quad \Rightarrow \quad \boxed{\alpha = 30^\circ}
+        \end{align*}
+        Ook $\alpha = 150^\circ$ geeft $\sin\alpha = 0{,}50$: de draad maakt dan een hoek van $30^\circ$ met de veldlijnen, maar met de stroom in de andere zin.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEVORDERD 3: draad in een spoel
+\begin{exercise}
+    Een lange spoel van $25\,\mathrm{cm}$ heeft $500$ windingen en een diameter van $4{,}0\,\mathrm{cm}$. Er loopt een stroom van $2{,}0\,\mathrm{A}$ door de spoel. Een rechte draad gaat dwars door de spoel, loodrecht op de as, door twee kleine gaatjes in de wand. Door de draad loopt een stroom van $3{,}0\,\mathrm{A}$.
+
+    \begin{question}
+        Bereken het magnetisch veld in de spoel.
+
+        \[ B = \answer[tolerance=0.1,onlineshowanswerbutton]{5.0} \, \mathrm{mT} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & N = 500 & & \ell_{\text{spoel}} = 25\,\mathrm{cm} = 0{,}25\,\mathrm{m} & & I_{\text{spoel}} = 2{,}0\,\mathrm{A}
+            \end{align*}
+
+            \underline{Gevraagd:} $B$
+
+            \underline{Oplossing:} We gebruiken het veld in een lange stroomvoerende spoel, zie~\verwijs[Het magnetisch veld van een stroomvoerende spoel]{eq:B_spoel}{magnetisme_spoel}.
+            \begin{align*}
+                B &= \frac{\mu_0 \cdot N \cdot I_{\text{spoel}}}{\ell_{\text{spoel}}} = \frac{4\pi \cdot 10^{-7}\,\mathrm{T\cdot m/A} \cdot 500 \cdot 2{,}0\,\mathrm{A}}{0{,}25\,\mathrm{m}} = \boxed{5{,}0 \cdot 10^{-3}\,\mathrm{T}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Bereken de lorentzkracht op de draad.
+
+        \[ F_L = \answer[tolerance=0.2,onlineshowanswerbutton]{6.0} \cdot 10^{\answer{-4}} \, \mathrm{N} \]
+
+        \begin{hint}
+            Welk stuk van de draad ligt in het magnetisch veld van de spoel? En welke hoek maakt de draad met dat veld?
+        \end{hint}
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & B = 5{,}0 \cdot 10^{-3}\,\mathrm{T} & & I = 3{,}0\,\mathrm{A} & & \ell = 4{,}0\,\mathrm{cm} = 4{,}0 \cdot 10^{-2}\,\mathrm{m} & & \alpha = 90^\circ
+            \end{align*}
+
+            \underline{Gevraagd:} $F_L$
+
+            \underline{Oplossing:} Enkel het stuk draad in de spoel ligt in het veld: dat is een stuk zo lang als de diameter. Het veld in de spoel ligt langs de as, dus loodrecht op de draad.
+            \begin{align*}
+                F_L &= B \cdot I \cdot \ell = 5{,}0 \cdot 10^{-3}\,\mathrm{T} \cdot 3{,}0\,\mathrm{A} \cdot 4{,}0 \cdot 10^{-2}\,\mathrm{m} = \boxed{6{,}0 \cdot 10^{-4}\,\mathrm{N}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEVORDERD 4: evenwijdige draden
+\begin{exercise}
+    Twee lange, evenwijdige draden liggen op $5{,}0\,\mathrm{cm}$ van elkaar. Door de ene loopt een stroom van $20\,\mathrm{A}$, door de andere een stroom van $30\,\mathrm{A}$ in dezelfde zin.
+
+    \begin{question}
+        Bereken de kracht op een stuk van $2{,}0\,\mathrm{m}$ van de tweede draad.
+
+        \[ F_L = \answer[tolerance=0.1,onlineshowanswerbutton]{4.8} \cdot 10^{\answer{-3}} \, \mathrm{N} \]
+
+        \begin{hint}
+            In welk magnetisch veld ligt de tweede draad? Hoe groot is dat veld op zijn plaats?
+        \end{hint}
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & I_1 = 20\,\mathrm{A} & & I_2 = 30\,\mathrm{A} & & d = 5{,}0\,\mathrm{cm} = 5{,}0 \cdot 10^{-2}\,\mathrm{m} & & \ell = 2{,}0\,\mathrm{m}
+            \end{align*}
+
+            \underline{Gevraagd:} $F_L$
+
+            \underline{Oplossing:} Draad 2 ligt in het veld van draad 1. Dat veld staat loodrecht op draad 2.
+            \begin{align*}
+                B_1 &= \frac{\mu_0 \cdot I_1}{2\pi \cdot d} = \frac{4\pi \cdot 10^{-7}\,\mathrm{T\cdot m/A} \cdot 20\,\mathrm{A}}{2\pi \cdot 5{,}0 \cdot 10^{-2}\,\mathrm{m}} = 8{,}0 \cdot 10^{-5}\,\mathrm{T} \\
+                F_L &= B_1 \cdot I_2 \cdot \ell = 8{,}0 \cdot 10^{-5}\,\mathrm{T} \cdot 30\,\mathrm{A} \cdot 2{,}0\,\mathrm{m} = \boxed{4{,}8 \cdot 10^{-3}\,\mathrm{N}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Trekken de draden elkaar aan of stoten ze elkaar af? En hoe groot is de kracht op hetzelfde stuk van de \textbf{eerste} draad?
+
+        De draden \wordChoice{\choice[correct]{trekken elkaar aan}\choice{stoten elkaar af}}. De kracht op de eerste draad is \wordChoice{\choice{kleiner}\choice[correct]{even groot}\choice{groter}}.
+
+        \begin{solution}\nl
+            De stromen lopen in dezelfde zin, dus de draden trekken elkaar aan. Volgens de derde wet van Newton is de kracht op de eerste draad even groot en tegengesteld. Controle: $B_2 = \frac{\mu_0 \cdot I_2}{2\pi \cdot d}$ is anderhalf keer groter dan $B_1$, maar $I_1$ is anderhalf keer kleiner dan $I_2$. Het product blijft hetzelfde.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEVORDERD 5: stofdeeltje in het aardveld
+\begin{exercise}
+    Een stofdeeltje met een massa van $1{,}0\,\mathrm{\mu g}$ heeft een lading van $+2{,}0\,\mathrm{nC}$. Het waait met een snelheid van $30\,\mathrm{m/s}$ loodrecht op het magnetisch veld van de aarde ($50\,\mathrm{\mu T}$).
+
+    \begin{question}
+        Bereken de lorentzkracht op het stofdeeltje.
+
+        \[ F_L = \answer[tolerance=0.08,onlineshowanswerbutton]{3.0} \cdot 10^{\answer{-12}} \, \mathrm{N} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & m = 1{,}0\,\mathrm{\mu g} = 1{,}0 \cdot 10^{-9}\,\mathrm{kg} & & q = 2{,}0\,\mathrm{nC} = 2{,}0 \cdot 10^{-9}\,\mathrm{C} \\
+                & v = 30\,\mathrm{m/s} & & B = 50\,\mathrm{\mu T} = 5{,}0 \cdot 10^{-5}\,\mathrm{T}
+            \end{align*}
+
+            \underline{Gevraagd:} $F_L$
+
+            \underline{Oplossing:} Het deeltje beweegt loodrecht op het veld.
+            \begin{align*}
+                F_L &= |q| \cdot v \cdot B = 2{,}0 \cdot 10^{-9}\,\mathrm{C} \cdot 30\,\mathrm{m/s} \cdot 5{,}0 \cdot 10^{-5}\,\mathrm{T} = \boxed{3{,}0 \cdot 10^{-12}\,\mathrm{N}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Vergelijk met de zwaartekracht op het stofdeeltje. Welke kracht bepaalt de beweging?
+
+        \begin{multipleChoice}
+            \choice[correct]{De zwaartekracht, want die is ongeveer $3000$ keer groter.}
+            \choice{De lorentzkracht, want die werkt op elke lading.}
+            \choice{Beide krachten zijn ongeveer even groot.}
+        \end{multipleChoice}
+
+        \begin{solution}\nl
+            De zwaartekracht is $F_z = m \cdot g = 1{,}0 \cdot 10^{-9}\,\mathrm{kg} \cdot 9{,}81\,\mathrm{m/s^2} = 9{,}8 \cdot 10^{-9}\,\mathrm{N}$. Dat is ongeveer $3000$ keer groter dan de lorentzkracht. Bij een proton was het net omgekeerd: een stofdeeltje heeft een veel grotere massa in verhouding tot zijn lading en het beweegt veel trager.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% GEVORDERD 6: zwevende draad
+\begin{exercise}
+    Een horizontaal koperen staafje van $10\,\mathrm{cm}$ en $4{,}0\,\mathrm{g}$ hangt aan twee heel lichte, soepele draadjes in een horizontaal magnetisch veld van $0{,}50\,\mathrm{T}$. Het veld staat loodrecht op het staafje en wijst in het blad. Je laat een stroom door het staafje lopen, zodat de draadjes net niet meer gespannen zijn.
+
+    \begin{question}
+        In welke zin moet de stroom lopen?
+
+        De stroom loopt \wordChoice{\choice[correct]{naar rechts}\choice{naar links}}.
+
+        \begin{hint}
+            In welke zin moet de lorentzkracht wijzen om de draadjes te ontlasten?
+        \end{hint}
+
+        \begin{solution}\nl
+            De lorentzkracht moet de zwaartekracht opheffen en dus naar boven wijzen. Met de middenvinger in het blad wijst de duim naar boven als de wijsvinger naar rechts wijst: de stroom loopt naar rechts.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Hoe groot moet de stroom zijn?
+
+        \[ I = \answer[tolerance=0.02,onlineshowanswerbutton]{0.78} \, \mathrm{A} \]
+
+        \begin{solution}\nl
+            \underline{Gegevens:}
+            \begin{align*}
+                & \ell = 10\,\mathrm{cm} = 0{,}10\,\mathrm{m} & & m = 4{,}0\,\mathrm{g} = 4{,}0 \cdot 10^{-3}\,\mathrm{kg} & & B = 0{,}50\,\mathrm{T}
+            \end{align*}
+
+            \underline{Gevraagd:} $I$
+
+            \underline{Oplossing:} De draadjes zijn niet meer gespannen als de lorentzkracht even groot is als de zwaartekracht.
+            \begin{align*}
+                F_L &= F_z \\
+                B \cdot I \cdot \ell &= m \cdot g \\
+                I &= \frac{m \cdot g}{B \cdot \ell} = \frac{4{,}0 \cdot 10^{-3}\,\mathrm{kg} \cdot 9{,}81\,\mathrm{m/s^2}}{0{,}50\,\mathrm{T} \cdot 0{,}10\,\mathrm{m}} = \boxed{7{,}8 \cdot 10^{-1}\,\mathrm{A}}
+            \end{align*}
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+\end{document}

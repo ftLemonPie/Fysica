@@ -1,0 +1,187 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (gedeeld, geen verwijzingen naar hoofdstukken die niet in elke cursus staan)
+\title{Logaritmen}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Wat een logaritme is, de rekenregels, een onbekende in de exponent berekenen en logaritmische schalen (pH en decibel).
+\end{abstract}
+\maketitle
+\label{app:exponentieel_logaritmen}
+
+\section{Wat is een logaritme?}\label{sec:wat-is-logaritme}
+Tot welke macht moet je $10$ verheffen om $1000$ te krijgen? Tot de derde macht. Dat getal $3$ heet de logaritme van $1000$.
+
+\begin{definition}[foldable=true,title={Logaritme}]\nl
+    De \textbf{logaritme} van een positief getal $x$ is de exponent waartoe je $10$ moet verheffen om $x$ te krijgen:
+    \[
+        \log x = y \quad \Leftrightarrow \quad 10^{y} = x
+    \]
+    Met grondtal $\mathrm{e}$ spreken we van de \textbf{natuurlijke logaritme}:
+    \[
+        \ln x = y \quad \Leftrightarrow \quad \mathrm{e}^{y} = x
+    \]
+    Van nul of van een negatief getal bestaat er geen logaritme.
+\end{definition}
+
+De logaritme en de macht zijn elkaars omgekeerde, zoals een vierkantswortel en een kwadraat. Op je rekenmachine staan ze daarom meestal op dezelfde toets.
+
+\begin{example}[foldable=true,title={Logaritmen uit het hoofd}]\nl
+    \begin{align*}
+        \log 100 &= 2 && \text{want } 10^{2} = 100 \\
+        \log 1 &= 0 && \text{want } 10^{0} = 1 \\
+        \log 0{,}001 &= -3 && \text{want } 10^{-3} = 0{,}001 \\
+        \ln \mathrm{e} &= 1 && \text{want } \mathrm{e}^{1} = \mathrm{e}
+    \end{align*}
+    Voor andere getallen gebruik je je rekenmachine: $\log 50 = 1{,}70$. Dat klopt: $50$ ligt tussen $10$ en $100$, dus de logaritme ligt tussen $1$ en $2$.
+\end{example}
+
+\begin{proposition}[foldable=true,title={Rekenregels}]\nl
+    Voor positieve getallen $a$ en $b$:
+    \begin{align*}
+        \log (a \cdot b) &= \log a + \log b \\
+        \log \frac{a}{b} &= \log a - \log b \\
+        \log \left(a^{n}\right) &= n \cdot \log a
+    \end{align*}
+    Dezelfde regels gelden voor $\ln$.
+\end{proposition}
+
+\begin{question}
+    Tussen welke twee gehele getallen ligt $\log 3500$?
+
+    \begin{multipleChoice}
+        \choice{tussen $2$ en $3$}
+        \choice[correct]{tussen $3$ en $4$}
+        \choice{tussen $35$ en $36$}
+        \choice{tussen $3000$ en $4000$}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        $3500$ ligt tussen $1000 = 10^{3}$ en $10\,000 = 10^{4}$. De logaritme ligt dus tussen $3$ en $4$.
+    \end{solution}
+\end{question}
+
+\section{Een onbekende in de exponent}\label{sec:onbekende-exponent}
+Zoek je na hoeveel tijd een hoeveelheid bereikt is, dan staat de onbekende in de exponent. Met de derde rekenregel haal je ze naar beneden.
+
+\begin{proposition}[foldable=true,title={Stappenplan}]\nl
+    \begin{enumerate}
+        \item Zonder de macht af: deel beide leden door de beginwaarde.
+        \item Neem van beide leden de logaritme.
+        \item Breng de exponent voor de logaritme.
+        \item Los op naar de onbekende.
+    \end{enumerate}
+    Je mag $\log$ of $\ln$ gebruiken, zolang je in beide leden dezelfde neemt.
+\end{proposition}
+
+\begin{example}[foldable=true,title={Wanneer zijn er een miljoen bacteriën?}]\nl
+    Een cultuur start met $500$ bacteriën en verdubbelt elke $20$ minuten. Na hoeveel tijd zijn er een miljoen?
+
+    \begin{solution}\nl
+        \underline{Gegevens:} $N_0 = 500$, $N = 1{,}0 \cdot 10^{6}$, $T_2 = 20\,\mathrm{min}$
+
+        \underline{Gevraagd:} $t$
+
+        \underline{Oplossing:}
+        \begin{align*}
+            N &= N_0 \cdot 2^{t/T_2} \\
+            2^{t/T_2} &= \frac{N}{N_0} = \frac{1{,}0 \cdot 10^{6}}{500} = 2000 && \text{(macht afzonderen)} \\
+            \log \left(2^{t/T_2}\right) &= \log 2000 && \text{(logaritme van beide leden)} \\
+            \frac{t}{T_2} \cdot \log 2 &= \log 2000 && \text{(exponent naar voren)} \\
+            t &= T_2 \cdot \frac{\log 2000}{\log 2} = 20\,\mathrm{min} \cdot 10{,}97 = 219\,\mathrm{min} = \boxed{1{,}3 \cdot 10^{4}\,\mathrm{s}}
+        \end{align*}
+        Controle: na $10$ verdubbelingen zijn er $500 \cdot 1024 = 512\,000$ en na $11$ verdubbelingen $1\,024\,000$. Het antwoord van bijna $11$ verdubbelingen klopt dus.
+    \end{solution}
+\end{example}
+
+\begin{example}[foldable=true,title={Halveringstijd berekenen uit een macht van e}]\nl
+    Een daling is gegeven door $N = N_0 \cdot \mathrm{e}^{-k \cdot t}$. Na één halveringstijd is $N = \frac{N_0}{2}$:
+    \begin{align*}
+        \mathrm{e}^{-k \cdot T_{1/2}} &= \frac{1}{2} \\
+        -k \cdot T_{1/2} &= \ln \frac{1}{2} = -\ln 2 && \text{(natuurlijke logaritme van beide leden)} \\
+        T_{1/2} &= \frac{\ln 2}{k}
+    \end{align*}
+    met $\ln 2 \approx 0{,}693$.
+\end{example}
+
+\begin{question}
+    Je zoekt $t$ in $\left(\frac{1}{2}\right)^{t/8} = 0{,}20$. Welke uitdrukking is juist?
+
+    \begin{multipleChoice}
+        \choice{$t = 8 \cdot \log \frac{0{,}20}{0{,}5}$}
+        \choice[correct]{$t = 8 \cdot \frac{\log 0{,}20}{\log 0{,}5}$}
+        \choice{$t = 8 \cdot \frac{0{,}20}{0{,}5}$}
+        \choice{$t = \frac{1}{8} \cdot \frac{\log 0{,}20}{\log 0{,}5}$}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Uit $\frac{t}{8} \cdot \log 0{,}5 = \log 0{,}20$ volgt $t = 8 \cdot \frac{\log 0{,}20}{\log 0{,}5} = 18{,}6$. Let op: een quotiënt van logaritmen is niet hetzelfde als de logaritme van een quotiënt.
+    \end{solution}
+\end{question}
+
+\section{Logaritmische schalen}\label{sec:logaritmische-schaal}
+Het zachtste geluid dat je kan horen, heeft een intensiteit van $10^{-12}\,\mathrm{W/m^2}$. Bij de pijngrens is dat ongeveer $1\,\mathrm{W/m^2}$: duizend miljard keer meer. Op een gewone schaal kan je die getallen niet samen tonen. Op een \textbf{logaritmische schaal} staan de machten van $10$ even ver van elkaar, zie figuur~\ref{fig:logschaal}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[x=0.85cm]
+            \draw[-{Latex[length=2.5mm]}, thick] (-0.4,0) -- (13,0);
+            \foreach \i in {0,2,...,12} {
+                \pgfmathtruncatemacro{\e}{\i-12}
+                \pgfmathtruncatemacro{\d}{10*\i}
+                \draw[thick] (\i,-0.12) -- (\i,0.12);
+                \node[above, font=\footnotesize] at (\i,0.15) {$10^{\e}$};
+                \node[below, font=\footnotesize, blue!70!black] at (\i,-0.15) {$\d$};
+            }
+            \node[above, font=\footnotesize] at (6,0.7) {intensiteit $I$ ($\mathrm{W/m^2}$)};
+            \node[below, font=\footnotesize, blue!70!black] at (6,-0.65) {geluidsniveau $L$ (dB)};
+            \foreach \x/\t in {0/{gehoordrempel}, 6/{gesprek}, 12/{pijngrens}} {
+                \draw[-{Latex[length=2mm]}, black!60] (\x,-1.6) -- (\x,-1.2);
+                \node[below, font=\footnotesize] at (\x,-1.6) {\t};
+            }
+        \end{tikzpicture}
+    \end{center}
+    \caption{De intensiteit van geluid op een logaritmische schaal, met eronder het geluidsniveau in decibel. Elke stap van $10\,\mathrm{dB}$ betekent een tien keer grotere intensiteit.}
+    \label{fig:logschaal}
+\end{figure}
+%---------------------------
+
+\begin{proposition}[foldable=true,title={Twee bekende logaritmische schalen}]\nl
+    \begin{itemize}
+        \item \textbf{Geluidsniveau} in decibel (dB):
+        \[
+            L = 10 \cdot \log \frac{I}{I_0} \qquad \text{met } I_0 = 10^{-12}\,\mathrm{W/m^2}
+        \]
+        \item \textbf{pH} van een oplossing, met de concentratie $[\mathrm{H_3O^+}]$ in mol per liter:
+        \[
+            \mathrm{pH} = -\log [\mathrm{H_3O^+}]
+        \]
+    \end{itemize}
+    Op zulke schalen betekent een gelijke \textbf{stap} telkens een gelijke \textbf{factor}.
+\end{proposition}
+
+\begin{example}[foldable=true,title={Van intensiteit naar decibel en van pH naar concentratie}]\nl
+    \textbf{Geluid.} Een machine geeft op je werkplek een intensiteit van $1{,}0 \cdot 10^{-5}\,\mathrm{W/m^2}$:
+    \[
+        L = 10 \cdot \log \frac{1{,}0 \cdot 10^{-5}\,\mathrm{W/m^2}}{10^{-12}\,\mathrm{W/m^2}} = 10 \cdot \log 10^{7} = 10 \cdot 7 = \boxed{70\,\mathrm{dB}}
+    \]
+    Komt er een tweede, even luide machine bij, dan verdubbelt de intensiteit. Het geluidsniveau wordt niet $140\,\mathrm{dB}$, maar stijgt met $10 \cdot \log 2 = 3\,\mathrm{dB}$ tot $73\,\mathrm{dB}$.
+
+    \textbf{pH.} Een oplossing heeft $\mathrm{pH} = 5{,}2$. De concentratie vind je met de omgekeerde bewerking, een macht van $10$:
+    \[
+        [\mathrm{H_3O^+}] = 10^{-\mathrm{pH}} = 10^{-5{,}2} = \boxed{6{,}3 \cdot 10^{-6}\,\mathrm{mol/L}}
+    \]
+\end{example}
+
+\begin{question}
+    Vul aan. Stijgt het geluidsniveau met $20\,\mathrm{dB}$, dan is de intensiteit \wordChoice{\choice{$2$ keer}\choice{$20$ keer}\choice[correct]{$100$ keer}} zo groot. Daalt de pH van $4$ naar $3$, dan is de concentratie $[\mathrm{H_3O^+}]$ \wordChoice{\choice[correct]{$10$ keer zo groot}\choice{$10$ keer zo klein}\choice{$1$ mol per liter groter}}.
+
+    \begin{solution}\nl
+        $20\,\mathrm{dB}$ zijn twee stappen van $10\,\mathrm{dB}$: $10 \cdot 10 = 100$. Door het minteken in de formule hoort bij een kleinere pH een grotere concentratie, een factor $10$ per eenheid.
+    \end{solution}
+\end{question}
+
+\end{document}

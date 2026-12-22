@@ -1,0 +1,124 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Kracht tussen evenwijdige geleiders}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Twee evenwijdige stroomvoerende draden oefenen een lorentzkracht op elkaar uit: elke draad bevindt zich in het magnetisch veld van de andere.
+\end{abstract}
+\maketitle
+\label{ond:lorentzkracht_evenwijdige_geleiders}
+
+\section{Kracht tussen twee evenwijdige stroomvoerende geleiders}\label{sec:evenwijdige-geleiders}
+Een stroomvoerende draad maakt een magnetisch veld, zie~\verwijs[Grootte van het magnetisch veld]{eq:B_rechte_geleider}{magnetisme_rechte_geleider}. Ligt er een tweede stroomvoerende draad in dat veld, dan ondervindt die een lorentzkracht. Omgekeerd ligt de eerste draad in het veld van de tweede. Twee evenwijdige stroomvoerende draden oefenen dus een kracht op elkaar uit, zonder dat er een magneet in de buurt is.
+
+Neem twee lange, evenwijdige draden op een afstand $d$ van elkaar, met stromen $I_1$ en $I_2$. We bepalen de kracht op een stuk met lengte $\ell$ van draad 2.
+\begin{itemize}
+    \item Draad 1 maakt op de plaats van draad 2 een veld $B_1 = \dfrac{\mu_0 \cdot I_1}{2\pi \cdot d}$.
+    \item Dat veld staat loodrecht op draad 2 (de veldlijnen zijn cirkels rond draad 1), dus $\sin\alpha = 1$.
+    \item De lorentzkracht op draad 2 is $F_L = B_1 \cdot I_2 \cdot \ell$.
+\end{itemize}
+Voor de zin gebruik je eerst de rechterhandregel (zin van $\vec{B}_1$ bij draad 2) en daarna de pistoolregel (zin van de kracht), zie figuur~\ref{fig:evenwijdige_draden}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.9\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            % (a) dezelfde stroomzin
+            \begin{scope}
+                \foreach \r in {0.7,1.4}{\draw[Mveldlijn] (\r,0) arc (0:360:\r);}
+                \stroomuit{d1}{0,0}
+                \node[below=2mm] at (d1) {$I_1$};
+                \stroomuit{d2}{2.1,0}
+                \node[below=2mm] at (d2) {$I_2$};
+                \draw[Mvector] (d2.north) -- ++(0,0.9) node[right]{$\vec{B}_1$};
+                \draw[kracht] (d2.west) -- ++(-0.8,0) node[above=1pt, fill=white, inner sep=1pt]{$\vec{F}_L$};
+                \node at (0.8,-2.0) {(a)};
+            \end{scope}
+            % (b) tegengestelde stroomzin
+            \begin{scope}[xshift=6cm]
+                \foreach \r in {0.7,1.4}{\draw[Mveldlijn] (\r,0) arc (0:360:\r);}
+                \stroomuit{e1}{0,0}
+                \node[below=2mm] at (e1) {$I_1$};
+                \stroomin{e2}{2.1,0}
+                \node[below=2mm] at (e2) {$I_2$};
+                \draw[Mvector] (e2.north) -- ++(0,0.9) node[right]{$\vec{B}_1$};
+                \draw[kracht] (e2.east) -- ++(0.8,0) node[above=1pt]{$\vec{F}_L$};
+                \node at (0.8,-2.0) {(b)};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{Twee evenwijdige draden in doorsnede, met de veldlijnen van draad 1. (a) Dezelfde stroomzin: draad 2 wordt naar draad 1 getrokken. (b) Tegengestelde stroomzin: draad 2 wordt weggeduwd. Op draad 1 werkt telkens een even grote kracht in de tegengestelde zin.}
+    \label{fig:evenwijdige_draden}
+\end{figure}
+%---------------------------
+
+\begin{proposition}[foldable=true,title={Kracht tussen evenwijdige stroomvoerende geleiders}]\nl
+    Twee lange, evenwijdige draden op een afstand $d$ van elkaar, met stromen $I_1$ en $I_2$, oefenen op elkaar een kracht uit. Op een stuk met lengte $\ell$ is de grootte
+    \begin{equation}\label{eq:F_evenwijdige_draden}
+        F_L = B_1 \cdot I_2 \cdot \ell = \frac{\mu_0 \cdot I_1 \cdot I_2 \cdot \ell}{2\pi \cdot d}
+    \end{equation}
+    \begin{itemize}
+        \item Stromen in \textbf{dezelfde zin}: de draden \textbf{trekken elkaar aan}.
+        \item Stromen in \textbf{tegengestelde zin}: de draden \textbf{stoten elkaar af}.
+    \end{itemize}
+    Beide draden ondervinden een even grote kracht in tegengestelde zin, zoals de derde wet van Newton (actie en reactie) voorspelt.
+\end{proposition}
+
+Let op: bij stromen geldt ``gelijke stroomzin trekt aan''. Bij ladingen en bij magneetpolen is het net omgekeerd: gelijke ladingen en gelijknamige polen stoten elkaar af.
+
+%---------------------------
+\begin{example}[foldable=true,title={Startkabels}]\nl
+    Je start een auto met startkabels. Door de twee kabels loopt een stroom van $150\,\mathrm{A}$: in de ene kabel van de hulpbatterij naar de auto, in de andere terug. Over een lengte van $1{,}5\,\mathrm{m}$ liggen de kabels evenwijdig, op $2{,}0\,\mathrm{cm}$ van elkaar. Bereken de kracht tussen de kabels en zeg of ze elkaar aantrekken of afstoten.
+
+    \begin{remark}[title={Denkstap}]\nl
+        Lopen de stromen in dezelfde of in tegengestelde zin? Bereken eerst het veld van de ene kabel op de plaats van de andere, daarna de lorentzkracht op die andere kabel.
+    \end{remark}
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & I_1 = I_2 = 150\,\mathrm{A} & & d = 2{,}0\,\mathrm{cm} = 2{,}0 \cdot 10^{-2}\,\mathrm{m} & & \ell = 1{,}5\,\mathrm{m}
+        \end{align*}
+
+        \underline{Gevraagd:} $F_L$ en de zin
+
+        \underline{Oplossing:} Het veld van kabel 1 op de plaats van kabel 2 volgt uit het veld van een rechte geleider:
+        \begin{align*}
+            B_1 &= \frac{\mu_0 \cdot I_1}{2\pi \cdot d} = \frac{4\pi \cdot 10^{-7}\,\mathrm{T\cdot m/A} \cdot 150\,\mathrm{A}}{2\pi \cdot 2{,}0 \cdot 10^{-2}\,\mathrm{m}} = 1{,}5 \cdot 10^{-3}\,\mathrm{T}
+        \end{align*}
+        Dat veld staat loodrecht op kabel 2. De lorentzkracht op kabel 2 is
+        \begin{align*}
+            F_L &= B_1 \cdot I_2 \cdot \ell = 1{,}5 \cdot 10^{-3}\,\mathrm{T} \cdot 150\,\mathrm{A} \cdot 1{,}5\,\mathrm{m} = \boxed{3{,}4 \cdot 10^{-1}\,\mathrm{N}}
+        \end{align*}
+        De stromen lopen in tegengestelde zin (heen en terug), dus de kabels \textbf{stoten elkaar af}.
+    \end{solution}
+\end{example}
+%---------------------------
+
+\begin{question}
+    Twee evenwijdige draden ondervinden een kracht $F$. Je verdubbelt de stroom in \textbf{beide} draden. Hoe groot wordt de kracht?
+
+    \begin{multipleChoice}
+        \choice{$F$}
+        \choice{$2F$}
+        \choice[correct]{$4F$}
+        \choice{$F/2$}
+    \end{multipleChoice}
+
+    \begin{hint}
+        Wat gebeurt er met het veld van draad 1? En met de kracht op draad 2 in dat veld?
+    \end{hint}
+
+    \begin{solution}\nl
+        Het veld $B_1$ wordt twee keer zo groot, omdat $I_1$ verdubbelt. De kracht $F_L = B_1 \cdot I_2 \cdot \ell$ verdubbelt daardoor nog eens, omdat ook $I_2$ verdubbelt. In totaal wordt de kracht $2 \cdot 2 = 4$ keer zo groot.
+    \end{solution}
+\end{question}
+
+\begin{remark}[expandable=true,title={Extra: de definitie van de ampère}]\nl
+    Tot 2019 was de ampère gedefinieerd met de kracht tussen twee evenwijdige draden: \emph{1 ampère is de stroom die, in twee lange evenwijdige draden op 1 meter van elkaar in vacuüm, een kracht van $2 \cdot 10^{-7}\,\mathrm{N}$ per meter draad veroorzaakt.} Controleer zelf met vergelijking~\eqref{eq:F_evenwijdige_draden} dat dit klopt. Sinds 2019 is de ampère vastgelegd via de elementaire lading: $1\,\mathrm{A}$ is een stroom van $\dfrac{1}{1{,}602\,176\,634 \cdot 10^{-19}}$ elementaire ladingen per seconde.
+\end{remark}
+
+\end{document}

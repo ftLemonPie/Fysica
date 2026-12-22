@@ -1,0 +1,106 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (6 BCTE, LPD 4 F: massadefect en bindingsenergie bespreken, uitdrukkelijk zonder berekeningen)
+\title{Massa en energie}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    De formule van Einstein, het massadeficit en de bindingsenergie van een kern, zonder berekeningen.
+\end{abstract}
+\maketitle
+\label{ond:atoomkern_bindingsenergie_6BCTE}
+
+\section{Massa is een vorm van energie}\label{sec:rustenergie_6BCTE}
+In de chemie leerde je dat de totale massa bij een reactie behouden blijft. Je balans in het labo bevestigt dat. Albert Einstein toonde in 1905 dat dit niet het hele verhaal is: massa is zelf een vorm van energie. Massa kan omgezet worden in andere vormen van energie en omgekeerd.
+
+\begin{proposition}[foldable=true,title={Formule van Einstein}]\nl
+    Bij een massa $m$ hoort een energie
+    \begin{equation}\label{eq:rustenergie_6BCTE}
+        E = m \cdot c^2
+    \end{equation}
+    met $E$ in joule, $m$ in kilogram en $c = 3{,}00 \cdot 10^{8}\,\mathrm{m/s}$ de lichtsnelheid. Verdwijnt er bij een reactie massa, dan komt er energie vrij.
+\end{proposition}
+
+Het getal $c^2$ is enorm groot. Bij een heel kleine massa hoort dus al heel veel energie. Zou je één gram massa volledig omzetten in energie, dan kan een grote kerncentrale daar ongeveer een dag elektriciteit mee leveren.
+
+\begin{remark}[title={Waarom merk je dat niet in het labo?}]\nl
+    Ook bij een verbranding verdwijnt er een beetje massa, want er komt energie vrij. Dat beetje is ongeveer een miljoen keer kleiner dan bij een kernreactie. Zelfs de beste balans merkt het niet. Daarom mag je in de chemie rekenen alsof de massa behouden blijft.
+\end{remark}
+
+\begin{question}
+    Wat zegt de formule $E = m \cdot c^2$?
+
+    \begin{multipleChoice}
+        \choice{Een voorwerp heeft alleen energie als het met de lichtsnelheid beweegt.}
+        \choice[correct]{Massa is een vorm van energie: bij een kleine massa hoort heel veel energie.}
+        \choice{Hoe meer energie je gebruikt, hoe zwaarder je wordt.}
+        \choice{Bij een kernreactie blijft de massa altijd precies gelijk.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De formule geeft de energie die bij een massa hoort, ook als het voorwerp stilstaat. Door de factor $c^2$ is die energie zeer groot.
+    \end{solution}
+\end{question}
+
+\section{Massadeficit en bindingsenergie}\label{sec:massadeficit_6BCTE}
+Neem twee losse protonen en twee losse neutronen en vergelijk ze met een heliumkern. De kern bestaat uit precies dezelfde deeltjes. Toch is ze lichter, zie figuur~\ref{fig:massadeficit_6BCTE}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[nn/.style={circle, thin, draw=black!50, top color=black!10, bottom color=black!40, minimum size=6mm}]
+            % balans: links de losse nucleonen (zwaarder, lager), rechts de kern
+            \draw[thick, black!70] (0,0) -- (0,2.2);
+            \draw[thick, black!70] (-0.8,0) -- (0.8,0);
+            \draw[line width=1.5pt, black!70] (-3,1.9) -- (3,2.5);
+            \fill[black!70] (0,2.2) circle (2pt);
+            \draw[black!60] (-3,1.9) -- (-4.1,0.6) (-3,1.9) -- (-1.9,0.6);
+            \draw[line width=1.2pt, black!70] (-4.3,0.6) -- (-1.7,0.6);
+            \draw[black!60] (3,2.5) -- (1.9,1.2) (3,2.5) -- (4.1,1.2);
+            \draw[line width=1.2pt, black!70] (1.7,1.2) -- (4.3,1.2);
+            \node[poslading, minimum size=5mm] at (-3.75,0.88) {$+$};
+            \node[poslading, minimum size=5mm] at (-3.25,0.88) {$+$};
+            \node[nn, minimum size=5mm] at (-2.75,0.88) {};
+            \node[nn, minimum size=5mm] at (-2.25,0.88) {};
+            \node[poslading, minimum size=5mm] at (2.83,1.47) {$+$};
+            \node[nn, minimum size=5mm] at (3.17,1.47) {};
+            \node[nn, minimum size=5mm] at (2.83,1.78) {};
+            \node[poslading, minimum size=5mm] at (3.17,1.78) {$+$};
+            \node[below, align=center, font=\small] at (-3,0.5) {losse nucleonen};
+            \node[below, align=center, font=\small] at (3,1.1) {heliumkern};
+        \end{tikzpicture}
+    \end{center}
+    \caption{Een denkbeeldige balans: twee protonen en twee neutronen zijn samen ongeveer $0{,}8\,\%$ zwaarder dan de heliumkern die je ermee kan vormen. Het verschil is het massadeficit. (Schets, niet op schaal.)}
+    \label{fig:massadeficit_6BCTE}
+\end{figure}
+%---------------------------
+
+Waar is die massa naartoe? De sterke kernkracht trekt de nucleonen naar elkaar toe. Daarbij komt energie vrij, zoals er ook energie vrijkomt als een steen op de grond valt. Die energie komt van een deel van de massa.
+
+\begin{definition}[foldable=true,title={Massadeficit en bindingsenergie}]\nl
+    \begin{itemize}
+        \item Het \textbf{massadeficit} (of \textbf{massadefect}) is het verschil tussen de massa van de losse nucleonen en de massa van de kern. Een kern is altijd lichter dan haar losse nucleonen samen.
+        \item De \textbf{bindingsenergie} is de energie die vrijkomt als de kern gevormd wordt uit losse nucleonen. Het is ook de energie die je nodig hebt om de kern weer volledig uit elkaar te halen.
+    \end{itemize}
+    De massa die ontbreekt (massadeficit) en de energie die vrijkwam (bindingsenergie) horen bij elkaar volgens $E = m \cdot c^2$.
+\end{definition}
+
+Niet elke kern is even stevig gebonden. In een middelgrote kern, zoals ijzer, zitten de nucleonen het stevigst vast. In zeer lichte en in zeer zware kernen zitten ze minder vast. Dat is de sleutel tot kernenergie: gaan nucleonen naar een kern waarin ze steviger vastzitten, dan verdwijnt er massa en komt er energie vrij.
+
+\begin{question}
+    Welke uitspraken over een heliumkern zijn juist? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{De kern is lichter dan twee losse protonen en twee losse neutronen samen.}
+        \choice[correct]{Bij het vormen van de kern komt energie vrij.}
+        \choice{De ontbrekende massa is gewoon weg.}
+        \choice[correct]{Om de kern uit elkaar te halen, moet je energie toevoegen.}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        Bij het vormen van de kern komt de bindingsenergie vrij. De ontbrekende massa is dus niet weg, maar omgezet in energie. Om de kern uit elkaar te halen, moet je dezelfde energie weer toevoegen.
+    \end{solution}
+\end{question}
+
+\end{document}

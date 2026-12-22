@@ -1,0 +1,140 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+%gedeeld 1 uur en 2 uur: enkel stof uit inductie_verschijnsel en inductie_toepassingen
+\title{Vragen elektromagnetische inductie}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Conceptuele vragen: wanneer ontstaat er een inductiespanning, waarvan hangt ze af en hoe werken de toepassingen?
+\end{abstract}
+\maketitle
+
+\section{Conceptuele vragen inductie}
+
+%———————————————————————————————————————
+% VRAAG 1: wanneer wijst de meter uit
+\begin{question}
+    Een spoel is aangesloten op een gevoelige stroommeter. In welke situaties wijst de meter uit? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{Je duwt een staafmagneet in de spoel.}
+        \choice{Een staafmagneet ligt stil in de spoel.}
+        \choice[correct]{Je trekt de spoel weg van een stilliggende magneet.}
+        \choice[correct]{Je draait een magneet die voor de spoel ligt een halve toer om.}
+        \choice{Je beweegt de magneet en de spoel samen, even snel in dezelfde zin.}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        Er ontstaat enkel een inductiestroom als het magnetisch veld (de flux) door de spoel \textbf{verandert}. Dat gebeurt als de magneet of de spoel beweegt ten opzichte van de andere, of als de magneet draait. Liggen ze stil ten opzichte van elkaar, dan verandert er niets, ook al bewegen ze samen.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% VRAAG 2: zin van de uitwijking
+\begin{question}
+    Als je de noordpool van een magneet in een spoel duwt, wijst de naald van de stroommeter naar rechts uit. Wat zie je als je de \textbf{zuidpool} uit de spoel trekt?
+
+    \begin{multipleChoice}
+        \choice[correct]{De naald wijst naar rechts uit.}
+        \choice{De naald wijst naar links uit.}
+        \choice{De naald wijst niet uit.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Een andere pool keert de zin van de stroom om. Een andere bewegingszin keert hem nog eens om. Twee keer omkeren geeft dezelfde zin als in het begin: de naald wijst naar rechts uit.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% VRAAG 3: twee spoelen, schakelaar
+\begin{question}
+    Twee spoelen staan naast elkaar. De eerste spoel is via een schakelaar verbonden met een batterij, de tweede met een stroommeter. Wanneer wijst de meter uit? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{op het moment dat je de schakelaar sluit}
+        \choice{zolang de schakelaar gesloten is en de stroom constant is}
+        \choice[correct]{op het moment dat je de schakelaar opent}
+        \choice{zolang de schakelaar open is}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        Enkel bij het sluiten en bij het openen verandert de stroom in de eerste spoel en dus ook het magnetisch veld door de tweede spoel. Bij een constante stroom is het veld constant en is er geen inductie.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% VRAAG 4: flux kwalitatief
+\begin{question}
+    Een vlakke spoel ligt in een homogeen magnetisch veld. Welke van deze veranderingen wekt \textbf{geen} inductiespanning op?
+
+    \begin{multipleChoice}
+        \choice{De spoel kantelen, zodat ze schuiner op het veld komt te staan.}
+        \choice{De spoel samenknijpen, zodat haar oppervlak kleiner wordt.}
+        \choice{Het veld sterker maken.}
+        \choice[correct]{De spoel evenwijdig verschuiven, zonder ze te draaien, binnen het homogene veld.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Bij het verschuiven binnen een homogeen veld blijft het aantal veldlijnen door de spoel hetzelfde: de flux verandert niet. Bij de andere drie verandert de flux wel.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% VRAAG 5: grootte
+\begin{question}
+    Je laat een magneet door een spoel vallen en meet een spanningspiek van $2\,\mathrm{mV}$. Wat doe je om een grotere piek te krijgen? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{de magneet van hoger laten vallen}
+        \choice[correct]{een spoel met meer windingen gebruiken}
+        \choice{een stroommeter met een grotere schaal gebruiken}
+        \choice[correct]{een sterkere magneet gebruiken}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        Van hoger vallen geeft een grotere snelheid: de flux verandert sneller. Meer windingen en een sterkere magneet geven ook een grotere spanning. De meter verandert niets aan de opgewekte spanning.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% VRAAG 6: toepassingen
+\begin{question}
+    Koppel elke toepassing aan de oorzaak waardoor het veld door de spoel verandert.
+
+    De fietscomputer: \wordChoice{\choice[correct]{een bewegende magneet}\choice{een wisselstroom in een spoel}\choice{een trillend membraan}}.
+
+    Draadloos laden: \wordChoice{\choice{een bewegende magneet}\choice[correct]{een wisselstroom in een spoel}\choice{een trillend membraan}}.
+
+    De dynamische microfoon: \wordChoice{\choice{een bewegende magneet}\choice{een wisselstroom in een spoel}\choice[correct]{een trillend membraan}}.
+
+    \begin{solution}\nl
+        Bij de fietscomputer schiet het magneetje op de spaak voorbij de spoel. Bij draadloos laden maakt een wisselstroom in de lader een veranderend veld. Bij de microfoon doet het geluid het membraan met het spoeltje trillen bij een vaste magneet.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% VRAAG 7: centrales
+\begin{question}
+    Welke van deze opwekkers van elektrische energie werkt \textbf{niet} met een generator?
+
+    \begin{multipleChoice}
+        \choice{een kerncentrale}
+        \choice{een windturbine}
+        \choice[correct]{een zonnepaneel}
+        \choice{een waterkrachtcentrale}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Een zonnepaneel zet licht rechtstreeks om in elektrische energie, zonder magneet en zonder beweging. De andere drie laten een generator draaien.
+    \end{solution}
+\end{question}
+%———————————————————————————————————————
+
+\end{document}

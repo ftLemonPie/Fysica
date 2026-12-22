@@ -1,0 +1,182 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{De bouw van de atoomkern}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Protonen en neutronen, de notatie van een nuclide, isotopen, de grootte van een kern en de sterke interactie die de kern samenhoudt.
+\end{abstract}
+\maketitle
+\label{ond:atoomkern_bouw}
+
+\section{Protonen en neutronen}\label{sec:bouw-kern}
+Een atoomkern bestaat uit protonen en neutronen. Omdat ze allebei in de kern zitten, noemen we ze samen \textbf{nucleonen} of kerndeeltjes. Het aantal protonen bepaalt over welk element het gaat: elke kern met zes protonen is een koolstofkern. Het aantal neutronen kan verschillen.
+
+\begin{definition}[foldable=true,title={Atoomnummer, neutronengetal en massagetal}]\nl
+    \begin{itemize}
+        \item Het \textbf{atoomnummer} $Z$ is het aantal protonen in de kern. Het is ook het rangnummer van het element in het periodiek systeem.
+        \item Het \textbf{neutronengetal} $N$ is het aantal neutronen in de kern.
+        \item Het \textbf{massagetal} $A$ is het totale aantal nucleonen: $A = Z + N$.
+    \end{itemize}
+\end{definition}
+
+Een kern met een bepaald aantal protonen en neutronen noemen we een \textbf{nuclide}. We noteren ze met het symbool van het element, met het massagetal linksboven en het atoomnummer linksonder.
+
+\begin{definition}[foldable=true,title={Notatie van een nuclide}]\nl
+    Een nuclide van het element X noteren we als
+    \[
+        {}^{A}_{Z}\mathrm{X} \qquad \text{of korter als X-}A
+    \]
+    Zo is $\ce{^{235}_{92}U}$ of U-235 een uraniumkern met $92$ protonen en $235 - 92 = 143$ neutronen. In lopende tekst schrijven we ook uranium-235.
+\end{definition}
+
+Het atoomnummer volgt eigenlijk al uit het symbool van het element. We schrijven het toch, omdat het helpt bij het opstellen van kernreacties. Ook losse deeltjes krijgen zo'n notatie, zie tabel~\ref{tab:notatie_deeltjes}.
+
+\begin{table}[ht!]
+    \begin{center}
+        \begin{tabular}{l c l}
+            \toprule
+            deeltje & notatie & uitleg \\
+            \midrule
+            proton & $\ce{^{1}_{1}p}$ of $\ce{^{1}_{1}H}$ & een waterstofkern \\
+            neutron & $\ce{^{1}_{0}n}$ & lading $0$, massagetal $1$ \\
+            elektron & $\ce{^{0}_{-1}e}$ & lading $-e$, geen nucleon \\
+            positron & $\ce{^{0}_{+1}e}$ & antideeltje van het elektron \\
+            alfadeeltje & $\ce{^{4}_{2}He}$ & een heliumkern \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    \caption{Notatie van deeltjes in kernreacties. Het getal onderaan is de lading in eenheden $e$, het getal bovenaan het aantal nucleonen.}
+    \label{tab:notatie_deeltjes}
+\end{table}
+
+\begin{question}
+    Hoeveel neutronen zitten er in een kern $\ce{^{56}_{26}Fe}$?
+
+    \begin{multipleChoice}
+        \choice{$26$}
+        \choice[correct]{$30$}
+        \choice{$56$}
+        \choice{$82$}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        $N = A - Z = 56 - 26 = 30$.
+    \end{solution}
+\end{question}
+
+\section{Isotopen}\label{sec:isotopen}
+Kernen van hetzelfde element kunnen een verschillend aantal neutronen hebben. Waterstof bijvoorbeeld bestaat in drie vormen, zie figuur~\ref{fig:isotopen_waterstof}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \node[poslading] at (0,0) {$+$};
+            \node[below=6mm, align=center] at (0,0) {waterstof-1\\$\ce{^{1}_{1}H}$};
+            \begin{scope}[xshift=3cm]
+                \node[poslading] at (-0.18,0) {$+$};
+                \node[circle, thin, draw=black!50, top color=black!10, bottom color=black!40, minimum size=6mm] at (0.18,0) {};
+                \node[below=6mm, align=center] at (0,0) {deuterium\\$\ce{^{2}_{1}H}$};
+            \end{scope}
+            \begin{scope}[xshift=6cm]
+                \node[circle, thin, draw=black!50, top color=black!10, bottom color=black!40, minimum size=6mm] at (-0.18,-0.1) {};
+                \node[circle, thin, draw=black!50, top color=black!10, bottom color=black!40, minimum size=6mm] at (0.18,-0.1) {};
+                \node[poslading] at (0,0.22) {$+$};
+                \node[below=6mm, align=center] at (0,0) {tritium\\$\ce{^{3}_{1}H}$};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{De drie isotopen van waterstof. Elke kern heeft één proton (rood), maar het aantal neutronen (grijs) verschilt.}
+    \label{fig:isotopen_waterstof}
+\end{figure}
+%---------------------------
+
+\begin{definition}[foldable=true,title={Isotopen}]\nl
+    \textbf{Isotopen} zijn nucliden van hetzelfde element: ze hebben hetzelfde atoomnummer $Z$, maar een verschillend aantal neutronen $N$ en dus een verschillend massagetal $A$.
+\end{definition}
+
+Isotopen hebben hetzelfde aantal elektronen en dus dezelfde chemische eigenschappen. Hun kernen kunnen wel sterk verschillen: C-12 is stabiel, C-14 is radioactief. Daarover meer in het hoofdstuk over radioactiviteit.
+
+\begin{question}
+    Welke nucliden zijn isotopen van elkaar? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{$\ce{^{235}_{92}U}$ en $\ce{^{238}_{92}U}$}
+        \choice{$\ce{^{14}_{6}C}$ en $\ce{^{14}_{7}N}$}
+        \choice[correct]{$\ce{^{12}_{6}C}$ en $\ce{^{14}_{6}C}$}
+        \choice{$\ce{^{40}_{19}K}$ en $\ce{^{40}_{20}Ca}$}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        Isotopen hebben hetzelfde atoomnummer. C-14 en N-14 hebben hetzelfde massagetal, maar een ander atoomnummer: het zijn verschillende elementen. Hetzelfde geldt voor K-40 en Ca-40.
+    \end{solution}
+\end{question}
+
+\section{De grootte van een kern}\label{sec:grootte-kern}
+Een atoomkern heeft een diameter van ongeveer $10^{-15}\,\mathrm{m}$ tot $10^{-14}\,\mathrm{m}$, een atoom ongeveer $10^{-10}\,\mathrm{m}$. Het atoom is dus tienduizend tot honderdduizend keer groter dan zijn kern. Zou je de kern vergroten tot een knikker van $1\,\mathrm{cm}$, dan zou het atoom ongeveer een kilometer groot zijn. Toch zit bijna alle massa van het atoom in de kern: een proton is ongeveer $1800$ keer zwaarder dan een elektron.
+
+\section{Wat houdt de kern samen?}\label{sec:sterke-interactie-kern}
+In een kern zitten de protonen dicht op elkaar. Ze hebben allemaal een positieve lading en stoten elkaar dus af met de elektrische kracht van Coulomb. Hoe groot is die kracht?
+
+%---------------------------
+\begin{example}[foldable=true,title={Elektrische kracht tussen twee protonen in een kern}]\nl
+    Twee protonen in een kern liggen op $2{,}0\cdot 10^{-15}\,\mathrm{m}$ van elkaar. Bereken de elektrische kracht tussen de twee protonen en vergelijk met de gravitatiekracht tussen beide.
+
+    \begin{remark}[title={Denkstap}]\nl
+        De afstand is zeer klein. Omdat de kracht omgekeerd evenredig is met het kwadraat van de afstand, verwacht je een grote kracht.
+    \end{remark}
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & Q_1 = Q_2 = e = 1{,}60 \cdot 10^{-19}\,\mathrm{C} & & r = 2{,}0 \cdot 10^{-15}\,\mathrm{m}\\
+            & m_p = 1{,}67 \cdot 10^{-27}\,\mathrm{kg} & & G = 6{,}67 \cdot 10^{-11}\,\mathrm{N \cdot m^2/kg^2}
+        \end{align*}
+
+        \underline{Gevraagd:} $F_e$ en $F_g$
+
+        \underline{Oplossing:} De protonen stoten elkaar af volgens de wet van Coulomb, zie vergelijking~\verwijs[in Coulombkracht]{eq:coulombkracht}{elektrische_krachtwerking_coulombkracht}.
+        \begin{align*}
+            F_e &= k \cdot \frac{|Q_1| \cdot |Q_2|}{r^2} = 8{,}99 \cdot 10^{9}\,\frac{\mathrm{N \cdot m^2}}{\mathrm{C^2}} \cdot \frac{(1{,}60 \cdot 10^{-19}\,\mathrm{C})^2}{(2{,}0 \cdot 10^{-15}\,\mathrm{m})^2} = \boxed{5{,}8 \cdot 10^{1}\,\mathrm{N}}
+        \end{align*}
+        Dat is ongeveer het gewicht van een voorwerp van $6\,\mathrm{kg}$, op één proton. Voor de gravitatiekracht gebruiken we de gravitatiewet van Newton, met de gravitatieconstante $G$:
+        \begin{align*}
+            F_g &= G \cdot \frac{m_p^2}{r^2} = 6{,}67 \cdot 10^{-11}\,\frac{\mathrm{N \cdot m^2}}{\mathrm{kg^2}} \cdot \frac{(1{,}67 \cdot 10^{-27}\,\mathrm{kg})^2}{(2{,}0 \cdot 10^{-15}\,\mathrm{m})^2} = \boxed{4{,}7 \cdot 10^{-35}\,\mathrm{N}}
+        \end{align*}
+        De gravitatie is ongeveer $10^{36}$ keer zwakker. Ze kan de kern dus zeker niet samenhouden.
+    \end{solution}
+\end{example}
+%---------------------------
+
+Er moet dus een andere, aantrekkende kracht zijn die sterker is dan de elektrische afstoting. Dat is een uitloper van de sterke interactie tussen de quarks, zie~\verwijs[Elementaire deeltjes en interacties]{sec:interacties}{atoomkern_deeltjes}.
+
+\begin{proposition}[foldable=true,title={De residuele sterke interactie}]\nl
+    De nucleonen in een kern worden bij elkaar gehouden door de \textbf{(residuele) sterke interactie}, ook kernkracht genoemd.
+    \begin{itemize}
+        \item Ze werkt tussen alle nucleonen: proton en proton, proton en neutron, neutron en neutron.
+        \item Ze is altijd \textbf{aantrekkend} en op korte afstand veel sterker dan de elektrische afstoting.
+        \item Ze heeft een zeer \textbf{kort bereik}: op meer dan ongeveer $3 \cdot 10^{-15}\,\mathrm{m}$ is ze verwaarloosbaar.
+    \end{itemize}
+\end{proposition}
+
+Door dat korte bereik voelt een nucleon enkel zijn directe buren. De elektrische afstoting werkt wel tussen alle protonen in de kern. In grote kernen wint de afstoting dus terrein. Neutronen helpen: ze trekken aan via de sterke interactie, maar stoten niet af. Daarom hebben zware kernen meer neutronen dan protonen, zoals U-238 met $92$ protonen en $146$ neutronen. Is de verhouding niet goed, dan is de kern instabiel en radioactief.
+
+\begin{question}
+    Waarom bevat een stabiele zware kern meer neutronen dan protonen?
+
+    \begin{multipleChoice}
+        \choice[correct]{Neutronen dragen bij aan de aantrekkende sterke interactie zonder elektrische afstoting.}
+        \choice{Neutronen trekken de protonen elektrisch aan.}
+        \choice{Neutronen zijn lichter dan protonen.}
+        \choice{De sterke interactie werkt enkel tussen neutronen.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Neutronen hebben geen lading. Ze voegen aantrekking toe via de sterke interactie, maar geen afstoting. Zo compenseren ze de elektrische afstoting tussen de vele protonen.
+    \end{solution}
+\end{question}
+
+\end{document}

@@ -1,0 +1,158 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Vraagstukken lorentzkracht: basisoefeningen}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Basisoefeningen op de lorentzkracht op een stroomvoerende geleider en op een bewegende lading, met de stroom of de snelheid loodrecht op het veld.
+\end{abstract}
+\maketitle
+
+\section{Lorentzkracht op een stroomvoerende geleider}
+
+%———————————————————————————————————————
+% BASIS 1: F_L op een draad + zin
+\begin{exercise}
+    Een horizontale draad van $20\,\mathrm{cm}$ ligt in een homogeen magnetisch veld van $80\,\mathrm{mT}$ dat in het blad wijst. Door de draad loopt een stroom van $2{,}5\,\mathrm{A}$ naar rechts. Bereken de lorentzkracht op de draad.
+
+    \[ F_L = \answer[tolerance=0.001,onlineshowanswerbutton]{0.040} \, \mathrm{N} \]
+
+    De kracht wijst \wordChoice{\choice[correct]{naar boven}\choice{naar onder}\choice{naar rechts}\choice{uit het blad}}.
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & \ell = 20\,\mathrm{cm} = 0{,}20\,\mathrm{m} & & B = 80\,\mathrm{mT} = 8{,}0 \cdot 10^{-2}\,\mathrm{T} & & I = 2{,}5\,\mathrm{A} & & \alpha = 90^\circ
+        \end{align*}
+
+        \underline{Gevraagd:} $F_L$ en de zin
+
+        \underline{Oplossing:} De draad staat loodrecht op het veld, dus $\sin\alpha = 1$.
+        \begin{align*}
+            F_L &= B \cdot I \cdot \ell = 8{,}0 \cdot 10^{-2}\,\mathrm{T} \cdot 2{,}5\,\mathrm{A} \cdot 0{,}20\,\mathrm{m} = \boxed{4{,}0 \cdot 10^{-2}\,\mathrm{N}}
+        \end{align*}
+        Pistoolregel: wijsvinger naar rechts, middenvinger in het blad. De duim wijst naar boven.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 2: B berekenen
+\begin{exercise}
+    Een draad van $50\,\mathrm{cm}$ staat loodrecht op een homogeen magnetisch veld. Er loopt een stroom van $12\,\mathrm{A}$ door en hij ondervindt een kracht van $0{,}15\,\mathrm{N}$. Hoe sterk is het magnetisch veld?
+
+    \[ B = \answer[tolerance=0.6,onlineshowanswerbutton]{25} \, \mathrm{mT} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & \ell = 50\,\mathrm{cm} = 0{,}50\,\mathrm{m} & & I = 12\,\mathrm{A} & & F_L = 0{,}15\,\mathrm{N} & & \alpha = 90^\circ
+        \end{align*}
+
+        \underline{Gevraagd:} $B$
+
+        \underline{Oplossing:} We vormen $F_L = B \cdot I \cdot \ell$ om naar $B$.
+        \begin{align*}
+            B &= \frac{F_L}{I \cdot \ell} = \frac{0{,}15\,\mathrm{N}}{12\,\mathrm{A} \cdot 0{,}50\,\mathrm{m}} = \boxed{2{,}5 \cdot 10^{-2}\,\mathrm{T}}
+        \end{align*}
+        Dat is $25\,\mathrm{mT}$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 3: I berekenen
+\begin{exercise}
+    Tussen de polen van een magneet is het veld $0{,}40\,\mathrm{T}$. Een stukje draad van $6{,}0\,\mathrm{cm}$ ligt loodrecht op dat veld en ondervindt een kracht van $36\,\mathrm{mN}$. Bereken de stroomsterkte in de draad.
+
+    \[ I = \answer[tolerance=0.04,onlineshowanswerbutton]{1.5} \, \mathrm{A} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & B = 0{,}40\,\mathrm{T} & & \ell = 6{,}0\,\mathrm{cm} = 6{,}0 \cdot 10^{-2}\,\mathrm{m} & & F_L = 36\,\mathrm{mN} = 3{,}6 \cdot 10^{-2}\,\mathrm{N}
+        \end{align*}
+
+        \underline{Gevraagd:} $I$
+
+        \underline{Oplossing:} We vormen $F_L = B \cdot I \cdot \ell$ om naar $I$.
+        \begin{align*}
+            I &= \frac{F_L}{B \cdot \ell} = \frac{3{,}6 \cdot 10^{-2}\,\mathrm{N}}{0{,}40\,\mathrm{T} \cdot 6{,}0 \cdot 10^{-2}\,\mathrm{m}} = \boxed{1{,}5 \cdot 10^{0}\,\mathrm{A}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+\section{Lorentzkracht op een bewegende lading}
+
+%———————————————————————————————————————
+% BASIS 4: F_L op een elektron
+\begin{exercise}
+    Een elektron beweegt met een snelheid van $5{,}0 \cdot 10^{6}\,\mathrm{m/s}$ loodrecht op een magnetisch veld van $2{,}0\,\mathrm{mT}$. Bereken de lorentzkracht op het elektron.
+
+    \[ F_L = \answer[tolerance=0.04,onlineshowanswerbutton]{1.6} \cdot 10^{\answer{-15}} \, \mathrm{N} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & |q| = e = 1{,}602 \cdot 10^{-19}\,\mathrm{C} & & v = 5{,}0 \cdot 10^{6}\,\mathrm{m/s} & & B = 2{,}0\,\mathrm{mT} = 2{,}0 \cdot 10^{-3}\,\mathrm{T}
+        \end{align*}
+
+        \underline{Gevraagd:} $F_L$
+
+        \underline{Oplossing:} Het elektron beweegt loodrecht op het veld, dus $\sin\alpha = 1$.
+        \begin{align*}
+            F_L &= |q| \cdot v \cdot B = 1{,}602 \cdot 10^{-19}\,\mathrm{C} \cdot 5{,}0 \cdot 10^{6}\,\mathrm{m/s} \cdot 2{,}0 \cdot 10^{-3}\,\mathrm{T} = \boxed{1{,}6 \cdot 10^{-15}\,\mathrm{N}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 5: F_L op een heliumkern
+\begin{exercise}
+    Een heliumkern heeft een lading van $+3{,}2 \cdot 10^{-19}\,\mathrm{C}$. Ze vliegt met een snelheid van $1{,}5 \cdot 10^{7}\,\mathrm{m/s}$ loodrecht op een magnetisch veld van $1{,}2\,\mathrm{T}$. Bereken de lorentzkracht op de heliumkern.
+
+    \[ F_L = \answer[tolerance=0.1,onlineshowanswerbutton]{5.8} \cdot 10^{\answer{-12}} \, \mathrm{N} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & q = 3{,}2 \cdot 10^{-19}\,\mathrm{C} & & v = 1{,}5 \cdot 10^{7}\,\mathrm{m/s} & & B = 1{,}2\,\mathrm{T}
+        \end{align*}
+
+        \underline{Gevraagd:} $F_L$
+
+        \underline{Oplossing:} De heliumkern beweegt loodrecht op het veld, dus $\sin\alpha = 1$.
+        \begin{align*}
+            F_L &= |q| \cdot v \cdot B = 3{,}2 \cdot 10^{-19}\,\mathrm{C} \cdot 1{,}5 \cdot 10^{7}\,\mathrm{m/s} \cdot 1{,}2\,\mathrm{T} = \boxed{5{,}8 \cdot 10^{-12}\,\mathrm{N}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 6: snelheid berekenen
+\begin{exercise}
+    Een ion met lading $+e$ beweegt loodrecht op een magnetisch veld van $0{,}20\,\mathrm{T}$ en ondervindt een lorentzkracht van $4{,}8 \cdot 10^{-14}\,\mathrm{N}$. Bereken de snelheid van het ion.
+
+    \[ v = \answer[tolerance=0.04,onlineshowanswerbutton]{1.5} \cdot 10^{\answer{6}} \, \mathrm{m/s} \]
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & |q| = e = 1{,}602 \cdot 10^{-19}\,\mathrm{C} & & B = 0{,}20\,\mathrm{T} & & F_L = 4{,}8 \cdot 10^{-14}\,\mathrm{N}
+        \end{align*}
+
+        \underline{Gevraagd:} $v$
+
+        \underline{Oplossing:} We vormen $F_L = |q| \cdot v \cdot B$ om naar $v$.
+        \begin{align*}
+            v &= \frac{F_L}{|q| \cdot B} = \frac{4{,}8 \cdot 10^{-14}\,\mathrm{N}}{1{,}602 \cdot 10^{-19}\,\mathrm{C} \cdot 0{,}20\,\mathrm{T}} = \boxed{1{,}5 \cdot 10^{6}\,\mathrm{m/s}}
+        \end{align*}
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+\end{document}

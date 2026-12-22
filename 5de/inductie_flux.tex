@@ -1,0 +1,112 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Magnetische flux berekenen}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    De magnetische flux door een vlak oppervlak in een homogeen magnetisch veld: formule, eenheid en de drie manieren om de flux te veranderen.
+\end{abstract}
+\maketitle
+\label{ond:inductie_flux}
+
+\section{De formule voor de magnetische flux}\label{sec:flux}
+In~\verwijs[Magnetische flux]{sec:flux-kwalitatief}{inductie_verschijnsel} zagen we dat de flux door een oppervlak groter is als het veld sterker is, als het oppervlak groter is en als het oppervlak meer loodrecht op de veldlijnen staat. Nu maken we dat kwantitatief.
+
+De stand van een oppervlak beschrijven we met de \textbf{normaal} $\vec{n}$: een pijl die loodrecht op het oppervlak staat. De hoek $\alpha$ is de hoek tussen het magnetisch veld en die normaal, zie figuur~\ref{fig:flux_normaal}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.9\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \foreach \hoek/\nr [count=\i from 0] in {90/(a), 30/(b), 0/(c)}{
+                \begin{scope}[xshift=\i*5.0cm]
+                    \foreach \y in {-1.2,-0.8,...,1.2}{\draw[Mveldlijn, opacity=0.5] (-2.8,\y) -- (1.6,\y);}
+                    \draw[line width=3pt, orange!80!black] (\hoek:1.0) -- (\hoek+180:1.0);
+                    \draw[-{Latex[length=2.5mm]}, line width=0.9pt] (0,0) -- (\hoek-90:1.05) node[fill=white, inner sep=1pt, anchor={\hoek+90}]{$\vec{n}$};
+                    \node at (0,-2.0) {\nr};
+                \end{scope}
+            }
+            \draw[black!70] (5.0,0) ++(0:0.55) arc (0:-60:0.55);
+            \node[fill=white, inner sep=1pt] at ($(5.0,0)+(-30:0.8)$) {$\alpha$};
+            \node[teal!100!black, above] at (1.6,1.2) {$\vec{B}$};
+        \end{tikzpicture}
+    \end{center}
+    \caption{Een winding (oranje, van opzij gezien) met haar normaal $\vec{n}$ in een homogeen veld. (a) $\alpha = 0^\circ$: de flux is maximaal, $\Phi = B \cdot A$. (b) $\alpha = 60^\circ$: de flux is de helft van het maximum. (c) $\alpha = 90^\circ$: de flux is nul.}
+    \label{fig:flux_normaal}
+\end{figure}
+%---------------------------
+
+\begin{definition}[foldable=true,title={Magnetische flux}]\nl
+    De magnetische flux door een vlak oppervlak met oppervlakte $A$ in een homogeen magnetisch veld $B$ is
+    \begin{equation}\label{eq:flux}
+        \Phi = B \cdot A \cdot \cos\alpha
+    \end{equation}
+    met $\alpha$ de hoek tussen $\vec{B}$ en de normaal op het oppervlak. De eenheid is de \textbf{weber}: $1\,\mathrm{Wb} = 1\,\mathrm{T \cdot m^2}$.
+    \begin{itemize}
+        \item Oppervlak loodrecht op het veld ($\alpha = 0^\circ$): $\Phi = B \cdot A$, de grootst mogelijke flux.
+        \item Oppervlak evenwijdig met het veld ($\alpha = 90^\circ$): $\Phi = 0$.
+    \end{itemize}
+\end{definition}
+
+\begin{remark}[expandable=true,title={Let op met de hoek}]\nl
+    De hoek $\alpha$ is de hoek tussen het veld en de \textbf{normaal}, niet de hoek tussen het veld en het oppervlak zelf. Staat een winding loodrecht op de veldlijnen, dan is de normaal evenwijdig met het veld: $\alpha = 0^\circ$ en $\cos\alpha = 1$.
+\end{remark}
+
+\begin{remark}[expandable=true,title={Flux en het aantal veldlijnen}]\nl
+    Je kan de flux voorstellen als het aantal veldlijnen dat door het oppervlak gaat. Dat beeld helpt om te begrijpen wanneer de flux groter of kleiner wordt. Het blijft wel een beeld: hoeveel veldlijnen je tekent, kies je zelf. De flux zelf is een grootheid met een vaste waarde, die je berekent met vergelijking~\eqref{eq:flux}.
+\end{remark}
+
+%---------------------------
+\begin{example}[foldable=true,title={Flux door een rechthoekige winding}]\nl
+    Een rechthoekige winding van $8{,}0\,\mathrm{cm}$ bij $5{,}0\,\mathrm{cm}$ hangt in een homogeen magnetisch veld van $0{,}40\,\mathrm{T}$. Bereken de flux door de winding als de winding loodrecht op de veldlijnen staat, en als de normaal een hoek van $60^\circ$ maakt met het veld.
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & A = 8{,}0\,\mathrm{cm} \cdot 5{,}0\,\mathrm{cm} = 40\,\mathrm{cm^2} = 4{,}0 \cdot 10^{-3}\,\mathrm{m^2} & & B = 0{,}40\,\mathrm{T}
+        \end{align*}
+
+        \underline{Gevraagd:} $\Phi$ bij $\alpha = 0^\circ$ en bij $\alpha = 60^\circ$
+
+        \underline{Oplossing:} We gebruiken de definitie van de flux, vergelijking~\eqref{eq:flux}. Staat de winding loodrecht op het veld, dan is $\alpha = 0^\circ$:
+        \begin{align*}
+            \Phi &= B \cdot A \cdot \cos\alpha = 0{,}40\,\mathrm{T} \cdot 4{,}0 \cdot 10^{-3}\,\mathrm{m^2} \cdot \cos 0^\circ = \boxed{1{,}6 \cdot 10^{-3}\,\mathrm{Wb}}
+        \end{align*}
+        Bij $\alpha = 60^\circ$:
+        \begin{align*}
+            \Phi &= 0{,}40\,\mathrm{T} \cdot 4{,}0 \cdot 10^{-3}\,\mathrm{m^2} \cdot \cos 60^\circ = \boxed{8{,}0 \cdot 10^{-4}\,\mathrm{Wb}}
+        \end{align*}
+        Let op: $1\,\mathrm{cm^2} = 10^{-4}\,\mathrm{m^2}$.
+    \end{solution}
+\end{example}
+%---------------------------
+
+\begin{question}
+    Een winding staat loodrecht op een homogeen magnetisch veld. Je draait de winding tot haar normaal een hoek van $60^\circ$ maakt met het veld. Wat gebeurt er met de flux?
+
+    \begin{multipleChoice}
+        \choice{De flux blijft gelijk.}
+        \choice[correct]{De flux wordt twee keer zo klein.}
+        \choice{De flux wordt nul.}
+        \choice{De flux wordt twee keer zo groot.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Bij loodrechte stand is $\cos 0^\circ = 1$. Na het draaien is $\cos 60^\circ = 0{,}5$: de flux wordt twee keer zo klein.
+    \end{solution}
+\end{question}
+
+\section{De flux veranderen}\label{sec:flux-veranderen}
+Uit $\Phi = B \cdot A \cdot \cos\alpha$ lees je de drie manieren af om de flux te veranderen. Elke manier geeft een inductiespanning, zoals in de proeven van~\verwijs[De proeven van Faraday]{sec:proef-inductie}{inductie_verschijnsel}.
+
+\begin{proposition}[foldable=true,title={Drie manieren om de flux te veranderen}]\nl
+    \begin{itemize}
+        \item $B$ verandert: een magneet beweegt ten opzichte van de spoel, of een elektromagneet wordt in- of uitgeschakeld.
+        \item $A$ verandert: een geleider schuift over rails in een veld, zodat de kring groter wordt.
+        \item $\alpha$ verandert: een winding draait in een veld (zo werkt een generator).
+    \end{itemize}
+\end{proposition}
+
+\end{document}

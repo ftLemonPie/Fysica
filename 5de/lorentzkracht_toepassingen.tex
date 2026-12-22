@@ -1,0 +1,127 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Toepassingen met vrije ladingen}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Toepassingen van de lorentzkracht op vrij bewegende ladingen: de massaspectrometer, het cyclotron en de Hall-sensor.
+\end{abstract}
+\maketitle
+\label{ond:lorentzkracht_toepassingen}
+
+\section{Toepassingen met vrije ladingen}\label{sec:toepassingen-vrije-ladingen}
+Een magnetisch veld buigt bewegende geladen deeltjes af zonder hun snelheid te veranderen, zie~\verwijs[De lorentzkracht verricht geen arbeid]{sec:lorentzkracht-geen-arbeid}{lorentzkracht_lading}. Hoe sterk een deeltje afbuigt, hangt af van zijn lading, zijn massa en zijn snelheid. Dat gebruiken we in heel wat toestellen.
+
+%---------------------------
+\begin{example}[foldable=true,title={Massaspectrometer}]\nl
+    Met een massaspectrometer bepalen scheikundigen en forensische labo's welke atomen en moleculen in een staal zitten. Het staal wordt eerst geïoniseerd: de deeltjes krijgen een lading. Een elektrisch veld versnelt de ionen, zodat ze allemaal met dezelfde snelheid een gebied met een homogeen magnetisch veld binnenkomen. Daar beschrijven ze een halve cirkel en vallen ze op een detector, zie figuur~\ref{fig:massaspectrometer}.
+
+    Ionen met dezelfde lading en dezelfde snelheid buigen minder sterk af als ze zwaarder zijn: een zwaarder ion is moeilijker van richting te veranderen. Zware ionen maken dus een grotere cirkel en komen verder op de detector terecht. Uit de plaats op de detector volgt de massa van het ion. Zo kan je bijvoorbeeld verschillende isotopen van hetzelfde element van elkaar scheiden.
+
+    \begin{center}
+        \begin{tikzpicture}
+            \veldraster{uit}{-0.3}{0.3}{4.5}{2.4}
+            \draw[line width=1.5pt] (-0.5,0) -- (-0.15,0) (0.15,0) -- (4.7,0);
+            \node[below, font=\small] at (2.7,-0.05) {detector};
+            \draw[snelheid] (0,-1.1) -- (0,-0.3) node[left]{$\vec{v}$};
+            \node[left, font=\small] at (-0.2,-0.9) {ionen};
+            \draw[red!80!black, line width=1pt] (0,0) arc (180:0:1.2);
+            \draw[orange!80!black, line width=1pt] (0,0) arc (180:0:1.7);
+            \node[red!80!black, font=\small, fill=white, inner sep=1pt] at (1.2,1.45) {licht};
+            \node[orange!80!black, font=\small, fill=white, inner sep=1pt] at (2.3,1.95) {zwaar};
+        \end{tikzpicture}
+        \captionof{figure}{Principe van een massaspectrometer. Positieve ionen komen onderaan binnen in een magnetisch veld uit het blad en beschrijven een halve cirkel. Zwaardere ionen maken een grotere cirkel.}
+        \label{fig:massaspectrometer}
+    \end{center}
+\end{example}
+%---------------------------
+
+%---------------------------
+\begin{example}[foldable=true,title={Cyclotron}]\nl
+    Een cyclotron is een deeltjesversneller. Het bestaat uit twee holle, D-vormige metalen dozen in een sterk magnetisch veld, met een smalle spleet ertussen, zie figuur~\ref{fig:cyclotron}. In het midden worden geladen deeltjes vrijgelaten, bijvoorbeeld protonen.
+    \begin{itemize}
+        \item In de dozen buigt het magnetisch veld de deeltjes af in een halve cirkel.
+        \item Telkens als een deeltje de spleet oversteekt, versnelt een spanning tussen de dozen het deeltje.
+        \item Een sneller deeltje maakt een grotere cirkel. Zo beschrijven de deeltjes een spiraal naar buiten, tot ze aan de rand met een grote snelheid het toestel verlaten.
+    \end{itemize}
+    Ziekenhuizen gebruiken cyclotrons om radioactieve stoffen te maken voor medische beeldvorming (PET-scans) en voor protontherapie tegen kanker.
+
+    \begin{center}
+        \begin{tikzpicture}
+            \fill[gray!20] (-0.15,0) -- (-0.15,2.2) arc (90:270:2.2) -- cycle;
+            \fill[gray!20] (0.15,0) -- (0.15,2.2) arc (90:-90:2.2) -- cycle;
+            \draw[line width=0.6pt] (-0.15,-2.2) -- (-0.15,2.2) arc (90:270:2.2);
+            \draw[line width=0.6pt] (0.15,-2.2) -- (0.15,2.2) arc (90:-90:2.2);
+            \draw[red!80!black, line width=0.8pt] plot[smooth, domain=0:-1260, samples=150, variable=\t] ({(0.15+0.0013*abs(\t))*cos(\t+90)},{(0.15+0.0013*abs(\t))*sin(\t+90)});
+            \draw[snelheid] (-0.1,-1.79) -- ++(-1.1,0) node[below]{$\vec{v}$};
+            \node[font=\small] at (-1.3,0) {D};
+            \node[font=\small] at (1.3,0.3) {D};
+            \node[velduit] at (-1.5,1.3) {};
+            \node[font=\small, teal!100!black, right] at (-1.35,1.3) {$\vec{B}$};
+        \end{tikzpicture}
+        \captionof{figure}{Bovenaanzicht van een cyclotron (schets, niet op schaal). In de twee D-vormige dozen buigt het magnetisch veld de deeltjes af, in de spleet worden ze versneld. De baan is een spiraal naar buiten.}
+        \label{fig:cyclotron}
+    \end{center}
+\end{example}
+%---------------------------
+
+%---------------------------
+\begin{example}[foldable=true,title={Hall-sensor}]\nl
+    Stuur een stroom door een dun plaatje halfgeleider en plaats het loodrecht op een magnetisch veld, zie figuur~\ref{fig:hallsensor}. De bewegende ladingsdragers in het plaatje ondervinden een lorentzkracht en worden naar één kant van het plaatje geduwd. Daardoor wordt die kant negatief en de overkant positief: tussen de twee zijkanten ontstaat een kleine spanning, de \textbf{hallspanning} $U_H$. Die spanning is recht evenredig met het magnetisch veld. Een Hall-sensor is dus een eenvoudige \textbf{magneetveldmeter}.
+
+    \begin{center}
+        \begin{tikzpicture}
+            \fill[gray!15] (0,0) rectangle (4,1.8);
+            \draw[line width=0.6pt] (0,0) rectangle (4,1.8);
+            \veldraster[0.45]{in}{0.4}{0.25}{3.55}{1.6}
+            \draw[stroom] (-1.2,0.9) -- (0,0.9) node[above left]{$I$};
+            \draw[line width=0.8pt] (4,0.9) -- (4.8,0.9);
+            \foreach \x in {0.6,1.4,2.2,3.0,3.8}{\node[blue!70!black, font=\small\bfseries] at (\x,2.05) {$-$}; \node[red!70!black, font=\small\bfseries] at (\x,-0.25) {$+$};}
+            \neglading{el}{2.0,0.9}
+            \draw[snelheid] (el.west) -- ++(-0.8,0) node[below=1pt, fill=white, inner sep=1pt]{$\vec{v}$};
+            \draw[kracht] (el.north) -- ++(0,0.55);
+            \draw (5.6,0.9) circle (0.3) node{V};
+            \draw (4.3,2.3) -- (5.6,2.3) -- (5.6,1.2) (4.3,-0.5) -- (5.6,-0.5) -- (5.6,0.6);
+            \draw (2.0,2.3) -- (4.3,2.3) (2.0,-0.5) -- (4.3,-0.5);
+            \fill (2.0,2.3) circle (0.6mm) (2.0,-0.5) circle (0.6mm);
+            \node[right] at (5.9,0.9) {$U_H$};
+        \end{tikzpicture}
+        \captionof{figure}{Een Hall-sensor in een magnetisch veld in het blad. De elektronen bewegen tegen de stroomzin in en worden door de lorentzkracht naar boven geduwd. Tussen de boven- en de onderkant ontstaat de hallspanning $U_H$.}
+        \label{fig:hallsensor}
+    \end{center}
+
+    Hall-sensoren zitten in smartphones (het elektronisch kompas), in fietscomputers en snelheidsmeters (een magneetje op het wiel passeert de sensor), in borstelloze motoren en in contactloze schakelaars.
+\end{example}
+%---------------------------
+
+\begin{question}
+    In een massaspectrometer komen twee soorten ionen met dezelfde lading en dezelfde snelheid in het magnetisch veld. Ion A maakt een grotere halve cirkel dan ion B. Wat kan je besluiten?
+
+    \begin{multipleChoice}
+        \choice[correct]{Ion A is zwaarder dan ion B.}
+        \choice{Ion A is lichter dan ion B.}
+        \choice{Ion A ondervindt een grotere lorentzkracht dan ion B.}
+        \choice{Ion A wordt door het magnetisch veld sneller gemaakt dan ion B.}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Beide ionen ondervinden een even grote lorentzkracht, want ze hebben dezelfde lading en dezelfde snelheid. Een zwaarder ion verandert met dezelfde kracht minder snel van richting en maakt dus een grotere cirkel. Het magnetisch veld verandert de snelheid niet: de lorentzkracht verricht geen arbeid.
+    \end{solution}
+\end{question}
+
+\begin{remark}[expandable=true,title={Extra: de snelheidsfilter}]\nl
+    Laat geladen deeltjes tussen twee geladen platen door bewegen, in een gebied waar ook een magnetisch veld is. Het elektrisch veld duwt een positief deeltje naar de negatieve plaat, het magnetisch veld kan het naar de andere kant duwen. Enkel voor één welbepaalde snelheid heffen de twee krachten elkaar op en vliegt het deeltje rechtdoor:
+    \[ |q| \cdot E = |q| \cdot v \cdot B \quad \Rightarrow \quad v = \frac{E}{B} \]
+    Tragere deeltjes buigen af naar de ene kant, snellere naar de andere kant. Achter een smalle opening blijven enkel deeltjes met de snelheid $v = E/B$ over. Zo zorgt men in een massaspectrometer dat alle ionen dezelfde snelheid hebben. Met een veld van $3{,}0 \cdot 10^{4}\,\mathrm{N/C}$ en $0{,}15\,\mathrm{T}$ laat de filter enkel deeltjes met $v = 2{,}0 \cdot 10^{5}\,\mathrm{m/s}$ door, wat hun lading of massa ook is.
+
+    Bij de totale kracht op een lading tellen we hier de elektrische en de magnetische kracht op. Die som noemt men internationaal de lorentzkracht: $\vec{F} = q \cdot \vec{E} + (\text{magnetische kracht})$.
+\end{remark}
+
+\begin{remark}[expandable=true,title={Extra: hoe groot is de hallspanning?}]\nl
+    In een Hall-sensor hopen de ladingen zich op tot het elektrisch veld tussen de zijkanten de lorentzkracht juist opheft, zoals in een snelheidsfilter: $|q| \cdot E = |q| \cdot v \cdot B$. Voor een homogeen veld tussen de zijkanten op een afstand $d$ is $E = U_H/d$. Daaruit volgt
+    \[ U_H = v \cdot B \cdot d \]
+    Bij een gegeven stroom is de snelheid van de ladingsdragers vast, dus is de hallspanning recht evenredig met $B$.
+\end{remark}
+
+\end{document}

@@ -499,6 +499,18 @@ end
     end
   end
 
+  -- Lokale correctie 22/12/26 (Daan): \ref en \eqref hebben twee rondes nodig (de eerste schrijft de .aux).
+  -- Ximera deed enkel een tweede ronde als de titel ontbrak, zodat verwijzingen online "??" (of een oud nummer) gaven.
+  if not cmd.this_is_a_retry and cmd.log_file and path.exists(cmd.log_file) then
+    local logtext = pl.file.read(cmd.log_file) or ""
+    if logtext:find("There were undefined references", 1, true)
+    or logtext:find("Rerun to get cross-references right", 1, true) then
+      log:infof("Undefined or changed references in %s; recompiling once more", file.relative_path)
+      cmd.status_post_command = "RETRY_COMPILATION"
+      return cmd
+    end
+  end
+
   remove_empty_paragraphs(dom)
   --add_dependencies(dom, file)    -- IS THIS NEEDED???
 

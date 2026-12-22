@@ -1,0 +1,250 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Soorten radioactief verval}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Alfaverval, bèta-min- en bèta-plusverval en gammastraling: wat gebeurt er in de kern, hoe stel je een vervalvergelijking op en hoe verschuift een kern op de nuclidekaart.
+\end{abstract}
+\maketitle
+\label{ond:radioactiviteit_straling}
+
+\section{Drie soorten straling}\label{sec:soorten-straling}
+Al snel na de ontdekking van radioactiviteit merkte men dat er verschillende soorten straling bestaan. Ze kregen de namen van de eerste letters van het Griekse alfabet: alfa ($\alpha$), bèta ($\beta$) en gamma ($\gamma$). Pas later ontdekte men wat ze precies zijn: twee soorten deeltjes en een soort elektromagnetische straling, zie figuur~\ref{fig:soorten_straling}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[nn/.style={circle, thin, draw=black!50, top color=black!10, bottom color=black!40, minimum size=4mm, inner sep=0pt}, pp/.style={circle, thin, draw=black!50, top color=red!50, bottom color=red!90!black, minimum size=4mm, inner sep=0pt}]
+            \foreach \dx/\t in {0/{$\alpha$-verval}, 4.2/{$\beta^-$-verval}, 8.4/{$\gamma$-straling}} {
+                \begin{scope}[xshift=\dx cm]
+                    \fill[black!10] (0,0) circle (0.75);
+                    \foreach \a in {0,60,...,300} {\node[pp] at (\a:0.38) {};}
+                    \foreach \a in {30,90,...,330} {\node[nn] at (\a:0.62) {};}
+                    \node[pp] at (0,0) {};
+                    \node[below] at (0.6,-0.95) {\t};
+                \end{scope}
+            }
+            % alfadeeltje
+            \begin{scope}[shift={(1.6,0)}]
+                \node[pp] at (-0.17,0.17) {}; \node[nn] at (0.17,0.17) {}; \node[nn] at (-0.17,-0.17) {}; \node[pp] at (0.17,-0.17) {};
+                \draw[snelheid] (0.45,0) -- (1.2,0) node[above]{$\vec{v}$};
+                \node[above, font=\footnotesize] at (0,0.4) {$\ce{^{4}_{2}He}$};
+            \end{scope}
+            % elektron
+            \begin{scope}[shift={(5.8,0)}]
+                \node[neglading, minimum size=3mm, font=\tiny] at (0,0) {$-$};
+                \draw[snelheid] (0.25,0) -- (1.2,0) node[above]{$\vec{v}$};
+                \node[above, font=\footnotesize] at (0,0.2) {$\mathrm{e}^-$};
+            \end{scope}
+            % scheidingslijnen tussen de drie deelfiguren
+            \draw[dashed, black!40] (3.12,-1.4) -- (3.12,1.1);
+            \draw[dashed, black!40] (7.33,-1.4) -- (7.33,1.1);
+            % foton (golflijn, geen vector)
+            \begin{scope}[shift={(9.6,0)}]
+                \draw[orange!80!black, thick, domain=0:1.2, samples=80] plot ({\x},{0.15*sin(\x*1200)});
+                \draw[-{Latex[length=2.5mm]}, orange!80!black, thick] (1.2,0) -- (1.55,0);
+                \node[orange!80!black, above, font=\footnotesize] at (0.6,0.2) {$\gamma$};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{Bij alfaverval verlaat een heliumkern de kern, bij bèta-minverval een elektron. Gammastraling is een foton met een zeer hoge energie (golflijn). De pijl $\vec{v}$ is de snelheid van het uitgezonden deeltje. Protonen zijn rood, neutronen grijs.}
+    \label{fig:soorten_straling}
+\end{figure}
+%---------------------------
+
+Bij elk verval gelden twee behoudswetten. Daarmee kan je altijd nagaan welke dochterkern ontstaat.
+
+\begin{proposition}[foldable=true,title={Behoudswetten bij radioactief verval}]\nl
+    \begin{itemize}
+        \item Het \textbf{aantal nucleonen} blijft behouden: de som van de getallen bovenaan is links en rechts van de pijl gelijk.
+        \item De \textbf{lading} blijft behouden: de som van de getallen onderaan is links en rechts van de pijl gelijk.
+    \end{itemize}
+\end{proposition}
+
+\section{Alfaverval}\label{sec:alfaverval}
+Zeer zware kernen, zoals uranium, radium of polonium, hebben te veel nucleonen. Ze kunnen een klein, zeer stevig gebonden pakketje van twee protonen en twee neutronen uitstoten: een heliumkern. Dat pakketje noemen we een \textbf{alfadeeltje}.
+
+\begin{definition}[foldable=true,title={Alfaverval}]\nl
+    Bij \textbf{alfaverval} zendt een kern een alfadeeltje $\ce{^{4}_{2}He}$ uit. Het massagetal daalt met $4$, het atoomnummer met $2$:
+    \[
+        {}^{A}_{Z}\mathrm{X} \rightarrow {}^{A-4}_{Z-2}\mathrm{Y} + \ce{^{4}_{2}He}
+    \]
+\end{definition}
+
+\begin{example}[foldable=true,title={Alfaverval van radium-226}]\nl
+    Radium-226 is een alfastraler. Welke dochterkern ontstaat?
+
+    Bovenaan: $226 = A + 4$, dus $A = 222$. Onderaan: $88 = Z + 2$, dus $Z = 86$. In het periodiek systeem is element $86$ radon:
+    \[
+        \ce{^{226}_{88}Ra} \rightarrow \ce{^{222}_{86}Rn} + \ce{^{4}_{2}He}
+    \]
+    Radon is een edelgas. Het ontsnapt uit de bodem en is in België de belangrijkste natuurlijke bron van straling.
+\end{example}
+
+\section{Bèta-minverval}\label{sec:betaminverval}
+Een kern met te veel neutronen ligt rechts van de stabiliteitsvallei. Ze kan een neutron omzetten in een proton. Daarbij ontstaat een elektron dat de kern met grote snelheid verlaat: dat is een \textbf{bèta-mindeeltje}. Het elektron zat dus niet in de kern, het ontstaat pas bij het verval. Tegelijk ontstaat er een elektron-antineutrino $\bar{\nu}_e$, een neutraal deeltje met een zeer kleine massa dat bijna nergens mee reageert.
+
+\begin{definition}[foldable=true,title={Bèta-minverval}]\nl
+    Bij \textbf{bèta-minverval} ($\beta^-$) wordt in de kern een neutron omgezet in een proton:
+    \[
+        \ce{^{1}_{0}n} \rightarrow \ce{^{1}_{1}p} + \ce{^{0}_{-1}e} + \bar{\nu}_e
+    \]
+    Het massagetal blijft gelijk, het atoomnummer stijgt met $1$:
+    \[
+        {}^{A}_{Z}\mathrm{X} \rightarrow {}^{\phantom{+}A}_{Z+1}\mathrm{Y} + \ce{^{0}_{-1}e} + \bar{\nu}_e
+    \]
+\end{definition}
+
+\begin{example}[foldable=true,title={Bèta-minverval van koolstof-14}]\nl
+    Koolstof-14 heeft $6$ protonen en $8$ neutronen: dat zijn er te veel. Bij het verval stijgt het atoomnummer van $6$ naar $7$, het massagetal blijft $14$. Element $7$ is stikstof:
+    \[
+        \ce{^{14}_{6}C} \rightarrow \ce{^{14}_{7}N} + \ce{^{0}_{-1}e} + \bar{\nu}_e
+    \]
+    Controle: bovenaan $14 = 14 + 0$, onderaan $6 = 7 + (-1)$.
+\end{example}
+
+\begin{remark}[title={Bèta-verval op het niveau van de quarks}]\nl
+    Een neutron bestaat uit de quarks udd, een proton uit uud, zie~\verwijs[Elementaire deeltjes]{sec:bouwstenen}{atoomkern_deeltjes}. Bij bèta-minverval verandert dus één down-quark in een up-quark. Dat kan alleen via de \textbf{zwakke interactie}: het down-quark ($-\frac{1}{3}e$) wordt een up-quark ($+\frac{2}{3}e$) en zendt een $\mathrm{W}^-$-boson uit. Dat boson leeft extreem kort en wordt meteen een elektron en een antineutrino:
+    \[
+        \mathrm{d} \rightarrow \mathrm{u} + \mathrm{W}^- \qquad \mathrm{W}^- \rightarrow \mathrm{e}^- + \bar{\nu}_e
+    \]
+    Ook hier blijft de lading behouden: $-\frac{1}{3}e = +\frac{2}{3}e + (-e)$.
+\end{remark}
+
+\section{Bèta-plusverval en elektronvangst}\label{sec:betaplusverval}
+Een kern met te veel protonen ligt links van de stabiliteitsvallei. Ze kan een proton omzetten in een neutron. Daarbij ontstaan een \textbf{positron} (het antideeltje van het elektron) en een elektronneutrino $\nu_e$.
+
+\begin{definition}[foldable=true,title={Bèta-plusverval}]\nl
+    Bij \textbf{bèta-plusverval} ($\beta^+$) wordt in de kern een proton omgezet in een neutron:
+    \[
+        \ce{^{1}_{1}p} \rightarrow \ce{^{1}_{0}n} + \ce{^{0}_{+1}e} + \nu_e
+    \]
+    Het massagetal blijft gelijk, het atoomnummer daalt met $1$:
+    \[
+        {}^{A}_{Z}\mathrm{X} \rightarrow {}^{\phantom{-}A}_{Z-1}\mathrm{Y} + \ce{^{0}_{+1}e} + \nu_e
+    \]
+\end{definition}
+
+Een vrij proton vervalt nooit: het is lichter dan een neutron. In een kern kan het wel, als de dochterkern samen met het positron minder rustenergie heeft dan de moederkern.
+
+\begin{example}[foldable=true,title={Bèta-plusverval van fluor-18}]\nl
+    Fluor-18 wordt in ziekenhuizen gebruikt voor een PET-scan. Het atoomnummer daalt van $9$ naar $8$: zuurstof.
+    \[
+        \ce{^{18}_{9}F} \rightarrow \ce{^{18}_{8}O} + \ce{^{0}_{+1}e} + \nu_e
+    \]
+    Het positron annihileert bijna meteen met een elektron uit het lichaam. De twee fotonen die daarbij ontstaan, worden gemeten door de scanner, zie~\verwijs[Antimaterie]{sec:antideeltjes}{atoomkern_antimaterie}.
+\end{example}
+
+\begin{remark}[title={Elektronvangst}]\nl
+    Een kern met te veel protonen kan ook een elektron uit de elektronenwolk van het eigen atoom vangen. Dat elektron vormt samen met een proton een neutron:
+    \[
+        \ce{^{1}_{1}p} + \ce{^{0}_{-1}e} \rightarrow \ce{^{1}_{0}n} + \nu_e
+    \]
+    Het effect op de kern is hetzelfde als bij bèta-plusverval: $Z$ daalt met $1$ en $A$ blijft gelijk. In de tabel met nucliden staat elektronvangst als EV.
+\end{remark}
+
+\section{Gammastraling}\label{sec:gammastraling}
+Na een alfa- of bèta-verval zit de dochterkern vaak nog in een \textbf{aangeslagen toestand}: de nucleonen hebben te veel energie. Net zoals een elektron in een atoom naar een lager energieniveau kan springen en daarbij een foton uitzendt, valt ook de kern terug naar haar grondtoestand. Het foton dat ze uitzendt, heeft honderdduizend tot een miljoen keer meer energie dan een foton van zichtbaar licht.
+
+\begin{definition}[foldable=true,title={Gammastraling}]\nl
+    \textbf{Gammastraling} ($\gamma$) is elektromagnetische straling met een zeer hoge energie die een aangeslagen kern uitzendt bij het terugvallen naar een lagere energietoestand. Een aangeslagen kern noteren we met een sterretje. Het massagetal en het atoomnummer veranderen niet:
+    \[
+        {}^{A}_{Z}\mathrm{X}^{*} \rightarrow {}^{A}_{Z}\mathrm{X} + \gamma
+    \]
+\end{definition}
+
+\begin{example}[foldable=true,title={Kobalt-60}]\nl
+    Kobalt-60 vervalt door bèta-minverval naar nikkel-60. Die nikkelkern is aangeslagen en zendt meteen gammastraling uit:
+    \[
+        \ce{^{60}_{27}Co} \rightarrow {}^{60}_{28}\mathrm{Ni}^{*} + \ce{^{0}_{-1}e} + \bar{\nu}_e
+        \qquad
+        {}^{60}_{28}\mathrm{Ni}^{*} \rightarrow \ce{^{60}_{28}Ni} + \gamma
+    \]
+    Die gammastraling wordt in ziekenhuizen gebruikt om tumoren te bestralen.
+\end{example}
+
+Soms blijft een aangeslagen kern een tijd in die toestand. Ze krijgt dan een m achter het massagetal, zoals technetium-99m. Die kern zendt alleen gammastraling uit en wordt veel gebruikt bij medische beeldvorming.
+
+\section{Verval op de nuclidekaart}\label{sec:verval-kaart}
+Elke soort verval verplaatst de kern op een vaste manier over de nuclidekaart, zie figuur~\ref{fig:verval_kaart}. Bij bèta-verval schuift de kern diagonaal naar de stabiliteitsvallei. Bij alfaverval zakt een zware kern twee plaatsen naar links en twee plaatsen naar beneden.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}[x=0.9cm,y=0.9cm]
+            \draw[black!12] (0,0) grid (6,5);
+            \fill[black!80] (2,2) rectangle ++(1,1);
+            \node[white, font=\scriptsize] at (2.5,2.5) {moeder};
+            \fill[blue!40] (1,3) rectangle ++(1,1); \node[font=\scriptsize] at (1.5,3.5) {$\beta^-$};
+            \fill[red!40] (3,1) rectangle ++(1,1); \node[font=\scriptsize] at (3.5,1.5) {$\beta^+$};
+            \fill[yellow!70!orange] (0,0) rectangle ++(1,1); \node[font=\scriptsize] at (0.5,0.5) {$\alpha$};
+            \draw[-{Latex[length=2.5mm]}, thick, blue!70!black] (2.3,2.7) -- (1.7,3.3);
+            \draw[-{Latex[length=2.5mm]}, thick, red!70!black] (2.7,2.3) -- (3.3,1.7);
+            \draw[-{Latex[length=2.5mm]}, thick, orange!80!black] (2.2,2.2) -- (0.8,0.8);
+            \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (6.5,0) node[right]{$N$};
+            \draw[-{Latex[length=2.5mm]}, draw=black!50, text=black!50] (0,0) -- (0,5.5) node[above]{$Z$};
+            \node[right, font=\footnotesize] at (6.7,4.2) {$\beta^-$: $Z+1$, $N-1$};
+            \node[right, font=\footnotesize] at (6.7,3.5) {$\beta^+$ en EV: $Z-1$, $N+1$};
+            \node[right, font=\footnotesize] at (6.7,2.8) {$\alpha$: $Z-2$, $N-2$};
+            \node[right, font=\footnotesize] at (6.7,2.1) {$\gamma$: $Z$ en $N$ blijven};
+        \end{tikzpicture}
+    \end{center}
+    \caption{Waar komt de dochterkern terecht op de nuclidekaart? Elk vakje is één nuclide.}
+    \label{fig:verval_kaart}
+\end{figure}
+%---------------------------
+
+Vaak is de dochterkern zelf ook radioactief. Dan volgen er meerdere vervallen na elkaar, tot er een stabiele kern ontstaat. Dat heet een \textbf{vervalreeks}. Uranium-238 bijvoorbeeld vervalt via veertien stappen, met onder meer radium-226 en radon-222, tot het stabiele lood-206.
+
+%---------------------------
+\begin{question}
+    Thorium-234 vervalt door bèta-minverval. Welke dochterkern ontstaat?
+
+    \begin{multipleChoice}
+        \choice{$\ce{^{230}_{88}Ra}$}
+        \choice{$\ce{^{234}_{89}Ac}$}
+        \choice[correct]{$\ce{^{234}_{91}Pa}$}
+        \choice{$\ce{^{233}_{90}Th}$}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Bij bèta-minverval blijft $A = 234$ en stijgt $Z$ van $90$ naar $91$. Element $91$ is protactinium.
+    \end{solution}
+\end{question}
+
+\begin{question}
+    Welke soort verval verandert het element niet?
+
+    \begin{multipleChoice}
+        \choice{alfaverval}
+        \choice{bèta-minverval}
+        \choice{bèta-plusverval}
+        \choice[correct]{gammastraling}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Bij gammastraling verliest de kern alleen energie. Het aantal protonen verandert niet, dus het blijft hetzelfde element.
+    \end{solution}
+\end{question}
+
+\begin{question}
+    Natrium-22 heeft $11$ protonen en $11$ neutronen. De stabiele isotoop natrium-23 heeft $12$ neutronen. Welk verval verwacht je voor natrium-22?
+
+    \begin{multipleChoice}
+        \choice{alfaverval}
+        \choice{bèta-minverval}
+        \choice[correct]{bèta-plusverval of elektronvangst}
+        \choice{gammastraling}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Na-22 heeft minder neutronen dan de stabiele isotoop: het heeft te veel protonen tegenover zijn neutronen. Een proton wordt omgezet in een neutron, door bèta-plusverval of elektronvangst. Dat klopt met de tabel in de appendix.
+    \end{solution}
+\end{question}
+%---------------------------
+
+\end{document}

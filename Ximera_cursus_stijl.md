@@ -55,6 +55,13 @@ enkel in het geheugen van een chat.
 - Elk nieuw hoofdstuk krijgt een expliciete **`_1uur`-analyse**: per bestand
   hergebruiken, inkorten of weglaten.
 
+### 6 BCTE (dubbele finaliteit)
+
+- Cursusbestand `6de/Cursus_6BCTE.tex`. Moet een bestaand document aangepast worden voor 6 BCTE, dan komt er een **nieuwe versie met suffix `_6BCTE`** in `6de/` (in plaats van `_1` / `_1uur`). Het origineel blijft ongewijzigd (Daan, 22/12/26). Ook de labels krijgen de suffix `_6BCTE`.
+- Elk hoofdstuk staat in een eigen `\part`, zoals in de 5de (Daan, 22/12/26).
+- Wat ongewijzigd bruikbaar is, wordt gedeeld (bv. appendix via `../5de/`).
+- Niveau: concrete contexten uit labo, ziekenhuis en industrie, korte zinnen, weinig formules. Kernfysica: massadefect en bindingsenergie bespreken, **geen berekeningen** (leerplan LPD 4 F). Grafiek bindingsenergie per nucleon en kernongevallen zijn Extra. De werking van de kerncentrale (onderdelen, regelkring, noodstop) is **leerstof**, ook al staat ze in het leerplan als Extra (Daan, 22/12/26).
+
 ### Bestandsnaamgeving
 
 `<onderwerp>_<subonderdeel>.tex` voor theorie, `<onderwerp>oef_<type>.tex` voor
@@ -86,7 +93,7 @@ Gedeelde preamble met o.a.:
   - `\R` is niet langer nodig om ladingcirkels te tekenen (dat zit vast in de `poslading`/`neglading`-stijl, `minimum size=6mm`), maar kan nog gebruikt worden voor verticale label-offsets boven een lading.
   - Bij een `tikzpicture[scale=X]` met X ≠ 1: voeg `transform shape` toe aan de opties, anders schalen de ladingsnodes niet mee met de rest van de figuur.
   - Magnetisme: `stroom` (stijl voor de stroomzin langs een draad), `\stroomuit{naam}{coord}` / `\stroomin{naam}{coord}` (draad loodrecht op het blad, stroom uit/in het blad, als node), `\staafmagneet[lengte]{naam}{midden}{hoek}` (N rood, Z grijs; maakt de punten `naam`, `naam-N`, `naam-Z`) en `\kompasnaald[lengte]{midden}{hoek}` (rode punt = N). `Mveldlijn` heeft geen `fill`, zodat ook kromme veldlijnen (`plot[smooth]`) niet worden opgevuld.
-  - Veldlijnen met de gecentreerde pijl (`Eveldlijn`, `Mveldlijn`) geven bij sommige `scale`-waarden een *Dimension too large*-fout: teken zulke figuren liever op ware grootte (zonder `scale`). Exacte veldlijnpatronen (staafmagneet, spoel, ...) worden in Python berekend en als `plot[smooth] coordinates {...}` in de figuur gezet.
+  - Veldlijnen met de gecentreerde pijl (`Eveldlijn`, `Mveldlijn`) geven bij sommige `scale`-waarden een *Dimension too large*-fout: teken zulke figuren liever op ware grootte (zonder `scale`). Dezelfde fout kan komen van een veldlijn met een formule en `plot[smooth, domain=...]`: laat daar `smooth` weg en neem `samples=100` (22/12/26, `lorentzkracht_lading.tex`). Exacte veldlijnpatronen (staafmagneet, spoel, ...) worden in Python berekend en als `plot[smooth] coordinates {...}` in de figuur gezet.
 - `\samenbox{titel}{tekst}`, `\nl`, `\mylink`
 - `tkz-euclide` voor driehoeken/hoeken (`\tkzDefPoint`, `\tkzDrawPolygon`, `\tkzFillAngle`, ...)
 
@@ -228,12 +235,20 @@ Kort: titel, abstract, `\maketitle`, één inleidende zin over wat volgt. Geen `
 
 ### Gedeelde bestanden 1 uur en 2 uur
 - Houd 1 uur en 2 uur zo veel mogelijk gelijk: wat voor beide geldt, staat in één gedeeld bestand (zonder suffix). Wat enkel voor 2 uur geldt, komt in een **apart bestand** dat enkel in `Cursus_DDO_5.tex` staat (bv. `potentiaal_spanningspijl_kinetische_energie.tex`, `potentiaaloef_energie_kinetisch.tex`), in plaats van een `_1uur`-kopie van het hele bestand.
+- De appendix `appendix_exponentieel_*` (exponentiële functies en logaritmen) staat in `5de/` en wordt gedeeld door alle cursussen van de 5de en de 6de. Zet er dus geen `\verwijs` in naar hoofdstukken die niet in elke cursus staan. Verwijs ernaar vanuit de vervalwet, de decibelschaal enzovoort (22/12/26).
+- Geen wiskunde (`$...$`) in de `title={...}` van een theorieblok: dan verschijnt "title=" in de pdf (22/12/26).
 - Leerstof die niet in het leerplan staat maar wel nuttig is als herhaling uit de tweede graad (bv. meten van spanning, spanningsbronnen), gaat naar de **appendix**, voor 1 en 2 uur.
 - 1 uur, hoofdstuk potentiaal (LPD 4 F): enkel arbeid en potentiële energie, geen kinetische energie en geen spanningspijl.
 
 ### Extra en oefeningen
 - Het label **Extra** gebruiken we enkel in de theorie. Oefeningen krijgen geen Extra-label.
+- Een volledig onderdeel dat voor 1 uur Extra is maar gedeeld wordt met 2 uur, staat toch in de 1-uurscursus (met `%Extra voor 1 uur` achter de `\activity`) en krijgt bovenaan een `remark` met titel "Extra voor 1 uur fysica" (22/12/26, bv. `radioactiviteit_eigenschappen`, `dosis_grootheden`).
 - Verschilt de inhoud van een hoofdstuk tussen 1 uur en 2 uur, dan krijgt de 1uur-cursus een eigen inleiding (`..._inleiding_1uur.tex`) die enkel aankondigt wat er ook in staat.
+
+### Notatie (magnetisme)
+- De magnetische kracht heet **lorentzkracht**, $F_L$ (vector $\vec{F}_L$). De internationale betekenis (som van elektrische en magnetische kracht) is Extra.
+- Zin van de lorentzkracht met de **pistoolregel** (rechterhand): duim = kracht, wijsvinger = stroomzin of snelheid van een positieve lading, middenvinger = magnetisch veld. Negatieve lading: zin omkeren.
+- Inductie: $U_i$, $I_i$ en $\vec{B}_i$ (geïnduceerd). Wet van Lenz altijd uitleggen door van gevolg naar oorzaak te redeneren ("de natuur werkt de verandering tegen"): (1) stijgt of daalt de flux, (2) hoe moet $\vec{B}_i$ staan om dat tegen te werken, (3) rechterhandregel geeft de zin van $I_i$ als de kring gesloten is, (4) daaruit de polariteit van $U_i$.
 
 ### Notatie (mechanica)
 | Grootheid | Notatie | Vector |
@@ -241,6 +256,13 @@ Kort: titel, abstract, `\maketitle`, één inleidende zin over wat volgt. Geen `
 | Dynamische / statische wrijving | `F_{w,d}`, `F_{w,s}` (evt. `F_{w,d,A}`, `F_{w,s,\max}`) — nooit `f` | `\vec{\mathbf{F}}_{w,d}` |
 | Normaalkracht | `F_N` — nooit `N` | `\vec{\mathbf{F}}_{N}` |
 | Trek-/spankracht | `F_t` — nooit `T` | `\vec{\mathbf{F}}_{t}` |
+
+### Notatie (kernfysica)
+- Nucliden en deeltjes in kernreacties met het pakket `mhchem` (in de preamble): `$\ce{^{235}_{92}U}$`, `$\ce{^{1}_{0}n}$`, `$\ce{^{0}_{-1}e}$`, `$\ce{^{4}_{2}He}$`. Online werkt dat via de MathJax-extensie mhchem. De algemene vorm schrijf je zonder `\ce`: `${}^{A}_{Z}\mathrm{X}$`. In lopende tekst ook X-A (U-235, C-14).
+- Antideeltjes met een streep (`\bar{\mathrm{p}}`, `\bar{\mathrm{u}}`), behalve als het ladingsteken het verschil toont (`\mathrm{e}^+`).
+- Massa's van nucliden in u en energieën in MeV (bewuste afwijking van SI), ook in eindantwoorden. In kernfysica geldt de regel van de beduidende cijfers niet: reken met de gegeven decimalen.
+- Gegevens van nucliden (atoommassa, halveringstijd, verval) komen uit de tabel met nucliden `appendix_gegevens_nucliden.tex` (AME2020, IUPAC, NUBASE2020, ICRP-107; gegenereerd met `gen_nuclidetabel.py`, enkel de tabel zodat ze als één pdf te downloaden is). De tabel bevat bewust geen dochterkern: leerlingen bepalen die zelf (Daan, 22/12/26). Theorie en oefeningen gebruiken exact die waarden (atoommassa's op 6 decimalen, $m_p = 1{,}007276\,\mathrm{u}$, $m_n = 1{,}008665\,\mathrm{u}$, $m_e = 0{,}000549\,\mathrm{u}$). Een nieuwe nuclide in een oefening voeg je eerst aan die tabel toe.
+- Begrippen: massadeficit (vermeld dat ook "massadefect" gebruikt wordt) en specifieke bindingsenergie (SBE). Het leerplan spreekt van specifieke rustenergie: een remark legt het verband.
 
 ### Typografie en commentaar
 - **Geen komma voor "en"**, behalve aan het einde van een bijzin (bv. "als ze dezelfde zin hebben, en ..."). Ook niet in een opsomming ("A, B en C").
@@ -254,7 +276,7 @@ Kort: titel, abstract, `\maketitle`, één inleidende zin over wat volgt. Geen `
 
 ### Kruisverwijzingen en voettekst
 - **Verwijzingen naar een ander bestand** (een andere `\activity`) gebeuren met `\verwijs[tekst voor html]{label}{bestandsnaam zonder .tex}`, nooit met `\ref`/`\eqref`. Online wordt elke activity apart gecompileerd, waardoor `\ref` naar een label in een ander bestand `??` geeft. `\verwijs` geeft in de PDF een gewone `\ref` en online een link naar de pagina van het andere bestand. Voorbeeld: `zie~\verwijs[Permanente magneten]{sec:permanente-magneten}{magnetisme_permanente_magneten}`. Kies de tekst zo dat de zin online ook klopt (bv. `figuur~\verwijs[in Het magnetisch veld en veldlijnen]{fig:...}{magnetisme_veld}`).
-- `\ref` blijft gewoon voor verwijzingen binnen hetzelfde bestand.
+- `\ref` en `\eqref` blijven gewoon voor verwijzingen binnen hetzelfde bestand. Online werkt enkel het **eerste** label van een `align`: zet elke formule waarnaar je verwijst in een eigen `equation` (22/12/26).
 - **Naar een heel hoofdstuk of onderdeel (activity) verwijzen**: zet een `\label{...}` direct na `\maketitle` (`hoofdstuk:...` bij een hoofdstuk, `ond:<bestandsnaam>` bij een onderdeel, `app:...` bij een onderdeel van de appendix) en verwijs met `\verwijs`. De preamble zorgt dat zo'n label het nummer van het hoofdstuk (bv. 17) of het onderdeel (bv. 17.2) krijgt. Een label bij een `\section` binnen een activity geeft enkel het nummer op de webpagina (bv. 1.1) en is in de pdf dubbelzinnig: gebruik dat niet voor verwijzingen naar een ander bestand.
 - **Nummering (PDF)**: per sectie, `<hoofdstuk>.<sectie>.<nr>` (Voorbeeld 2.5.1, Figuur 2.5.2, Oefening 3.3.1, deelvraag in een oefening 3.3.1.a; een losse vraag blijft Vraag 2.1.1); elke oefening/losse vraag krijgt links een blauwe lijn (een breekbare tcolorbox met enkel een linkerrand, stijl `xmvraagbalk` in de preamble; geen changebar, want die respecteert de paginagrenzen niet); pagina's `<hoofdstuk>.<pagina>` (p. 3.4), elk hoofdstuk op een nieuwe pagina. Online begint elke pagina opnieuw bij 1, zodat het laatste cijfer in de pdf het nummer op de webpagina is. Geregeld in `xmPreamble.tex` (blok *Nummering per sectie*), enkel voor de xourse-pdf. Nummers dus **nooit hard in de tekst** zetten: altijd `\ref`/`\verwijs`.
 - Verwijzen naar een hoofdstuk dat nog niet bestaat: gewone tekst (bv. "in het hoofdstuk over deeltjesfysica"), geen label.
@@ -306,6 +328,9 @@ Kort: titel, abstract, `\maketitle`, één inleidende zin over wat volgt. Geen `
   *"Schets (niet op schaal)"*.
 - Geen vectoren die enkel uit een pijlpunt bestaan: liever niet op schaal, met een
   leesbare minimumlengte.
+- Een pijl die een **grootheid** voorstelt (bv. de snelheid van een uitgezonden deeltje) is altijd een vector: de stijl van die grootheid uit de preamble (`snelheid`, `kracht`, ...) en een label met vectorpijl ($\vec{v}$, $\vec{F}$). Daan, 22/12/26.
+- Een golflijn (foton, gammastraling) is geen vector. Schematische pijlen (reactie- of processtap, stroomschema, bundel, verschuiving op een kaart) blijven dunne zwarte of gekleurde pijlen zonder vectorlabel.
+- Staan meerdere deelfiguren naast elkaar, zet dan een lichte stippellijn (`dashed, black!40`) ertussen, zodat een pijl niet naar de volgende deelfiguur lijkt te wijzen.
 
 ### Oefeningen op basis van veldlijnfiguren
 - **Rekenoefeningen** op een veldlijnentekening: enkel met een **homogeen veld**.
@@ -331,6 +356,12 @@ Kort: titel, abstract, `\maketitle`, één inleidende zin over wat volgt. Geen `
   de relevante pagina's als pdf in `~/Ximera/Bronnen/KU Leuven Blik op fysica/`.
 - Alle bronnen: **nooit letterlijk overnemen** (tekst of cijfer-configuraties). Figuren zie §4.
   Altijd herschrijven/herwerken naar eigen voorbeelden op middelbare-schoolniveau.
+- **Uitzondering: examenvragen** (Daan, 22/12/26). Vragen uit het toelatingsexamen (arts, tandarts, dierenarts) en uit de 2de ronde van de fysica-olympiade worden wel **letterlijk** overgenomen, met hun figuren.
+  - Eén apart bestand per hoofdstuk, na de laatste oefenreeks: `<onderwerp>oef_toelatingsexamen.tex` en `<onderwerp>oef_olympiade.tex`. Figuren in `xmPictures/pic5/toelatingsexamen/` (naam `te<jaar><arts|tand|dier|jul|aug>_<vraag>.png`).
+  - Bovenaan het bestand `\toelatingsexamenintro`, bovenaan elke vraag `\toelatingsexamen{arts 2024}{4}` (examen en jaar, vraagnummer fysica). Beide macro's staan in de preamble en bevatten de verplichte bronregel en de zin over de verantwoordelijkheid: niet inkorten.
+  - De opgave houdt de notatie en de leestekens van het examen, ook als die afwijken van deze stijlgids. De oplossing is eigen werk in de huisstijl. Het juiste antwoord is het officiële antwoord.
+  - Voorwaarden van de overheid: enkel voor pedagogisch gebruik als voorbereiding op het toelatingsexamen, bij elk hergebruik de exacte bronregel en de vermelding dat de verantwoordelijkheid bij de auteur ligt. Voor de olympiade (VONW): overname in leer- of handboeken mag met bronvermelding.
+  - Originele bundels, de vragen per thema (ook voor het 6de) en de antwoorden: `~/Ximera/Bronnen/Examenoefeningen/`. Enkel vragen gebruiken die in een originele bundel staan, nooit uit het geheugen reconstrueren.
 - **Leerplanbeperking** (NatS, oktober 2024, LPD 2/3 F): elektrische krachtwerking en
   elektrisch veld blijven beperkt tot ladingen **in lijn** of **onder een rechte hoek
   (stelling van Pythagoras)**. Willekeurige (scalene) driehoeken met cosinusregel op
@@ -365,6 +396,11 @@ Kort: titel, abstract, `\maketitle`, één inleidende zin over wat volgt. Geen `
    - `5de/inleiding_stand_51.tex` (1 uur) en/of `5de/inleiding_stand_52.tex` (2 uur),
      voor de leerlingen (+ datumcommentaar aanpassen);
    - de TODO en de tabel "Stand van zaken" in `README.md`.
+8. **Blauwdruk vóór een nieuw hoofdstuk**: eerst een structuurontwerp in `Fysica/blauwdrukken/blauwdruk_<onderwerp>.md`, pas daarna `.tex`-bestanden. Een blauwdruk bevat:
+   - het leerplan **naast elkaar voor 1 uur en 2 uur** (LPD, wenken = leerstof, "Extra:" = Extra) en wat daaruit volgt;
+   - notatie en keuzes, de lijst "Wat je na dit hoofdstuk moet kennen en kunnen";
+   - de bestanden (tabel met kolommen 2 uur / 1 uur) en per bestand de secties, theorieblokken, figuren, conceptvragen, voorbeelden en Extra's;
+   - samenvatting en oefenreeksen, de `_1uur`-analyse, het `\activity`-blok voor beide cursusbestanden, nodige TikZ-uitbreidingen, bronnen (pagina's) en open punten.
 
 ---
 

@@ -1,0 +1,127 @@
+\documentclass{ximera}
+%geschreven 22/12/26 (6 BCTE, zonder energieberekeningen)
+\title{Basisoefeningen: kernen en kernreacties}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Basisoefeningen op de samenstelling van een kern, kernreacties en de kettingreactie.
+\end{abstract}
+\maketitle
+
+\section{Basisoefeningen kernen en kernreacties}
+
+%———————————————————————————————————————
+% BASIS 1: samenstelling
+\begin{exercise}
+    Technetium-99m, een vorm van technetium-99 met extra energie, wordt gebruikt bij medische beeldvorming. Hoeveel protonen, neutronen en elektronen heeft een neutraal atoom $\ce{^{99}_{43}Tc}$?
+
+    \[ \text{protonen: } \answer[onlineshowanswerbutton]{43} \qquad \text{neutronen: } \answer[onlineshowanswerbutton]{56} \qquad \text{elektronen: } \answer[onlineshowanswerbutton]{43} \]
+
+    \begin{solution}\nl
+        $Z = 43$: er zijn $43$ protonen. $N = A - Z = 99 - 43 = 56$ neutronen. Een neutraal atoom heeft evenveel elektronen als protonen: $43$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 2: notatie
+\begin{exercise}
+    Een kern heeft $55$ protonen en $82$ neutronen. Vul de notatie ${}^{A}_{Z}\mathrm{X}$ aan. Zoek het element op in het periodiek systeem.
+
+    \[ A = \answer[onlineshowanswerbutton]{137} \qquad Z = \answer[onlineshowanswerbutton]{55} \]
+
+    Het element is \wordChoice{\choice{xenon}\choice[correct]{cesium}\choice{barium}\choice{lood}}.
+
+    \begin{solution}\nl
+        $Z = 55$ en $A = Z + N = 55 + 82 = 137$. Element $55$ is cesium: $\ce{^{137}_{55}Cs}$ of Cs-137. Deze nuclide zit in de brokstukken van kernsplijting.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 3: fusie aanvullen
+\begin{exercise}
+    Twee deuteriumkernen versmelten. Vul de kernreactie aan:
+    \[ \ce{^{2}_{1}H} + \ce{^{2}_{1}H} \rightarrow {}^{A}_{Z}\mathrm{X} + \ce{^{1}_{0}n} \]
+
+    \[ A = \answer[onlineshowanswerbutton]{3} \qquad Z = \answer[onlineshowanswerbutton]{2} \]
+
+    De nieuwe kern is een isotoop van \wordChoice{\choice{waterstof}\choice[correct]{helium}\choice{lithium}}.
+
+    \begin{solution}\nl
+        Bovenaan: $2 + 2 = A + 1$, dus $A = 3$. Onderaan: $1 + 1 = Z + 0$, dus $Z = 2$. Dat is helium-3: $\ce{^{3}_{2}He}$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 4: splijting, aantal neutronen
+\begin{exercise}
+    Bij een splijting van uranium-235 ontstaan cesium-137 en rubidium-96. Hoeveel neutronen komen er vrij?
+    \[ \ce{^{235}_{92}U} + \ce{^{1}_{0}n} \rightarrow \ce{^{137}_{55}Cs} + \ce{^{96}_{37}Rb} + x\,\ce{^{1}_{0}n} \]
+
+    \[ x = \answer[onlineshowanswerbutton]{3} \]
+
+    \begin{hint}
+        Welke som, boven of onder, verandert als er een neutron bij komt?
+    \end{hint}
+
+    \begin{solution}\nl
+        Bovenaan: $235 + 1 = 236$ en $137 + 96 = 233$. Er ontbreken $236 - 233 = 3$ nucleonen: $x = 3$. Controle onderaan: $92 = 55 + 37$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 5: tritium maken uit lithium
+\begin{exercise}
+    In een fusiereactor wil men tritium maken door lithium-6 met neutronen te beschieten. Welke kern ontstaat er naast tritium?
+    \[ \ce{^{6}_{3}Li} + \ce{^{1}_{0}n} \rightarrow \ce{^{3}_{1}H} + {}^{A}_{Z}\mathrm{X} \]
+
+    \[ A = \answer[onlineshowanswerbutton]{4} \qquad Z = \answer[onlineshowanswerbutton]{2} \]
+
+    \begin{solution}\nl
+        Bovenaan: $6 + 1 = 3 + A$, dus $A = 4$. Onderaan: $3 + 0 = 1 + Z$, dus $Z = 2$. Er ontstaat ook een heliumkern $\ce{^{4}_{2}He}$.
+    \end{solution}
+\end{exercise}
+%———————————————————————————————————————
+
+%———————————————————————————————————————
+% BASIS 6: kettingreactie
+\begin{exercise}
+    In een ongecontroleerde kettingreactie veroorzaakt elke splijting twee nieuwe splijtingen. In de eerste stap splijt er één kern.
+
+    \begin{question}
+        Hoeveel kernen splijten er in de vijfde stap?
+        \[ \answer[onlineshowanswerbutton]{16} \]
+        \begin{solution}\nl
+            Elke stap verdubbelt het aantal: $1 \rightarrow 2 \rightarrow 4 \rightarrow 8 \rightarrow 16$.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Hoeveel kernen zijn er na vijf stappen in totaal gespleten?
+        \[ \answer[onlineshowanswerbutton]{31} \]
+        \begin{solution}\nl
+            $1 + 2 + 4 + 8 + 16 = 31$. Na tien stappen zijn het er al $1023$. Zo snel gaat exponentiële groei.
+        \end{solution}
+    \end{question}
+
+    \begin{question}
+        Wat moet er veranderen om de kettingreactie gecontroleerd te laten verlopen?
+
+        \begin{multipleChoice}
+            \choice{Elke splijting moet drie nieuwe splijtingen veroorzaken.}
+            \choice[correct]{Een deel van de neutronen moet opgeslorpt worden, zodat elke splijting gemiddeld één nieuwe splijting veroorzaakt.}
+            \choice{Alle neutronen moeten opgeslorpt worden.}
+        \end{multipleChoice}
+
+        \begin{solution}\nl
+            Veroorzaakt elke splijting gemiddeld één nieuwe splijting, dan blijft het vermogen constant. Slorp je alle neutronen op, dan stopt de reactie.
+        \end{solution}
+    \end{question}
+\end{exercise}
+%———————————————————————————————————————
+
+\end{document}

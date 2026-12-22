@@ -1,0 +1,173 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Massa, energie en bindingsenergie}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Rustenergie ($E = m \cdot c^2$), de atoommassa-eenheid en de elektronvolt, massadeficit, bindingsenergie en specifieke bindingsenergie.
+\end{abstract}
+\maketitle
+\label{ond:atoomkern_bindingsenergie}
+
+\section{Massa is energie}\label{sec:rustenergie}
+In 1905 ontdekte Albert Einstein dat massa en energie twee vormen van hetzelfde zijn. Een voorwerp heeft, alleen al door zijn massa, een hoeveelheid energie: de \textbf{rustenergie}. Massa kan omgezet worden in andere vormen van energie en omgekeerd. Dat zag je al bij annihilatie, zie~\verwijs[Antimaterie]{sec:annihilatie}{atoomkern_antimaterie}.
+
+\begin{proposition}[foldable=true,title={Rustenergie (formule van Einstein)}]\nl
+    Een massa $m$ heeft een \textbf{rustenergie}
+    \begin{equation}\label{eq:rustenergie}
+        E_0 = m \cdot c^2
+    \end{equation}
+    met $c = 3{,}00 \cdot 10^{8}\,\mathrm{m/s}$ de lichtsnelheid in vacuüm. Neemt de massa van een systeem af met $\Delta m$, dan komt er een energie $\Delta E = \Delta m \cdot c^2$ vrij.
+\end{proposition}
+
+Omdat $c^2$ een enorm groot getal is, stelt een kleine massa al heel veel energie voor.
+
+%---------------------------
+\begin{example}[foldable=true,title={Rustenergie van een paperclip}]\nl
+    Een paperclip heeft een massa van $1{,}0\,\mathrm{g}$. Bereken de rustenergie van de paperclip. Hoe lang zou een kerncentrale met een elektrisch vermogen van $1{,}0\,\mathrm{GW}$ daarmee kunnen werken?
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & m = 1{,}0\,\mathrm{g} = 1{,}0 \cdot 10^{-3}\,\mathrm{kg} & & c = 3{,}00 \cdot 10^{8}\,\mathrm{m/s} & & P = 1{,}0\,\mathrm{GW} = 1{,}0 \cdot 10^{9}\,\mathrm{W}
+        \end{align*}
+
+        \underline{Gevraagd:} $E_0$ en $\Delta t$
+
+        \underline{Oplossing:} We gebruiken de formule van Einstein, vergelijking~\eqref{eq:rustenergie}.
+        \begin{align*}
+            E_0 &= m \cdot c^2 = 1{,}0 \cdot 10^{-3}\,\mathrm{kg} \cdot \left(3{,}00 \cdot 10^{8}\,\mathrm{m/s}\right)^2 = \boxed{9{,}0 \cdot 10^{13}\,\mathrm{J}}
+        \end{align*}
+        Het vermogen is de energie per seconde, dus
+        \begin{align*}
+            \Delta t &= \frac{E_0}{P} = \frac{9{,}0 \cdot 10^{13}\,\mathrm{J}}{1{,}0 \cdot 10^{9}\,\mathrm{W}} = \boxed{9{,}0 \cdot 10^{4}\,\mathrm{s}}
+        \end{align*}
+        Dat is ongeveer $25$ uur. In werkelijkheid wordt in een kerncentrale maar een heel klein deel van de massa omgezet: per jaar verdwijnt er ongeveer een kilogram massa.
+    \end{solution}
+\end{example}
+%---------------------------
+
+\section{Eenheden in de kernfysica}\label{sec:u-mev}
+Massa's van kernen zijn zeer klein en de energieën bij kernreacties ook. In kilogram en joule krijg je dan onhandige machten van tien. Daarom gebruiken we in de kernfysica twee andere eenheden.
+
+\begin{definition}[foldable=true,title={Atoommassa-eenheid en elektronvolt}]\nl
+    \begin{itemize}
+        \item De \textbf{atoommassa-eenheid} u is een twaalfde van de massa van een C-12-atoom: $1\,\mathrm{u} = 1{,}66054 \cdot 10^{-27}\,\mathrm{kg}$.
+        \item De \textbf{elektronvolt} eV is de energie die een elektron krijgt als het een spanning van $1\,\mathrm{V}$ doorloopt: $1\,\mathrm{eV} = 1{,}60 \cdot 10^{-19}\,\mathrm{J}$. In de kernfysica gebruiken we meestal de megaelektronvolt: $1\,\mathrm{MeV} = 10^{6}\,\mathrm{eV} = 1{,}60 \cdot 10^{-13}\,\mathrm{J}$.
+    \end{itemize}
+\end{definition}
+
+Met de formule van Einstein kan je berekenen welke energie bij een massa van $1\,\mathrm{u}$ hoort. Dat getal gebruiken we telkens opnieuw.
+
+\begin{proposition}[foldable=true,title={Van massa in u naar energie in MeV}]\nl
+    Een massa van $1\,\mathrm{u}$ heeft een rustenergie van $931{,}5\,\mathrm{MeV}$:
+    \begin{equation}\label{eq:u_MeV}
+        \Delta E = \Delta m \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}}
+    \end{equation}
+\end{proposition}
+
+\begin{remark}[expandable=true,title={Extra: waar komt 931,5 MeV vandaan?}]\nl
+    \begin{align*}
+        E_0 = m \cdot c^2 = 1{,}66054 \cdot 10^{-27}\,\mathrm{kg} \cdot \left(2{,}99792 \cdot 10^{8}\,\mathrm{m/s}\right)^2 = 1{,}49242 \cdot 10^{-10}\,\mathrm{J}
+    \end{align*}
+    Delen door $1{,}60218 \cdot 10^{-13}\,\mathrm{J/MeV}$ geeft $931{,}5\,\mathrm{MeV}$. Om dat resultaat nauwkeurig te krijgen, gebruiken we hier meer cijfers dan gewoonlijk.
+\end{remark}
+
+Tabel~\ref{tab:massas_u} geeft de massa's van de deeltjes in u. Je hoeft ze niet vanbuiten te kennen. De atoommassa's van de nucliden uit deze cursus vind je in de appendix, zie~\verwijs[Tabel met nucliden]{app:gegevens_nucliden}{appendix_gegevens_nucliden}.
+
+\begin{table}[ht!]
+    \begin{center}
+        \begin{tabular}{l c l}
+            \toprule
+            deeltje & symbool & massa ($\mathrm{u}$) \\
+            \midrule
+            proton & $m_p$ & $1{,}007276$ \\
+            neutron & $m_n$ & $1{,}008665$ \\
+            elektron & $m_e$ & $0{,}000549$ \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    \caption{Massa van proton, neutron en elektron in atoommassa-eenheden.}
+    \label{tab:massas_u}
+\end{table}
+
+\begin{remark}[title={Afronding in de kernfysica}]\nl
+    Bij berekeningen met massa's van kernen en deeltjes geef je massa's in u en energieën in MeV. Je rekent met de massa's zoals ze gegeven zijn, met al hun decimalen. Het massadeficit is namelijk een klein verschil tussen twee grote getallen: rond je te vroeg af, dan verdwijnt het. De regel van de beduidende cijfers passen we bij die berekeningen niet toe.
+\end{remark}
+
+\section{Massadeficit en bindingsenergie}\label{sec:massadeficit}
+Een heliumkern bestaat uit twee protonen en twee neutronen. Tel je de massa's van die vier losse deeltjes op, dan vind je meer dan de massa van de heliumkern, zie figuur~\ref{fig:massadeficit}. Bij het vormen van de kern is er dus massa verdwenen.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            \node[poslading] at (0,0) {$+$};
+            \node[poslading] at (0.75,0) {$+$};
+            \node[circle, thin, draw=black!50, top color=black!10, bottom color=black!40, minimum size=6mm] at (1.5,0) {};
+            \node[circle, thin, draw=black!50, top color=black!10, bottom color=black!40, minimum size=6mm] at (2.25,0) {};
+            \node[below=5mm, align=center, font=\small] at (1.125,0) {2 protonen + 2 neutronen\\$m = 4{,}031882\,\mathrm{u}$};
+            \draw[-{Latex[length=3mm]}, thick] (3,0) -- node[above, font=\small]{kern vormen} node[below, font=\small]{$E_b$ komt vrij} (5,0);
+            \begin{scope}[xshift=6.3cm]
+                \node[poslading] at (-0.18,0.18) {$+$};
+                \node[circle, thin, draw=black!50, top color=black!10, bottom color=black!40, minimum size=6mm] at (0.18,0.18) {};
+                \node[circle, thin, draw=black!50, top color=black!10, bottom color=black!40, minimum size=6mm] at (-0.18,-0.18) {};
+                \node[poslading] at (0.18,-0.18) {$+$};
+                \node[below=7mm, align=center, font=\small] at (0,0) {heliumkern\\$m = 4{,}001505\,\mathrm{u}$};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{Een heliumkern is lichter dan de twee protonen en twee neutronen waaruit ze bestaat. Het verschil, $0{,}030377\,\mathrm{u}$, is het massadeficit. Die massa is als energie vrijgekomen bij het vormen van de kern.}
+    \label{fig:massadeficit}
+\end{figure}
+%---------------------------
+
+Waar is die massa naartoe? Toen de nucleonen door de sterke interactie naar elkaar toe getrokken werden, kwam er energie vrij. Volgens de formule van Einstein hoort bij die energie een massa. Omgekeerd moet je dezelfde energie toevoegen om de kern weer in losse nucleonen te splitsen.
+
+\begin{definition}[foldable=true,title={Massadeficit}]\nl
+    Het \textbf{massadeficit} $\Delta m$ van een kern is het verschil tussen de som van de massa's van de losse nucleonen en de massa van de kern. Een kern is altijd lichter dan de som van haar nucleonen.
+\end{definition}
+
+\begin{remark}[title={Massadeficit of massadefect}]\nl
+    In veel boeken en ook in het leerplan heet het massadeficit het \textbf{massadefect}. Beide woorden betekenen hetzelfde.
+\end{remark}
+
+\begin{definition}[foldable=true,title={Bindingsenergie}]\nl
+    De \textbf{bindingsenergie} $E_b$ van een kern is de energie die vrijkomt bij het vormen van de kern uit losse nucleonen. Het is ook de energie die je nodig hebt om de kern volledig te splitsen in losse nucleonen:
+    \begin{equation}\label{eq:bindingsenergie}
+        E_b = \Delta m \cdot c^2
+    \end{equation}
+\end{definition}
+
+Een grote kern heeft meer nucleonen en dus bijna altijd een grotere bindingsenergie. Om kernen met elkaar te vergelijken, kijken we daarom naar de bindingsenergie per nucleon.
+
+\begin{definition}[foldable=true,title={Specifieke bindingsenergie}]\nl
+    De \textbf{specifieke bindingsenergie} (SBE) is de gemiddelde bindingsenergie per nucleon:
+    \begin{equation}\label{eq:SBE}
+        \mathrm{SBE} = \frac{E_b}{A}
+    \end{equation}
+    Hoe groter de SBE, hoe steviger de nucleonen gebonden zijn en hoe stabieler de kern.
+\end{definition}
+
+\begin{remark}[title={Specifieke bindingsenergie of specifieke rustenergie?}]\nl
+    Het leerplan spreekt van de \textbf{specifieke rustenergie}: de gemiddelde rustenergie per nucleon in de kern. Hoe steviger een kern gebonden is, hoe groter de SBE en hoe kleiner de specifieke rustenergie. Beide grootheden vertellen dus hetzelfde, maar in spiegelbeeld: waar de SBE het grootst is, is de specifieke rustenergie het kleinst.
+\end{remark}
+
+\begin{question}
+    Welke uitspraken over een heliumkern zijn juist? Duid alle juiste antwoorden aan.
+
+    \begin{selectAll}
+        \choice[correct]{De heliumkern is lichter dan twee losse protonen en twee losse neutronen samen.}
+        \choice{Om een heliumkern te vormen uit losse nucleonen, moet je energie toevoegen.}
+        \choice[correct]{Om een heliumkern te splitsen in losse nucleonen, moet je energie toevoegen.}
+        \choice{De massa die verdwijnt bij het vormen van de kern, gaat verloren.}
+    \end{selectAll}
+
+    \begin{solution}\nl
+        Bij het vormen van de kern komt energie vrij: de bindingsenergie. Daardoor is de kern lichter dan haar losse nucleonen. Om de kern te splitsen, moet je die bindingsenergie weer toevoegen. Er gaat niets verloren: de massa is omgezet in energie.
+    \end{solution}
+\end{question}
+
+\end{document}

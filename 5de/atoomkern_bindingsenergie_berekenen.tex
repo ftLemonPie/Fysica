@@ -1,0 +1,113 @@
+\documentclass{ximera}
+%geschreven 22/12/26
+\title{Bindingsenergie berekenen}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Het massadeficit, de bindingsenergie en de specifieke bindingsenergie van een kern berekenen uit de atoommassa.
+\end{abstract}
+\maketitle
+\label{ond:atoomkern_bindingsenergie_berekenen}
+
+\section{Het massadeficit berekenen}\label{sec:massadeficit-berekenen}
+In tabellen vind je meestal niet de massa van de kern, maar de massa van het hele \textbf{atoom}: de kern samen met haar $Z$ elektronen. Daarom tellen we bij de losse deeltjes ook $Z$ elektronen op. Zo vallen de elektronen weg bij het verschil.
+
+\begin{proposition}[foldable=true,title={Massadeficit, bindingsenergie en SBE berekenen}]\nl
+    Voor een nuclide ${}^{A}_{Z}\mathrm{X}$ met atoommassa $m_{\text{atoom}}$ en $N = A - Z$ neutronen:
+    % elke formule met label in een eigen omgeving: online werkt enkel het eerste label van een align
+    \begin{equation}
+        \Delta m = Z \cdot (m_p + m_e) + N \cdot m_n - m_{\text{atoom}} \label{eq:massadeficit}
+    \end{equation}
+    \begin{equation}
+        E_b = \Delta m \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}} \label{eq:Eb_MeV}
+    \end{equation}
+    \begin{equation*}
+        \mathrm{SBE} = \frac{E_b}{A}
+    \end{equation*}
+\end{proposition}
+
+\begin{remark}[title={Waarom mag dat met de atoommassa?}]\nl
+    De elektronen zijn ook een beetje gebonden aan de kern, maar die bindingsenergie is enkele keV of minder. Dat is verwaarloosbaar tegenover de bindingsenergie van de kern, die honderden MeV kan zijn.
+\end{remark}
+
+%---------------------------
+\begin{example}[foldable=true,title={Bindingsenergie van helium-4}]\nl
+    Bereken het massadeficit, de bindingsenergie en de specifieke bindingsenergie van $\ce{^{4}_{2}He}$. De atoommassa van He-4 is $4{,}002603\,\mathrm{u}$.
+
+    \begin{remark}[title={Denkstap}]\nl
+        Zoek eerst hoeveel protonen, neutronen en elektronen er in het atoom zitten. Tel hun losse massa's op en vergelijk met de atoommassa. Het verschil is klein: werk dus met alle decimalen.
+    \end{remark}
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & Z = 2 & & N = A - Z = 4 - 2 = 2 & & m_{\text{atoom}} = 4{,}002603\,\mathrm{u}\\
+            & m_p = 1{,}007276\,\mathrm{u} & & m_n = 1{,}008665\,\mathrm{u} & & m_e = 0{,}000549\,\mathrm{u}
+        \end{align*}
+
+        \underline{Gevraagd:} $\Delta m$, $E_b$ en SBE
+
+        \underline{Oplossing:} We gebruiken vergelijking~\eqref{eq:massadeficit}. De losse deeltjes hebben samen een massa
+        \begin{align*}
+            Z \cdot (m_p + m_e) + N \cdot m_n &= 2 \cdot 1{,}007825\,\mathrm{u} + 2 \cdot 1{,}008665\,\mathrm{u} = 4{,}032980\,\mathrm{u}
+        \end{align*}
+        Het massadeficit is het verschil met de atoommassa:
+        \begin{align*}
+            \Delta m &= 4{,}032980\,\mathrm{u} - 4{,}002603\,\mathrm{u} = \boxed{0{,}030377\,\mathrm{u}}
+        \end{align*}
+        Met vergelijking~\eqref{eq:Eb_MeV} vinden we de bindingsenergie:
+        \begin{align*}
+            E_b &= 0{,}030377\,\mathrm{u} \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}} = \boxed{28{,}30\,\mathrm{MeV}}
+        \end{align*}
+        De kern heeft $4$ nucleonen:
+        \begin{align*}
+            \mathrm{SBE} &= \frac{E_b}{A} = \frac{28{,}30\,\mathrm{MeV}}{4} = \boxed{7{,}075\,\mathrm{MeV}}
+        \end{align*}
+    \end{solution}
+\end{example}
+%---------------------------
+
+%---------------------------
+\begin{example}[foldable=true,title={Bindingsenergie van ijzer-56}]\nl
+    Bereken de bindingsenergie en de specifieke bindingsenergie van $\ce{^{56}_{26}Fe}$, met een atoommassa van $55{,}934936\,\mathrm{u}$. Vergelijk met helium-4.
+
+    \begin{solution}\nl
+        \underline{Gegevens:}
+        \begin{align*}
+            & Z = 26 & & N = 56 - 26 = 30 & & m_{\text{atoom}} = 55{,}934936\,\mathrm{u}
+        \end{align*}
+        en $m_p$, $m_n$, $m_e$ uit tabel~\verwijs[in Massa, energie en bindingsenergie]{tab:massas_u}{atoomkern_bindingsenergie}.
+
+        \underline{Gevraagd:} $E_b$ en SBE
+
+        \underline{Oplossing:} Eerst het massadeficit met vergelijking~\eqref{eq:massadeficit}:
+        \begin{align*}
+            \Delta m &= 26 \cdot 1{,}007825\,\mathrm{u} + 30 \cdot 1{,}008665\,\mathrm{u} - 55{,}934936\,\mathrm{u}\\
+            &= 26{,}203450\,\mathrm{u} + 30{,}259950\,\mathrm{u} - 55{,}934936\,\mathrm{u} = 0{,}528464\,\mathrm{u}
+        \end{align*}
+        Dan de bindingsenergie en de SBE:
+        \begin{align*}
+            E_b &= 0{,}528464\,\mathrm{u} \cdot 931{,}5\,\frac{\mathrm{MeV}}{\mathrm{u}} = \boxed{492{,}26\,\mathrm{MeV}}\\
+            \mathrm{SBE} &= \frac{492{,}26\,\mathrm{MeV}}{56} = \boxed{8{,}790\,\mathrm{MeV}}
+        \end{align*}
+        Elk nucleon in Fe-56 is gemiddeld sterker gebonden dan in He-4 ($7{,}075\,\mathrm{MeV}$). IJzer-56 is een van de stabielste kernen die bestaan.
+    \end{solution}
+\end{example}
+%---------------------------
+
+\begin{question}
+    Kern A heeft een bindingsenergie van $1784\,\mathrm{MeV}$ en $235$ nucleonen. Kern B heeft een bindingsenergie van $783\,\mathrm{MeV}$ en $92$ nucleonen. Welke kern is het stevigst gebonden?
+
+    \begin{multipleChoice}
+        \choice{kern A, want ze heeft de grootste bindingsenergie}
+        \choice[correct]{kern B, want ze heeft de grootste specifieke bindingsenergie}
+        \choice{beide even sterk}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Je vergelijkt de bindingsenergie per nucleon. Kern A: $1784\,\mathrm{MeV}/235 = 7{,}59\,\mathrm{MeV}$. Kern B: $783\,\mathrm{MeV}/92 = 8{,}51\,\mathrm{MeV}$. Kern B (Kr-92) is steviger gebonden dan kern A (U-235).
+    \end{solution}
+\end{question}
+
+\end{document}

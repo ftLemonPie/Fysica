@@ -1,0 +1,189 @@
+\documentclass{ximera}
+%geschreven 21/12/26
+\title{Elementaire deeltjes en antimaterie}
+\author{Daan Lipkens}
+
+\begin{document}
+\begin{abstract}
+    Verkorte versie (1 uur): de bouwstenen van materie, de vier fundamentele interacties en antimaterie.
+\end{abstract}
+\maketitle
+\label{ond:atoomkern_deeltjes_1uur}
+
+\section{De bouwstenen van materie}\label{sec:bouwstenen}
+In de tweede graad leerde je dat een atoom bestaat uit een kern met daarrond elektronen en dat de kern bestaat uit protonen en neutronen. Sinds de jaren 1960 weten we dat protonen en neutronen zelf opgebouwd zijn uit nog kleinere deeltjes: \textbf{quarks}, zie figuur~\ref{fig:bouwstenen}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            % atoom
+            \fill[blue!8] (0,0) circle (1.3);
+            \draw[blue!40, dashed] (0,0) circle (1.3);
+            \foreach \h in {20,140,260} {\node[neglading, minimum size=3mm, font=\tiny] at (\h:1.0) {$-$};}
+            \fill[black!70] (0,0) circle (0.08);
+            \node[below] at (0,-1.4) {atoom};
+            \node[below, font=\footnotesize] at (0,-1.85) {$\approx 10^{-10}\,\mathrm{m}$};
+            \draw[black!50] (0.08,0.06) -- (2.35,0.95);
+            \draw[black!50] (0.08,-0.06) -- (2.35,-0.95);
+            % kern
+            \begin{scope}[xshift=3.4cm]
+                \draw[black!30, dashed] (0,0) circle (1.05);
+                \foreach \x/\y in {0.3/0.3, -0.3/-0.3, 0/0.62, -0.62/0} {
+                    \node[circle, thin, draw=black!50, top color=black!10, bottom color=black!40, minimum size=6mm] at (\x,\y) {};}
+                \foreach \x/\y in {-0.3/0.3, 0.3/-0.3, 0/-0.62, 0.62/0} {
+                    \node[poslading] at (\x,\y) {$+$};}
+                \node[below] at (0,-1.4) {kern};
+                \node[below, font=\footnotesize] at (0,-1.85) {$\approx 10^{-14}\,\mathrm{m}$};
+                \draw[black!50] (0.62,0.3) -- (2.35,0.95);
+                \draw[black!50] (0.62,-0.3) -- (2.35,-0.95);
+            \end{scope}
+            % proton
+            \begin{scope}[xshift=6.8cm]
+                \fill[red!10] (0,0) circle (1.05);
+                \draw[red!60!black] (0,0) circle (1.05);
+                \foreach \hk/\q in {90/u, 210/u, 330/d} {
+                    \node[circle, draw=black!60, fill=white, minimum size=5mm, inner sep=0pt] at (\hk:0.5) {$\mathrm{\q}$};}
+                \node[below] at (0,-1.4) {proton};
+                \node[below, font=\footnotesize] at (0,-1.85) {$\approx 10^{-15}\,\mathrm{m}$};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{Inzoomen op de materie (niet op schaal). Een atoom bestaat uit elektronen rond een kern. De kern bestaat uit protonen (rood) en neutronen (grijs). Een proton bestaat uit twee up-quarks en een down-quark. De afmetingen zijn grootteordes van de diameter.}
+    \label{fig:bouwstenen}
+\end{figure}
+%---------------------------
+
+\begin{definition}[foldable=true,title={Elementair deeltje}]\nl
+    Een \textbf{elementair deeltje} is een deeltje dat (voor zover we vandaag weten) niet opgebouwd is uit kleinere deeltjes. Het elektron en de quarks zijn elementaire deeltjes. Het proton en het neutron zijn \textbf{geen} elementaire deeltjes.
+\end{definition}
+
+Er bestaan zes soorten quarks en zes leptonen, de familie van het elektron. De meeste zijn zwaar en instabiel: je vindt ze enkel in kosmische straling en in deeltjesversnellers zoals die van CERN. Voor de materie rond ons volstaan er drie.
+
+\begin{proposition}[foldable=true,title={Gewone materie}]\nl
+    Alle gewone materie bestaat uit drie elementaire deeltjes:
+    \begin{itemize}
+        \item het \textbf{up-quark} (u), met lading $+\frac{2}{3}e$
+        \item het \textbf{down-quark} (d), met lading $-\frac{1}{3}e$
+        \item het \textbf{elektron} ($\mathrm{e}^-$), met lading $-e$
+    \end{itemize}
+    Een proton bestaat uit twee up-quarks en een down-quark ($\mathrm{uud}$), een neutron uit een up-quark en twee down-quarks ($\mathrm{udd}$).
+\end{proposition}
+
+De lading van het proton en het neutron is de som van de ladingen van hun quarks:
+\begin{align*}
+    q_{\mathrm{p}} &= +\tfrac{2}{3}e + \tfrac{2}{3}e - \tfrac{1}{3}e = +e\\
+    q_{\mathrm{n}} &= +\tfrac{2}{3}e - \tfrac{1}{3}e - \tfrac{1}{3}e = 0
+\end{align*}
+
+In de video hieronder passeren alle elementaire deeltjes in een liedje.
+
+\begin{onlineOnly}
+    \youtube{U0kXkWXSXRA}
+\end{onlineOnly}
+\pdfOnly{
+    \begin{center}
+        \mylink{https://www.youtube.com/watch?v=U0kXkWXSXRA}{Link naar de quarksong: de elementaire deeltjes in een liedje.}
+    \end{center}
+}
+
+\begin{question}
+    Uit welke quarks bestaat een neutron?
+
+    \begin{multipleChoice}
+        \choice{$\mathrm{uud}$}
+        \choice[correct]{$\mathrm{udd}$}
+        \choice{$\mathrm{uuu}$}
+        \choice{$\mathrm{ddd}$}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Een neutron heeft lading nul: $+\tfrac{2}{3}e - \tfrac{1}{3}e - \tfrac{1}{3}e = 0$. Dat lukt enkel met een up-quark en twee down-quarks.
+    \end{solution}
+\end{question}
+
+\section{De vier fundamentele interacties}\label{sec:interacties}
+In de natuur bestaan er maar vier fundamentele interacties. Alle krachten die je kent, zijn daarvan afgeleid.
+
+\begin{proposition}[foldable=true,title={De vier fundamentele interacties}]\nl
+    \begin{itemize}
+        \item De \textbf{sterke interactie} houdt de quarks samen in protonen en neutronen. Een uitloper ervan houdt de protonen en neutronen samen in de kern. De sterke interactie is de sterkste interactie, maar werkt enkel op zeer korte afstand.
+        \item De \textbf{elektromagnetische interactie} werkt tussen geladen deeltjes. De elektrische en de magnetische kracht zijn er twee vormen van.
+        \item De \textbf{zwakke interactie} zorgt voor sommige vormen van radioactief verval.
+        \item De \textbf{gravitatie} werkt tussen alle massa's. Voor deeltjes is ze verwaarloosbaar klein.
+    \end{itemize}
+\end{proposition}
+
+\begin{question}
+    Welke interactie houdt de protonen en neutronen samen in een atoomkern?
+
+    \begin{multipleChoice}
+        \choice[correct]{de sterke interactie}
+        \choice{de elektromagnetische interactie}
+        \choice{de zwakke interactie}
+        \choice{de gravitatie}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        De elektromagnetische interactie duwt de protonen juist uit elkaar. Enkel de sterke interactie is op korte afstand sterk genoeg om de kern samen te houden.
+    \end{solution}
+\end{question}
+
+\section{Antimaterie}\label{sec:antideeltjes}
+Elk deeltje heeft een tegenhanger: een \textbf{antideeltje}. Het antideeltje van het elektron, het \textbf{positron}, werd in 1932 ontdekt in kosmische straling.
+
+\begin{definition}[foldable=true,title={Antideeltje en antimaterie}]\nl
+    Het \textbf{antideeltje} van een deeltje heeft dezelfde massa, maar een \textbf{tegengestelde lading}. Materie die opgebouwd is uit antideeltjes, noemen we \textbf{antimaterie}.
+\end{definition}
+
+\begin{definition}[foldable=true,title={Notatie van antideeltjes}]\nl
+    Een antideeltje noteren we met een \textbf{streep} boven het symbool: het antiproton $\bar{\mathrm{p}}$, het anti-up-quark $\bar{\mathrm{u}}$. Toont het teken van de lading al het verschil, dan schrijven we geen streep: het positron is $\mathrm{e}^+$. In kernreacties schrijven we het elektron als $\ce{^{0}_{-1}e}$ en het positron als $\ce{^{0}_{+1}e}$.
+\end{definition}
+
+Als een deeltje zijn antideeltje ontmoet, verdwijnen ze allebei. Hun massa wordt volledig omgezet in stralingsenergie: er ontstaan fotonen ($\gamma$), zie figuur~\ref{fig:annihilatie}. Dat noemen we \textbf{annihilatie}. Omgekeerd kan een foton met voldoende energie omgezet worden in een deeltje en zijn antideeltje: \textbf{paarcreatie}.
+
+%---------------------------
+\begin{figure}[ht!]
+    \captionsetup{width=0.85\textwidth}
+    \begin{center}
+        \begin{tikzpicture}
+            % (a) voor de annihilatie
+            \neglading{em}{0,0}
+            \poslading{ep}{3,0}
+            \draw[snelheid] (em.east) -- ++(0.8,0) node[above]{$\vec{v}$};
+            \draw[snelheid] (ep.west) -- ++(-0.8,0) node[above]{$\vec{v}$};
+            \node[below=3mm] at (em.south) {$\mathrm{e}^{-}$};
+            \node[below=3mm] at (ep.south) {$\mathrm{e}^{+}$};
+            \node at (1.5,-1.3) {(a) voor};
+            % (b) na de annihilatie
+            \begin{scope}[xshift=5.5cm]
+                \fill[orange!80!black] (1.5,0) circle (0.06);
+                \draw[orange!80!black, thick, domain=0:1.3, samples=80, -{Latex[length=2.5mm]}] plot ({1.6+\x},{0.15*sin(\x*1100)});
+                \draw[orange!80!black, thick, domain=0:1.3, samples=80, -{Latex[length=2.5mm]}] plot ({1.4-\x},{0.15*sin(\x*1100)});
+                \node[orange!80!black, above] at (2.9,0.2) {$\gamma$};
+                \node[orange!80!black, above] at (0.1,0.2) {$\gamma$};
+                \node at (1.5,-1.3) {(b) na};
+            \end{scope}
+        \end{tikzpicture}
+    \end{center}
+    \caption{Annihilatie van een elektron en een positron. (a) Het elektron en het positron bewegen naar elkaar toe. (b) Na de botsing zijn beide deeltjes verdwenen. Er vliegen twee fotonen in tegengestelde zin weg.}
+    \label{fig:annihilatie}
+\end{figure}
+%---------------------------
+
+\begin{question}
+    Wat geldt voor een positron in vergelijking met een elektron?
+
+    \begin{multipleChoice}
+        \choice{zelfde lading, andere massa}
+        \choice[correct]{zelfde massa, tegengestelde lading}
+        \choice{zelfde massa, lading nul}
+    \end{multipleChoice}
+
+    \begin{solution}\nl
+        Een antideeltje heeft dezelfde massa als het deeltje en een tegengestelde lading. Het positron heeft dus lading $+e$.
+    \end{solution}
+\end{question}
+
+\end{document}

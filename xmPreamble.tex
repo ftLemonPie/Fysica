@@ -95,6 +95,7 @@
 %\usepackage{subfiles} % Best loaded last in the preamble
 \usepackage{siunitx} % SI units en aanpassingen
 \usepackage[locale=FR]{siunitx}
+\usepackage[version=4]{mhchem} % kernnotatie: \ce{^{235}_{92}U}, \ce{^{0}_{-1}e} (online via MathJax-extensie mhchem)
 \AtBeginDocument{\RenewCommandCopy\qty\SI}
 \usepackage{physics}
 	\sisetup{exponent-product = \cdot, output-product = \cdot}
@@ -384,6 +385,17 @@
                     %\stroomin{I2}{3,0}               % stroom in het blad in (3,0), node I2
                     %\staafmagneet[4]{M}{0,0}{0}      % staafmagneet van 4 cm, N-pool rechts; punten M, M-N, M-Z
                     %\kompasnaald{2,1}{45}            % kompasnaald in (2,1), N-pool wijst naar 45 graden
+                % magnetisch veld loodrecht op het blad (kleiner dan de stroomsymbolen, in de kleur van Mveldlijn)
+                \tikzstyle{velduit}=[circle, draw=teal!100!black, line width=0.5pt, fill=white, minimum size=2.6mm, inner sep=0pt,
+                    path picture={\fill[teal!100!black] (path picture bounding box.center) circle (0.4mm);}]
+                \tikzstyle{veldin}=[circle, draw=teal!100!black, line width=0.5pt, fill=white, minimum size=2.6mm, inner sep=0pt,
+                    path picture={\draw[teal!100!black, line width=0.5pt] (path picture bounding box.south west) -- (path picture bounding box.north east) (path picture bounding box.north west) -- (path picture bounding box.south east);}]
+                \newcommand{\veldraster}[6][0.6]{% \veldraster[stap in cm]{uit of in}{x1}{y1}{x2}{y2}: raster van veldsymbolen in de rechthoek (x1,y1)-(x2,y2)
+                    \pgfmathtruncatemacro{\vrnx}{round((#5-#3)/#1)}%
+                    \pgfmathtruncatemacro{\vrny}{round((#6-#4)/#1)}%
+                    \foreach \vri in {0,...,\vrnx}{\foreach \vrj in {0,...,\vrny}{\node[veld#2] at ({#3+\vri*#1},{#4+\vrj*#1}) {};}}%
+                }
+                    %\veldraster{in}{0}{0}{3}{2}      % veld in het blad, raster van 0,6 cm in de rechthoek (0,0)-(3,2)
                 %------------
  % assenstelsels
         % Assenstelsel tekenen op een gegeven punt, met de x-as onder een gekozen hoek
@@ -561,6 +573,19 @@
 \else
     \par{\footnotesize\color{gray}Afbeelding: #2, #3, \href{#4}{#1}\par}%
 \fi}
+
+% --- letterlijke vragen uit het toelatingsexamen (arts, tandarts, dierenarts) ---
+% De voorwaarden van de overheid eisen bij ELK hergebruik de exacte bronregel en de
+% zin over de verantwoordelijkheid (zie stijlgids, Bronnenbeleid). Niet inkorten.
+% \toelatingsexamen{examen en jaar}{vraagnummer fysica}: bovenaan elke vraag
+%   bv. \toelatingsexamen{arts 2024}{4} of \toelatingsexamen{arts en tandarts, juli 2016}{11}
+% \toelatingsexamenintro: één keer bovenaan elk bestand ...oef_toelatingsexamen.tex
+\newcommand{\toelatingsexamen}[2]{%
+\textbf{Toelatingsexamen #1, fysica, vraag #2}\par
+{\footnotesize\color{gray}Bron: Toelatingsexamen #1, Agentschap Hoger Onderwijs, Volwassenenonderwijs, Kwalificatie \& Studietoelagen\par}}
+\newcommand{\toelatingsexamenintro}{%
+Deze vragen komen uit het Vlaamse toelatingsexamen arts, tandarts en dierenarts. Je kan ze gebruiken om je op dat examen voor te bereiden. De opgaven en de figuren zijn letterlijk overgenomen. Daarom kunnen de notatie en de woordkeuze verschillen van die in de cursus. Bij elke vraag staat van welk examen ze komt. Het juiste antwoord is het officiële antwoord. De uitgewerkte oplossingen zijn van de auteur van deze cursus en niet van de examencommissie.\par
+De vragen zijn eigendom van de Examencommissie, Agentschap Hoger Onderwijs, Volwassenenonderwijs, Kwalificaties \& Studietoelagen, Vlaamse Overheid. De verantwoordelijkheid voor dit hergebruik en de gevolgen ervan ligt volledig bij de auteur van deze cursus. Alle examens staan op \url{https://www.vlaanderen.be/toelatingsexamens/voorbereiden/proefexamen}.\par}
 
 % --- samenvatting boc ---
 % Dit commando toont een tcolorbox in de PDF en een definition in de HTML!
